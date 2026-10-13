@@ -92,6 +92,14 @@ three boards; the firmware currently runs one (board A).
 
 ![Option 1 wiring](docs/images/wiring_pca9685_uln2803.svg)
 
+### Two relays, three positions (what I actually have)
+
+Each SPDT relay already picks between two studs, NC or NO. Chain the second
+relay off the first and you get three positions with only ever one path for
+current. N relays give N + 1 positions.
+
+![Relay chain](docs/images/relay_chain.svg)
+
 ### Sound
 
 Put the loudest relay or contactor you have on STEP and small relays on the
