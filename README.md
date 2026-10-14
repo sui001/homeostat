@@ -117,6 +117,21 @@ Put the loudest relay or contactor you have on STEP and small relays on the
 positions. That gives one chunk per step, with the position clicks hidden
 underneath it. Contactors need 12 V DC coils under 500 mA for the ULN2003.
 
+## First use: an Ashby unknown machine
+
+Two toggles and two LEDs on a box, with the uniselector hidden inside. Every
+flip of either toggle, either way, steps it one stud. The LEDs hang off the
+studs through copper, so they are never dark and never the same twice in a row,
+and the same toggle positions give different lamps each time they come round.
+Someone at the box looks for a rule linking switches to lamps, and the rule is
+in a place they cannot see. Ashby's original used 25-position selectors; this
+one has 4 studs, so a patient person will crack it sooner.
+
+Firmware: [`firmware/ashby_unknown_machine/`](firmware/ashby_unknown_machine/ashby_unknown_machine.ino).
+Toggles on D5 and D7, otherwise the same pins as build v0.2.
+
+![Ashby unknown machine](docs/images/ashby_machine.svg)
+
 ## Firmware
 
 [`firmware/uniselector_uln2003/`](firmware/uniselector_uln2003/uniselector_uln2003.ino),
