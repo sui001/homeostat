@@ -9,12 +9,13 @@
 //   last relay's NO = last stud.
 // Position p (0-based) = the first p relays on.
 //
-// Wiring (docs/images/wiring_d1mini_chain.svg):
+// Wiring (docs/images/wiring_unit_v03.svg):
 //   D5  COIL IN   button to G. Tap = step, hold > HOLD_MS = self-drive
 //   D1  relay A   5 V module S pin   (+ to 5V, - to G)
 //   D2  relay B   3 V opto module IN (VCC to 3V3, GND to G), jumper HIGH
 //   D6  relay C   3 V opto module IN (VCC to 3V3, GND to G), jumper HIGH
-//   D7  STEP      optional: MOSFET board PWM1 (GND1 to G), loud coil on OUT1
+//   D7  relay D   3 V opto module IN (VCC to 3.3 V, GND to G), jumper HIGH
+//   D0  STEP      optional: MOSFET board PWM1 (GND1 to G), loud coil on OUT1
 //
 // Serial (115200): s = one coil pulse, ? = status
 // Board: LOLIN(WEMOS) D1 R2 & mini   (fqbn esp8266:esp8266:d1_mini)
@@ -22,13 +23,13 @@
 #include <ESP8266WiFi.h>
 #include <EEPROM.h>
 
-#define VERSION "0.2.1"
+#define VERSION "0.3"
 
 // ---- pins --------------------------------------------------------------
 const int COIL_IN  = D5;
-const int STEP_PIN = D7;
-const int RELAY_PINS[] = {D1, D2, D6};       // chain order: A, B, C
-const bool RELAY_ACTIVE_HIGH[] = {true, true, true};
+const int STEP_PIN = D0;                     // moved off D7 in v0.3 (relay D)
+const int RELAY_PINS[] = {D1, D2, D6, D7};   // chain order: A, B, C, D
+const bool RELAY_ACTIVE_HIGH[] = {true, true, true, true};
 const int N_RELAYS = sizeof(RELAY_PINS) / sizeof(RELAY_PINS[0]);
 const int N_POS = N_RELAYS + 1;
 const int LED = LED_BUILTIN;                 // D4, active low
