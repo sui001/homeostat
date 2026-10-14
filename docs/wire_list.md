@@ -1,4 +1,4 @@
-# Wire list: Ashby unknown machine on the 5-stud uniselector
+# Wire list: Ashby unknown machine (2 switches, 2 LEDs) on the 5-stud uniselector
 
 Every wire, pin to pin. Tick them off as you go. Diagrams:
 [ashby_machine.svg](images/ashby_machine.svg) and [wiring_unit_v03.svg](images/wiring_unit_v03.svg).
@@ -50,40 +50,46 @@ Relays B, C, D: jumper on HIGH trigger.
 The studs are then: **STUD 1** = A NC, **STUD 2** = B NC, **STUD 3** = C NC,
 **STUD 4** = D NC, **STUD 5** = D NO.
 
-## Diodes (the random wiring)
-
-Plain end on the stud, **stripe end on the bus**. A bus is just a junction:
-a breadboard strip or a terminal.
-
-| # | Stud (plain end) | Bus (stripe end) |
-|---|---|---|
-| 25 | STUD 2 (B NC) | bus P |
-| 26 | STUD 3 (C NC) | bus Q |
-| 27 | STUD 5 (D NO) | bus Q |
-| 28 | STUD 3 (C NC) | bus R |
-| 29 | STUD 4 (D NC) | bus R |
-| 30 | STUD 1 (A NC) | bus U |
-| 31 | STUD 5 (D NO) | bus U |
-
-## Lamps (two LEDs per lamp, under one cover)
+## The random wiring (studs to LEDs)
 
 | # | From | To |
 |---|---|---|
-| 32 | bus P | 220 Ω → LED 1-up **long leg** |
-| 33 | bus Q | 220 Ω → LED 1-down **long leg** |
-| 34 | bus R | 220 Ω → LED 2-up **long leg** |
-| 35 | bus U | 220 Ω → LED 2-down **long leg** |
-| 36 | LED 1-up **short leg** | toggle 1 **up** outer pin |
-| 37 | LED 1-down **short leg** | toggle 1 **down** outer pin |
-| 38 | LED 2-up **short leg** | toggle 2 **up** outer pin |
-| 39 | LED 2-down **short leg** | toggle 2 **down** outer pin |
-| 40 | toggle 1 **middle** pin | GND rail |
-| 41 | toggle 2 **middle** pin | GND rail |
+| 25 | STUD 2 (relay B NC) | LED 1 point |
+| 26 | STUD 5 (relay D NO) | LED 1 point |
+| 27 | STUD 4 (relay D NC) | LED 2 point |
+| 28 | STUD 3 (relay C NC) | diode, **stripe end** to LED 1 point |
+| 29 | STUD 3 (relay C NC) | diode, **stripe end** to LED 2 point |
 
-**Which outer pin is "up":** the one the middle pin connects to when the lever
-is up. On most toggles that is the pin on the side *away* from the lever.
-Check with a meter on continuity. If a lamp is lit at the start (both up, wiper
-on stud 1), swap that toggle's two outer wires.
+STUD 1 (relay A NC) is left unconnected, so stud 1 is dark. An "LED point" is
+just a junction: a breadboard strip or a terminal.
+
+| Stud | LED 1 | LED 2 |
+|---|---|---|
+| 1 | off | off |
+| 2 | ON | off |
+| 3 | ON | ON |
+| 4 | off | ON |
+| 5 | ON | off |
+
+## LEDs
+
+| # | From | To |
+|---|---|---|
+| 30 | LED 1 point | 220 Ω → LED 1 **long leg** |
+| 31 | LED 1 **short leg** | GND rail |
+| 32 | LED 2 point | 220 Ω → LED 2 **long leg** |
+| 33 | LED 2 **short leg** | GND rail |
+
+## Switches (3-pin)
+
+| # | From | To |
+|---|---|---|
+| 34 | switch 1 **middle** pin | GND rail |
+| 35 | switch 1 **one outer** pin | SuperMini **GP3** |
+| 36 | switch 2 **middle** pin | GND rail |
+| 37 | switch 2 **one outer** pin | SuperMini **GP4** |
+
+The other outer pin on each switch is unused. Either outer pin works.
 
 ## SuperMini (flip to pulse)
 
@@ -91,14 +97,14 @@ Header positions, USB at the top:
 
 | # | SuperMini pin | Header position | To |
 |---|---|---|---|
-| 42 | **5V** | right row 1 | +5V rail |
-| 43 | **GND** | right row 2 | GND rail |
-| 44 | **GP3** | left row 5 | toggle 1 **up** outer pin (same pin as wire 36) |
-| 45 | **GP4** | left row 6 | toggle 2 **up** outer pin (same pin as wire 38) |
-| 46 | **GP5** | left row 7 | D1 mini **D5** (COIL IN) |
+| 38 | **5V** | right row 1 | +5V rail |
+| 39 | **GND** | right row 2 | GND rail |
+| 40 | **GP3** | left row 5 | switch 1 outer pin (wire 35) |
+| 41 | **GP4** | left row 6 | switch 2 outer pin (wire 37) |
+| 42 | **GP5** | left row 7 | D1 mini **D5** (COIL IN) |
 
-Unplug the +5V rail wire (42) while the SuperMini is on USB for flashing.
+Unplug the +5V rail wire (38) while the SuperMini is on USB for flashing.
 
 ## Count
 
-46 wires, 7 diodes, 4 LEDs, 4 × 220 Ω, 2 toggles, 1 buck.
+42 wires, 2 diodes, 2 LEDs, 2 × 220 Ω, 2 switches, 1 buck.
