@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1260" viewBox="0 0 1600 1260" font-family="Segoe UI, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1360" viewBox="0 0 1600 1360" font-family="Segoe UI, Arial, sans-serif">
 <rect width="100%" height="100%" fill="#ffffff"/>
 <text x="30" y="44" font-size="26" text-anchor="start" font-weight="bold" fill="#000">Ashby unknown machine: 2 toggles, 2 lamps, a 5-stud uniselector hidden inside</text>
-<text x="30" y="72" font-size="16" text-anchor="start" font-weight="normal" fill="#000">Each lamp has a toggle in front of it choosing between two random groups of studs. Every flip moves a toggle AND steps the stud.</text>
+<text x="30" y="72" font-size="16" text-anchor="start" font-weight="normal" fill="#000">3-pin toggle version. Each toggle chooses which of its lamp&#x27;s two LEDs can light, and every flip also steps the hidden stud.</text>
 <rect x="40" y="150" width="260" height="500" rx="10" fill="#1a1a1a" stroke="#000" stroke-width="2.5"/>
 <text x="170" y="186" font-size="18" text-anchor="middle" font-weight="bold" fill="#ffffff">uniselector unit</text>
 <text x="170" y="208" font-size="13" text-anchor="middle" font-weight="normal" fill="#ffffff">D1 mini + 4 relays</text>
@@ -43,13 +43,12 @@
 <polyline points="309,262 331,262" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
 <polyline points="314,267 326,267" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
 <polyline points="318,272 322,272" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="1480,165 1540,165 1540,820 1420,820" fill="none" stroke="#e00000" stroke-width="3" stroke-linejoin="round"/>
 <polyline points="300,420 850,420" fill="none" stroke="#008a00" stroke-width="3" stroke-linejoin="round"/>
 <polyline points="300,465 850,465" fill="none" stroke="#008a00" stroke-width="3" stroke-linejoin="round"/>
 <polyline points="300,510 850,510" fill="none" stroke="#008a00" stroke-width="3" stroke-linejoin="round"/>
 <polyline points="300,555 850,555" fill="none" stroke="#008a00" stroke-width="3" stroke-linejoin="round"/>
 <polyline points="300,600 850,600" fill="none" stroke="#008a00" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="480,395 480,820" fill="none" stroke="#0050ff" stroke-width="3.5" stroke-linejoin="round"/>
+<polyline points="480,395 480,830" fill="none" stroke="#0050ff" stroke-width="3.5" stroke-linejoin="round"/>
 <text x="480" y="385" font-size="16" text-anchor="middle" font-weight="bold" fill="#0050ff">P</text>
 <circle cx="434" cy="465" r="4" fill="#008a00" stroke="#008a00" stroke-width="2.5"/>
 <polyline points="434,465 434,483" fill="none" stroke="#008a00" stroke-width="2.5" stroke-linejoin="round"/>
@@ -58,7 +57,7 @@
 <polygon points="449.0,475 449.0,491 463.0,483" fill="#008a00" stroke="#008a00" stroke-width="1.5"/>
 <polyline points="464.0,474 464.0,492" fill="none" stroke="#008a00" stroke-width="3" stroke-linejoin="round"/>
 <circle cx="480" cy="483" r="4" fill="#0050ff" stroke="#0050ff" stroke-width="2.5"/>
-<polyline points="560,395 560,820" fill="none" stroke="#0050ff" stroke-width="3.5" stroke-linejoin="round"/>
+<polyline points="560,395 560,830" fill="none" stroke="#0050ff" stroke-width="3.5" stroke-linejoin="round"/>
 <text x="560" y="385" font-size="16" text-anchor="middle" font-weight="bold" fill="#0050ff">Q</text>
 <circle cx="514" cy="510" r="4" fill="#008a00" stroke="#008a00" stroke-width="2.5"/>
 <polyline points="514,510 514,528" fill="none" stroke="#008a00" stroke-width="2.5" stroke-linejoin="round"/>
@@ -74,7 +73,7 @@
 <polygon points="529.0,610 529.0,626 543.0,618" fill="#008a00" stroke="#008a00" stroke-width="1.5"/>
 <polyline points="544.0,609 544.0,627" fill="none" stroke="#008a00" stroke-width="3" stroke-linejoin="round"/>
 <circle cx="560" cy="618" r="4" fill="#0050ff" stroke="#0050ff" stroke-width="2.5"/>
-<polyline points="700,395 700,820" fill="none" stroke="#0050ff" stroke-width="3.5" stroke-linejoin="round"/>
+<polyline points="700,395 700,830" fill="none" stroke="#0050ff" stroke-width="3.5" stroke-linejoin="round"/>
 <text x="700" y="385" font-size="16" text-anchor="middle" font-weight="bold" fill="#0050ff">R</text>
 <circle cx="654" cy="510" r="4" fill="#008a00" stroke="#008a00" stroke-width="2.5"/>
 <polyline points="654,510 654,528" fill="none" stroke="#008a00" stroke-width="2.5" stroke-linejoin="round"/>
@@ -90,7 +89,7 @@
 <polygon points="669.0,565 669.0,581 683.0,573" fill="#008a00" stroke="#008a00" stroke-width="1.5"/>
 <polyline points="684.0,564 684.0,582" fill="none" stroke="#008a00" stroke-width="3" stroke-linejoin="round"/>
 <circle cx="700" cy="573" r="4" fill="#0050ff" stroke="#0050ff" stroke-width="2.5"/>
-<polyline points="780,395 780,820" fill="none" stroke="#0050ff" stroke-width="3.5" stroke-linejoin="round"/>
+<polyline points="780,395 780,830" fill="none" stroke="#0050ff" stroke-width="3.5" stroke-linejoin="round"/>
 <text x="780" y="385" font-size="16" text-anchor="middle" font-weight="bold" fill="#0050ff">U</text>
 <circle cx="734" cy="420" r="4" fill="#008a00" stroke="#008a00" stroke-width="2.5"/>
 <polyline points="734,420 734,438" fill="none" stroke="#008a00" stroke-width="2.5" stroke-linejoin="round"/>
@@ -109,81 +108,89 @@
 <text x="870" y="425" font-size="13" text-anchor="start" font-weight="bold" fill="#008a00">← studs</text>
 <text x="40" y="680" font-size="13" text-anchor="start" font-weight="bold" fill="#008a00">One diode per stud in a group,</text>
 <text x="40" y="698" font-size="13" text-anchor="start" font-weight="bold" fill="#008a00">stripe towards the blue bus.</text>
-<circle cx="520" cy="880" r="4" fill="#000" stroke="#000" stroke-width="2.5"/>
-<circle cx="480" cy="820" r="4" fill="#000" stroke="#000" stroke-width="2.5"/>
-<circle cx="560" cy="820" r="4" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
-<polyline points="520,880 486.0,829.0" fill="none" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
-<text x="506" y="885" font-size="13" text-anchor="end" font-weight="bold" fill="#000">toggle 1, pole A</text>
-<text x="470" y="824" font-size="12" text-anchor="end" font-weight="normal" fill="#000">up</text>
-<text x="570" y="824" font-size="12" text-anchor="start" font-weight="normal" fill="#000">down</text>
-<polyline points="520,880 520,930" fill="none" stroke="#0050ff" stroke-width="3" stroke-linejoin="round"/>
-<polygon points="507,930 533,930 520,950" fill="#ffd400" stroke="#000" stroke-width="2.5"/>
-<polyline points="507,950 533,950" fill="none" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
-<text x="542" y="946" font-size="16" text-anchor="start" font-weight="bold" fill="#000">LED 1</text>
-<polyline points="520,950 520,975" fill="none" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
-<rect x="512" y="975" width="16" height="40" rx="2" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
-<text x="534" y="1000" font-size="12" text-anchor="start" font-weight="normal" fill="#000">220 Ω</text>
-<polyline points="520,1015 520,1030" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="520,1030 520,1040" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="509,1040 531,1040" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="514,1045 526,1045" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="518,1050 522,1050" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
-<circle cx="740" cy="880" r="4" fill="#000" stroke="#000" stroke-width="2.5"/>
-<circle cx="700" cy="820" r="4" fill="#000" stroke="#000" stroke-width="2.5"/>
-<circle cx="780" cy="820" r="4" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
-<polyline points="740,880 706.0,829.0" fill="none" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
-<text x="726" y="885" font-size="13" text-anchor="end" font-weight="bold" fill="#000">toggle 2, pole A</text>
-<text x="690" y="824" font-size="12" text-anchor="end" font-weight="normal" fill="#000">up</text>
-<text x="790" y="824" font-size="12" text-anchor="start" font-weight="normal" fill="#000">down</text>
-<polyline points="740,880 740,930" fill="none" stroke="#0050ff" stroke-width="3" stroke-linejoin="round"/>
-<polygon points="727,930 753,930 740,950" fill="#ffd400" stroke="#000" stroke-width="2.5"/>
-<polyline points="727,950 753,950" fill="none" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
-<text x="762" y="946" font-size="16" text-anchor="start" font-weight="bold" fill="#000">LED 2</text>
-<polyline points="740,950 740,975" fill="none" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
-<rect x="732" y="975" width="16" height="40" rx="2" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
-<text x="754" y="1000" font-size="12" text-anchor="start" font-weight="normal" fill="#000">220 Ω</text>
-<polyline points="740,1015 740,1030" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="740,1030 740,1040" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="729,1040 751,1040" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="734,1045 746,1045" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="738,1050 742,1050" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
-<rect x="1200" y="700" width="220" height="260" rx="8" fill="#cfe6ff" stroke="#000" stroke-width="2.5"/>
-<text x="1310" y="730" font-size="16" text-anchor="middle" font-weight="bold" fill="#000">ESP32-S3</text>
-<text x="1310" y="750" font-size="16" text-anchor="middle" font-weight="bold" fill="#000">SuperMini</text>
-<text x="1310" y="770" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">flip → one pulse</text>
-<text x="1208" y="795" font-size="14" text-anchor="start" font-weight="bold" fill="#000">GP3</text>
-<text x="1208" y="875" font-size="14" text-anchor="start" font-weight="bold" fill="#000">GP4</text>
-<text x="1208" y="935" font-size="14" text-anchor="start" font-weight="bold" fill="#000">GP5</text>
-<text x="1412" y="825" font-size="14" text-anchor="end" font-weight="bold" fill="#000">5V</text>
-<text x="1412" y="905" font-size="14" text-anchor="end" font-weight="bold" fill="#000">GND</text>
-<polyline points="1420,900 1450,900 1450,912" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="1450,912 1450,922" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="1439,922 1461,922" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="1444,927 1456,927" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="1448,932 1452,932" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
-<circle cx="1140" cy="790" r="4" fill="#000" stroke="#000" stroke-width="2.5"/>
-<circle cx="1100" cy="772" r="4" fill="#000" stroke="#000" stroke-width="2.5"/>
-<circle cx="1100" cy="808" r="4" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
-<polyline points="1140,790 1106.0,774.7" fill="none" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="1140,790 1200,790" fill="none" stroke="#ff6a00" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="1100,808 1070,808 1070,814" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="1070,814 1070,824" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="1059,824 1081,824" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="1064,829 1076,829" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="1068,834 1072,834" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
-<text x="1060" y="768" font-size="13" text-anchor="end" font-weight="bold" fill="#000">toggle 1, pole B</text>
-<circle cx="1140" cy="870" r="4" fill="#000" stroke="#000" stroke-width="2.5"/>
-<circle cx="1100" cy="852" r="4" fill="#000" stroke="#000" stroke-width="2.5"/>
-<circle cx="1100" cy="888" r="4" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
-<polyline points="1140,870 1106.0,854.7" fill="none" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="1140,870 1200,870" fill="none" stroke="#ff6a00" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="1100,888 1070,888 1070,894" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="1070,894 1070,904" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="1059,904 1081,904" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="1064,909 1076,909" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="1068,914 1072,914" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
-<text x="1060" y="848" font-size="13" text-anchor="end" font-weight="bold" fill="#000">toggle 2, pole B</text>
-<polyline points="1200,930 930,930 930,110 340,110 340,290 300,290" fill="none" stroke="#ff6a00" stroke-width="3.5" stroke-linejoin="round"/>
+<rect x="472" y="830" width="16" height="40" rx="2" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
+<polyline points="480,870 480,890" fill="none" stroke="#0050ff" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="468,890 492,890 480,908" fill="#ffd400" stroke="#000" stroke-width="2.5"/>
+<polyline points="468,908 492,908" fill="none" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="480,908 480,960" fill="none" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+<text x="494" y="900" font-size="11" text-anchor="start" font-weight="normal" fill="#000">long</text>
+<text x="494" y="922" font-size="11" text-anchor="start" font-weight="normal" fill="#000">short</text>
+<rect x="552" y="830" width="16" height="40" rx="2" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
+<polyline points="560,870 560,890" fill="none" stroke="#0050ff" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="548,890 572,890 560,908" fill="#ffd400" stroke="#000" stroke-width="2.5"/>
+<polyline points="548,908 572,908" fill="none" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="560,908 560,960" fill="none" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+<text x="574" y="900" font-size="11" text-anchor="start" font-weight="normal" fill="#000">long</text>
+<text x="574" y="922" font-size="11" text-anchor="start" font-weight="normal" fill="#000">short</text>
+<rect x="692" y="830" width="16" height="40" rx="2" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
+<polyline points="700,870 700,890" fill="none" stroke="#0050ff" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="688,890 712,890 700,908" fill="#ffd400" stroke="#000" stroke-width="2.5"/>
+<polyline points="688,908 712,908" fill="none" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="700,908 700,960" fill="none" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+<text x="714" y="900" font-size="11" text-anchor="start" font-weight="normal" fill="#000">long</text>
+<text x="714" y="922" font-size="11" text-anchor="start" font-weight="normal" fill="#000">short</text>
+<rect x="772" y="830" width="16" height="40" rx="2" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
+<polyline points="780,870 780,890" fill="none" stroke="#0050ff" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="768,890 792,890 780,908" fill="#ffd400" stroke="#000" stroke-width="2.5"/>
+<polyline points="768,908 792,908" fill="none" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="780,908 780,960" fill="none" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+<text x="794" y="900" font-size="11" text-anchor="start" font-weight="normal" fill="#000">long</text>
+<text x="794" y="922" font-size="11" text-anchor="start" font-weight="normal" fill="#000">short</text>
+<text x="470" y="846" font-size="12" text-anchor="end" font-weight="normal" fill="#000">220 Ω</text>
+<rect x="450" y="878" width="140" height="42" rx="18" fill="none" stroke="#c98a00" stroke-width="2.5" stroke-dasharray="6 4"/>
+<text x="444" y="904" font-size="13" text-anchor="end" font-weight="bold" fill="#c98a00">lamp 1</text>
+<circle cx="480" cy="960" r="4" fill="#000" stroke="#000" stroke-width="2.5"/>
+<circle cx="560" cy="960" r="4" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
+<circle cx="520" cy="1015" r="4" fill="#000" stroke="#000" stroke-width="2.5"/>
+<polyline points="520,1015 486.0,968.25" fill="none" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+<text x="472" y="980" font-size="12" text-anchor="end" font-weight="normal" fill="#000">up</text>
+<text x="568" y="980" font-size="12" text-anchor="start" font-weight="normal" fill="#000">down</text>
+<text x="534" y="1032" font-size="13" text-anchor="start" font-weight="bold" fill="#000">toggle 1 COM</text>
+<polyline points="520,1015 520,1040" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="520,1040 520,1050" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="509,1050 531,1050" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="514,1055 526,1055" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="518,1060 522,1060" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
+<rect x="670" y="878" width="140" height="42" rx="18" fill="none" stroke="#c98a00" stroke-width="2.5" stroke-dasharray="6 4"/>
+<text x="664" y="904" font-size="13" text-anchor="end" font-weight="bold" fill="#c98a00">lamp 2</text>
+<circle cx="700" cy="960" r="4" fill="#000" stroke="#000" stroke-width="2.5"/>
+<circle cx="780" cy="960" r="4" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
+<circle cx="740" cy="1015" r="4" fill="#000" stroke="#000" stroke-width="2.5"/>
+<polyline points="740,1015 706.0,968.25" fill="none" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+<text x="692" y="980" font-size="12" text-anchor="end" font-weight="normal" fill="#000">up</text>
+<text x="788" y="980" font-size="12" text-anchor="start" font-weight="normal" fill="#000">down</text>
+<text x="754" y="1032" font-size="13" text-anchor="start" font-weight="bold" fill="#000">toggle 2 COM</text>
+<polyline points="740,1015 740,1040" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="740,1040 740,1050" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="729,1050 751,1050" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="734,1055 746,1055" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="738,1060 742,1060" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
+<text x="40" y="760" font-size="13" text-anchor="start" font-weight="bold" fill="#c98a00">Each lamp = two LEDs under one cover.</text>
+<text x="40" y="778" font-size="13" text-anchor="start" font-weight="normal" fill="#c98a00">The toggle grounds one or the other,</text>
+<text x="40" y="796" font-size="13" text-anchor="start" font-weight="normal" fill="#c98a00">so only the LED matching its position</text>
+<text x="40" y="814" font-size="13" text-anchor="start" font-weight="normal" fill="#c98a00">can light.</text>
+<rect x="1200" y="1000" width="220" height="200" rx="8" fill="#cfe6ff" stroke="#000" stroke-width="2.5"/>
+<text x="1310" y="1030" font-size="16" text-anchor="middle" font-weight="bold" fill="#000">ESP32-S3</text>
+<text x="1310" y="1050" font-size="16" text-anchor="middle" font-weight="bold" fill="#000">SuperMini</text>
+<text x="1310" y="1070" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">flip → one pulse</text>
+<text x="1208" y="1105" font-size="14" text-anchor="start" font-weight="bold" fill="#000">GP3</text>
+<text x="1208" y="1135" font-size="14" text-anchor="start" font-weight="bold" fill="#000">GP4</text>
+<text x="1208" y="1175" font-size="14" text-anchor="start" font-weight="bold" fill="#000">GP5</text>
+<text x="1412" y="1105" font-size="14" text-anchor="end" font-weight="bold" fill="#000">5V</text>
+<text x="1412" y="1170" font-size="14" text-anchor="end" font-weight="bold" fill="#000">GND</text>
+<polyline points="1420,1165 1450,1165 1450,1175" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1450,1175 1450,1185" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1439,1185 1461,1185" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1444,1190 1456,1190" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1448,1195 1452,1195" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1480,165 1540,165 1540,1100 1420,1100" fill="none" stroke="#e00000" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="480,940 440,940 440,1100 1200,1100" fill="none" stroke="#ff6a00" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="480" cy="940" r="4" fill="#ff6a00" stroke="#ff6a00" stroke-width="2.5"/>
+<polyline points="700,940 660,940 660,1130 1200,1130" fill="none" stroke="#ff6a00" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="700" cy="940" r="4" fill="#ff6a00" stroke="#ff6a00" stroke-width="2.5"/>
+<text x="1060" y="1094" font-size="12" text-anchor="end" font-weight="bold" fill="#ff6a00">GP3 ← toggle 1 up pin</text>
+<text x="1060" y="1124" font-size="12" text-anchor="end" font-weight="bold" fill="#ff6a00">GP4 ← toggle 2 up pin</text>
+<polyline points="1200,1170 930,1170 930,110 340,110 340,290 300,290" fill="none" stroke="#ff6a00" stroke-width="3.5" stroke-linejoin="round"/>
 <text x="640" y="104" font-size="13" text-anchor="middle" font-weight="bold" fill="#ff6a00">GP5 → COIL IN: one pulse per flip</text>
 <rect x="960" y="255" width="520" height="390" rx="10" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
 <text x="980" y="285" font-size="15" text-anchor="start" font-weight="bold" fill="#000">The rolled wiring (5 studs × 4 toggle positions)</text>
@@ -223,8 +230,8 @@
 <text x="980" y="562" font-size="13" text-anchor="start" font-weight="normal" fill="#000">toggle position shows 3 or 4 lamp patterns.</text>
 <text x="980" y="590" font-size="13" text-anchor="start" font-weight="normal" fill="#000">Re-roll any time: change which studs get a</text>
 <text x="980" y="608" font-size="13" text-anchor="start" font-weight="normal" fill="#000">diode on which bus. Ashby used random tables.</text>
-<text x="30" y="1110" font-size="14" text-anchor="start" font-weight="normal" fill="#000">Toggles must be DPDT (6 pins): pole A routes the lamp, pole B tells the SuperMini it was flipped. Same lever, two separate circuits.</text>
-<text x="30" y="1136" font-size="14" text-anchor="start" font-weight="normal" fill="#000">Which outer pin is &quot;up&quot; is opposite to the lever on most toggles. If a lamp is lit with both up and the wiper on stud 1, swap that toggle&#x27;s two pole A throw wires.</text>
-<text x="30" y="1162" font-size="14" text-anchor="start" font-weight="normal" fill="#000">Pole B: COM to the GP pin, one outer pin to GND, the other unused. Shared grounds: supply −, SuperMini GND, uniselector G, LED resistors.</text>
-<text x="30" y="1188" font-size="14" text-anchor="start" font-weight="normal" fill="#000">The uniselector unit runs its own firmware and knows nothing about lamps. The SuperMini only turns flips into pulses. The pattern lives in the diodes.</text>
+<text x="30" y="1240" font-size="14" text-anchor="start" font-weight="normal" fill="#000">3-pin toggles: COM to GND, the two outer pins to the short legs of that lamp&#x27;s two LEDs. LED long legs go through 220 Ω to their bus.</text>
+<text x="30" y="1266" font-size="14" text-anchor="start" font-weight="normal" fill="#000">The SuperMini reads each toggle&#x27;s up pin with its internal pull-up: LOW when the toggle grounds it, HIGH when it doesn&#x27;t. Never above 3.3 V there.</text>
+<text x="30" y="1292" font-size="14" text-anchor="start" font-weight="normal" fill="#000">Which outer pin is up is opposite to the lever on most toggles. If a lamp is lit with both up and the wiper on stud 1, swap that toggle&#x27;s two outer wires.</text>
+<text x="30" y="1318" font-size="14" text-anchor="start" font-weight="normal" fill="#000">Shared grounds: supply −, SuperMini GND, uniselector G, toggle COMs. The uniselector knows nothing about lamps; the pattern lives in the diodes.</text>
 </svg>

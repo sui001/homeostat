@@ -60,9 +60,9 @@ def spdt(com, up, down, label):
         tx(com[0] - 14, com[1] + 5, label, 13, 'end')
 
 
-W, H = 1600, 1260
+W, H = 1600, 1360
 tx(30, 44, 'Ashby unknown machine: 2 toggles, 2 lamps, a 5-stud uniselector hidden inside', 26)
-tx(30, 72, 'Each lamp has a toggle in front of it choosing between two random groups of studs. Every flip moves a toggle AND steps the stud.', 16, weight='normal')
+tx(30, 72, "3-pin toggle version. Each toggle chooses which of its lamp's two LEDs can light, and every flip also steps the hidden stud.", 16, weight='normal')
 
 # uniselector unit block
 rect(40, 150, 260, 500, '#1a1a1a', '#000', 2.5, 10)
@@ -85,13 +85,12 @@ ln([(370, 190), (370, 350), (300, 350)], P5, 3.5); dot(370, 190, P5, 4)
 tx(380, 344, '5V feeds the wiper', 13, col=P5)
 ln([(1460, 210), (1460, 225)], GND); ground(1460, 225)
 ln([(300, 240), (320, 240), (320, 252)], GND); ground(320, 252)
-ln([(1480, 165), (1540, 165), (1540, 820), (1420, 820)], P5, 3)
 
 # stud lines and the diode matrix
 for n, y in studs.items():
     ln([(300, y), (850, y)], CON, 3)
 for g, (bx, members, desc) in GROUPS.items():
-    ln([(bx, 395), (bx, 820)], BUS, 3.5)
+    ln([(bx, 395), (bx, 830)], BUS, 3.5)
     tx(bx, 385, g, 16, 'middle', col=BUS)
     for n in members:
         y = studs[n]
@@ -103,33 +102,47 @@ tx(870, 425, '← studs', 13, col=CON)
 tx(40, 680, 'One diode per stud in a group,', 13, col=CON)
 tx(40, 698, 'stripe towards the blue bus.', 13, col=CON)
 
-# toggles, pole A (lamp side)
-for (gu, gd, cx, name, ledlab) in (('P', 'Q', 520, 'toggle 1, pole A', 'LED 1'), ('R', 'U', 740, 'toggle 2, pole A', 'LED 2')):
+# lamps: two LEDs per lamp, one per bus, resistor on the long-leg side
+for g, (bx, members, desc) in GROUPS.items():
+    rect(bx - 8, 830, 16, 40, '#ffffff', '#000', 2.5, 2)
+    ln([(bx, 870), (bx, 890)], BUS, 3)
+    e.append(f'<polygon points="{bx - 12},{890} {bx + 12},{890} {bx},{908}" fill="{LAMP}" stroke="#000" stroke-width="2.5"/>')
+    ln([(bx - 12, 908), (bx + 12, 908)], '#000', 3)
+    ln([(bx, 908), (bx, 960)], '#000', 3)
+    tx(bx + 14, 900, 'long', 11, weight='normal'); tx(bx + 14, 922, 'short', 11, weight='normal')
+tx(470, 846, '220 Ω', 12, 'end', 'normal')
+for (gu, gd, cx, lamp, tname) in (('P', 'Q', 520, 'lamp 1', 'toggle 1'), ('R', 'U', 740, 'lamp 2', 'toggle 2')):
     xu, xd = GROUPS[gu][0], GROUPS[gd][0]
-    spdt((cx, 880), (xu, 820), (xd, 820), name)
-    tx(xu - 10, 824, 'up', 12, 'end', 'normal'); tx(xd + 10, 824, 'down', 12, 'start', 'normal')
-    ln([(cx, 880), (cx, 930)], BUS, 3)
-    led(cx, 940, ledlab)
-    ln([(cx, 950), (cx, 975)], '#000', 3)
-    rect(cx - 8, 975, 16, 40, '#ffffff', '#000', 2.5, 2)
-    tx(cx + 14, 1000, '220 Ω', 12, weight='normal')
-    ln([(cx, 1015), (cx, 1030)], GND); ground(cx, 1030)
+    rect(xu - 30, 878, xd - xu + 60, 42, 'none', '#c98a00', 2.5, 18, '6 4')
+    tx(xu - 36, 904, lamp, 13, 'end', col='#c98a00')
+    # toggle: throws at the bottom of each LED, COM below to GND
+    dot(xu, 960, '#000', 4); dot(xd, 960, '#000', 4, '#ffffff')
+    dot(cx, 1015, '#000', 4)
+    ln([(cx, 1015), (cx + (xu - cx) * 0.85, 1015 + (960 - 1015) * 0.85)], '#000', 3)
+    tx(xu - 8, 980, 'up', 12, 'end', 'normal'); tx(xd + 8, 980, 'down', 12, 'start', 'normal')
+    tx(cx + 14, 1032, tname + ' COM', 13)
+    ln([(cx, 1015), (cx, 1040)], GND); ground(cx, 1040)
+tx(40, 760, 'Each lamp = two LEDs under one cover.', 13, col='#c98a00')
+tx(40, 778, 'The toggle grounds one or the other,', 13, col='#c98a00', weight='normal')
+tx(40, 796, 'so only the LED matching its position', 13, col='#c98a00', weight='normal')
+tx(40, 814, 'can light.', 13, col='#c98a00', weight='normal')
 
-# SuperMini and toggles, pole B (sense side)
-rect(1200, 700, 220, 260, '#cfe6ff')
-tx(1310, 730, 'ESP32-S3', 16, 'middle'); tx(1310, 750, 'SuperMini', 16, 'middle')
-tx(1310, 770, 'flip → one pulse', 12, 'middle', 'normal')
-for name, y in (('GP3', 790), ('GP4', 870), ('GP5', 930)):
+# SuperMini: reads each toggle's "up" throw, pulses COIL IN
+rect(1200, 1000, 220, 200, '#cfe6ff')
+tx(1310, 1030, 'ESP32-S3', 16, 'middle'); tx(1310, 1050, 'SuperMini', 16, 'middle')
+tx(1310, 1070, 'flip → one pulse', 12, 'middle', 'normal')
+for name, y in (('GP3', 1100), ('GP4', 1130), ('GP5', 1170)):
     tx(1208, y + 5, name, 14)
-tx(1412, 825, '5V', 14, 'end'); tx(1412, 905, 'GND', 14, 'end')
-ln([(1420, 900), (1450, 900), (1450, 912)], GND); ground(1450, 912)
-for y, name in ((790, 'toggle 1, pole B'), (870, 'toggle 2, pole B')):
-    spdt((1140, y), (1100, y - 18), (1100, y + 18), '')
-    ln([(1140, y), (1200, y)], SIG)
-    ln([(1100, y + 18), (1070, y + 18), (1070, y + 24)], GND); ground(1070, y + 24)
-    tx(1060, y - 22, name, 13, 'end')
+tx(1412, 1105, '5V', 14, 'end'); tx(1412, 1170, 'GND', 14, 'end')
+ln([(1420, 1165), (1450, 1165), (1450, 1175)], GND); ground(1450, 1175)
+ln([(1480, 165), (1540, 165), (1540, 1100), (1420, 1100)], P5, 3)
+# sense wires from each toggle's up throw (= short leg of that LED)
+ln([(480, 940), (440, 940), (440, 1100), (1200, 1100)], SIG, 3); dot(480, 940, SIG, 4)
+ln([(700, 940), (660, 940), (660, 1130), (1200, 1130)], SIG, 3); dot(700, 940, SIG, 4)
+tx(1060, 1094, 'GP3 ← toggle 1 up pin', 12, 'end', col=SIG)
+tx(1060, 1124, 'GP4 ← toggle 2 up pin', 12, 'end', col=SIG)
 # GP5 -> COIL IN
-ln([(1200, 930), (930, 930), (930, 110), (340, 110), (340, 290), (300, 290)], SIG, 3.5)
+ln([(1200, 1170), (930, 1170), (930, 110), (340, 110), (340, 290), (300, 290)], SIG, 3.5)
 tx(640, 104, 'GP5 → COIL IN: one pulse per flip', 13, 'middle', col=SIG)
 
 # the rolled wiring table
@@ -155,13 +168,13 @@ tx(980, 590, 'Re-roll any time: change which studs get a', 13, weight='normal')
 tx(980, 608, 'diode on which bus. Ashby used random tables.', 13, weight='normal')
 
 notes = [
-    'Toggles must be DPDT (6 pins): pole A routes the lamp, pole B tells the SuperMini it was flipped. Same lever, two separate circuits.',
-    'Which outer pin is "up" is opposite to the lever on most toggles. If a lamp is lit with both up and the wiper on stud 1, swap that toggle\'s two pole A throw wires.',
-    'Pole B: COM to the GP pin, one outer pin to GND, the other unused. Shared grounds: supply −, SuperMini GND, uniselector G, LED resistors.',
-    'The uniselector unit runs its own firmware and knows nothing about lamps. The SuperMini only turns flips into pulses. The pattern lives in the diodes.',
+    "3-pin toggles: COM to GND, the two outer pins to the short legs of that lamp's two LEDs. LED long legs go through 220 Ω to their bus.",
+    "The SuperMini reads each toggle's up pin with its internal pull-up: LOW when the toggle grounds it, HIGH when it doesn't. Never above 3.3 V there.",
+    "Which outer pin is up is opposite to the lever on most toggles. If a lamp is lit with both up and the wiper on stud 1, swap that toggle's two outer wires.",
+    "Shared grounds: supply −, SuperMini GND, uniselector G, toggle COMs. The uniselector knows nothing about lamps; the pattern lives in the diodes.",
 ]
 for i, t in enumerate(notes):
-    tx(30, 1110 + i * 26, t, 14, weight='normal')
+    tx(30, 1240 + i * 26, t, 14, weight='normal')
 
 svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
        f'font-family="Segoe UI, Arial, sans-serif">\n<rect width="100%" height="100%" fill="#ffffff"/>\n'
