@@ -77,7 +77,15 @@ wiper back in.
 
 ## Building it
 
-### Option 2: ULN2003 stepper board (start here)
+### Build v0.2: what is actually on the bench
+
+A Wemos D1 mini (ESP8266) and three SPDT relay modules, chained into a
+4-position selector. No 12 V needed. Firmware:
+[`firmware/uniselector_chain_d1mini/`](firmware/uniselector_chain_d1mini/uniselector_chain_d1mini.ino).
+
+![Build v0.2 wiring](docs/images/wiring_d1mini_chain.svg)
+
+### Option 2: ULN2003 stepper board
 
 The ULN2003 boards are the cheap 28BYJ stepper drivers. One board gives you
 the STEP coil plus 3 positions. Three boards give a 10-position decade, so a
