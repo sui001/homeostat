@@ -128,8 +128,9 @@ for an ESP32-S3 SuperMini.
 
 ## Status
 
-Firmware written and compiling, not yet run on hardware. I am gathering the
-parts now, then I'll build it from what I actually have.
+14 Oct 2026: build v0.2 works on the bench. D1 mini plus three chained relays,
+four studs, stepping 1 to 4 and back to 1 in order, with a nice little click.
+Position memory survives a power cycle.
 
 ## Repo
 
