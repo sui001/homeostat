@@ -22,7 +22,7 @@
 #include <ESP8266WiFi.h>
 #include <EEPROM.h>
 
-#define VERSION "0.2"
+#define VERSION "0.2.1"
 
 // ---- pins --------------------------------------------------------------
 const int COIL_IN  = D5;
@@ -69,7 +69,7 @@ bool advance() {
   if (pos == 0) wiperTo(0);                  // wrap: everything drops, A first
   else setRelay(pos - 1, true);              // one more relay pulls in
   dirty = true;
-  digitalWrite(LED, LOW); delay(5); digitalWrite(LED, HIGH);
+  digitalWrite(LED, LOW); delay(60); digitalWrite(LED, HIGH);   // visible blink per step
   Serial.printf("step -> stud %d\n", pos + 1);
   return true;
 }
