@@ -10,6 +10,9 @@ It is not trying to be efficient. A microcontroller doing one ratchet's job is
 wasteful on purpose. The point is a similar function: **a physical, mechanical
 switching of circuits**, with real metal contacts that click.
 
+The idea came from Professor Thomas Fischer, who put the uniselector in my
+head and left it there.
+
 ## What a uniselector actually does
 
 A uniselector makes no power of its own. It is a switch that picks **one path**
