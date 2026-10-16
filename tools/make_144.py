@@ -3,8 +3,9 @@
 Switch 1 fires X4 (Finder 26.08, 4 steps) and X3 (26.06, 3 steps) together; switch 2 fires
 Y4 and Y3. 4 and 3 share no factor, so each switch has 12 positions: 12 x 12 = 144.
 LED logic (found by search over all contact assignments, each contact used once):
-    LED 1 = (X4 c1 AND Y3 c1) OR (X4 c2 AND Y3 c2)
-    LED 2 = (X3 c1 AND Y4 c1) OR (X3 c2 AND Y4 c2)
+    LED 1 = (X4 c1 AND X3 c1) OR (Y4 c2 AND Y3 c1)
+    LED 2 = (X4 c2 AND X3 c2) OR (Y4 c1 AND Y3 c2)
+The first wiring (each row X and Y in series) stayed dark if only one switch was used.
 Assumed contact sequences (measure yours): 4-step 1 none, 2 c1, 3 c2, 4 both; 3-step 1 none, 2 c1, 3 c2.
 """
 import html, os
@@ -133,16 +134,16 @@ def rung(y1, y2, a, b, c, d, led):
     resistor_led(LX + 320, ym, led)
 
 
-rung(260, 340, 'X4 c1', 'Y3 c1', 'X4 c2', 'Y3 c2', 'LED 1')
-tx(960, 400, 'LED 1 = (X4 c1 and Y3 c1) or (X4 c2 and Y3 c2)', 14, col=CON)
-rung(480, 560, 'X3 c1', 'Y4 c1', 'X3 c2', 'Y4 c2', 'LED 2')
-tx(960, 620, 'LED 2 = (X3 c1 and Y4 c1) or (X3 c2 and Y4 c2)', 14, col=CON)
+rung(260, 340, 'X4 c1', 'X3 c1', 'Y4 c2', 'Y3 c1', 'LED 1')
+tx(960, 400, 'LED 1 = (X4 c1 and X3 c1) or (Y4 c2 and Y3 c1)', 14, col=CON)
+rung(480, 560, 'X4 c2', 'X3 c2', 'Y4 c1', 'Y3 c2', 'LED 2')
+tx(960, 620, 'LED 2 = (X4 c2 and X3 c2) or (Y4 c1 and Y3 c2)', 14, col=CON)
 tx(900, 670, 'Boxes in a row are in series: both must be closed.', 13, weight='normal')
 tx(900, 690, 'The two rows of a rung are in parallel: either one lights it.', 13, weight='normal')
-tx(900, 710, 'Every LED depends on both switches. Every contact is used once.', 13, weight='normal')
+tx(900, 710, "Each row pairs one switch's 4-step with its 3-step: it closes at one point in that switch's 12.", 13, weight='normal')
 tx(900, 750, 'Across all 144 states:', 14)
-tx(900, 772, '64 dark,  32 LED 1 only,  32 LED 2 only,  16 both.', 14, weight='normal')
-tx(900, 804, 'All 4 relays on step 1 = dark: a good starting point.', 13, weight='normal')
+tx(900, 772, '64 dark,  36 LED 1 only,  36 LED 2 only,  8 both.', 14, weight='normal')
+tx(900, 804, 'Either switch on its own still changes the lamps, each in its own 12-flick rhythm.', 13, weight='normal')
 
 notes = [
     'Purple = 12 V AC coils. Every "AC return" goes back to the plug pack\'s second terminal. Red and green = the 5 V USB charger side; all GND to its −.',
