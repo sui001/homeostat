@@ -1,4 +1,9 @@
-"""Generate ashby_no_mcu.svg: the Ashby box with two Finder 26.08 step relays and no microcontroller."""
+"""Generate ashby_no_mcu.svg: the Ashby box with two Finder 26.04 step relays and no microcontroller.
+
+26.04 sequence (Finder 26 series datasheet, sequence table): step 1 none, 2 both, 3 contact 3-4 only,
+4 contact 1-2 only. Which single contact comes first is read off the symbols; the two-relay test board confirms it.
+LED 1 = X(1-2) OR Y(3-4), LED 2 = X(3-4) AND Y(1-2): each flick changes the lamps in 10 of 16 states.
+"""
 import html, os
 
 AC = '#7a1fd6'; P5 = '#e00000'; GND = '#000000'; CON = '#008a00'; LAMP = '#ffd400'
@@ -44,12 +49,12 @@ def spring_toggle(x, y, label):
 def relay(x, y, name):
     rect(x, y, 260, 200, '#f3ecff', AC, 3, 12)
     tx(x + 130, y + 36, name, 18, 'middle', col=AC)
-    tx(x + 130, y + 58, 'Finder 26.08, 12 V AC', 12, 'middle', 'normal')
+    tx(x + 130, y + 58, 'Finder 26.04.8.012, 12 V AC', 12, 'middle', 'normal')
     for lab, dy in (('A1', 50), ('A2', 150)):
         dot(x, y + dy, AC, 6, '#ffffff'); tx(x + 14, y + dy + 5, lab, 14, col=AC)
     pins = {}
-    for lab, dy in (('contact 1 in', 30), ('contact 1 out', 70), ('contact 2 in', 130), ('contact 2 out', 170)):
-        dot(x + 260, y + dy, CON, 6, '#ffffff'); tx(x + 246, y + dy + 5, lab, 13, 'end', col=CON)
+    for lab, dy in (('1', 30), ('2', 70), ('3', 130), ('4', 170)):
+        dot(x + 260, y + dy, CON, 6, '#ffffff'); tx(x + 246, y + dy + 5, 'terminal ' + lab, 13, 'end', col=CON)
         pins[lab] = (x + 260, y + dy)
     pins['A1'] = (x, y + 50); pins['A2'] = (x, y + 150)
     return pins
@@ -91,19 +96,19 @@ tx(1190, 160, '5 V USB charger', 16, 'middle', col=P5)
 tx(1190, 184, '+ = 5V    − = GND', 13, 'middle', 'normal', P5)
 
 # LED wiring
-flag5(X['contact 1 in'][0], X['contact 1 in'][1])
-flag5(X['contact 2 in'][0], X['contact 2 in'][1])
-flag5(Y['contact 2 in'][0], Y['contact 2 in'][1])
-# LED 1 = X contact 1 OR Y contact 2 (parallel)
-ln([X['contact 1 out'], (1000, X['contact 1 out'][1]), (1000, 720)], CON)
-ln([Y['contact 2 out'], (1000, Y['contact 2 out'][1])], CON); dot(1000, Y['contact 2 out'][1], CON, 4)
-# LED 2 = X contact 2 AND Y contact 1 (series)
-ln([X['contact 2 out'], (880, X['contact 2 out'][1]), (880, Y['contact 1 in'][1]), Y['contact 1 in']], CON)
-ln([Y['contact 1 out'], (920, Y['contact 1 out'][1]), (920, 650), (1180, 650), (1180, 720)], CON)
-tx(1010, 360, 'LED 1 lights if X contact 1', 13, col=CON)
-tx(1010, 378, 'OR Y contact 2 is closed', 13, col=CON)
-tx(870, 384, 'LED 2: X contact 2', 13, 'end', col=CON)
-tx(870, 402, 'THEN Y contact 1', 13, 'end', col=CON)
+flag5(X['1'][0], X['1'][1])
+flag5(X['3'][0], X['3'][1])
+flag5(Y['3'][0], Y['3'][1])
+# LED 1 = X 1-2 OR Y 3-4 (parallel)
+ln([X['2'], (1000, X['2'][1]), (1000, 720)], CON)
+ln([Y['4'], (1000, Y['4'][1])], CON); dot(1000, Y['4'][1], CON, 4)
+# LED 2 = X 3-4 AND Y 1-2 (series)
+ln([X['4'], (880, X['4'][1]), (880, Y['1'][1]), Y['1']], CON)
+ln([Y['2'], (920, Y['2'][1]), (920, 650), (1180, 650), (1180, 720)], CON)
+tx(1010, 360, 'LED 1 lights if X 1–2', 13, col=CON)
+tx(1010, 378, 'OR Y 3–4 is closed', 13, col=CON)
+tx(870, 384, 'LED 2: X 3–4', 13, 'end', col=CON)
+tx(870, 402, 'THEN Y 1–2', 13, 'end', col=CON)
 tx(870, 420, '(both must be closed)', 12, 'end', col=CON, weight='normal')
 for x, lab in ((1000, 'LED 1'), (1180, 'LED 2')):
     rect(x - 9, 720, 18, 44, '#ffffff', '#000', 2.5, 2)
@@ -113,9 +118,20 @@ for x, lab in ((1000, 'LED 1'), (1180, 'LED 2')):
     ln([(x, 811), (x, 834)], GND, 3); ground(x, 834)
 tx(1080, 900, 'all GND to the charger −', 13, 'middle', 'normal')
 
+# 26.04 step sequence panel
+rect(40, 690, 400, 150, '#f7f7f7', '#888', 2, 8)
+tx(55, 714, 'Finder 26.04 step sequence (datasheet)', 14)
+for i, (st, c12, c34) in enumerate((('step 1', 'open', 'open'), ('step 2', 'CLOSED', 'CLOSED'),
+                                    ('step 3', 'open', 'CLOSED'), ('step 4', 'CLOSED', 'open'))):
+    yy = 740 + i * 22
+    tx(55, yy, st, 13, weight='normal')
+    tx(150, yy, '1–2 ' + c12, 13, weight='bold' if c12 == 'CLOSED' else 'normal', col=CON if c12 == 'CLOSED' else '#777')
+    tx(290, yy, '3–4 ' + c34, 13, weight='bold' if c34 == 'CLOSED' else 'normal', col=CON if c34 == 'CLOSED' else '#777')
+tx(55, 832, 'then back to step 1. Check yours on the two-relay test board.', 12, weight='normal', col='#555')
+
 notes = [
     'Wires that cross without a dot are not joined.',
-    'Find each relay\'s A1, A2 and contact terminals on the diagram printed on its case. Flick and hold for at least 0.1 s.',
+    'Case terminal order (label face): 2 4 A2 A1 3 1. Flick and hold for at least 0.1 s (the datasheet\'s minimum pulse).',
     'The AC side (purple) and the 5 V side (red and green) never touch. The relay is the only link between them.',
 ]
 for i, t in enumerate(notes):
