@@ -4,8 +4,8 @@
 <text x="30" y="72" font-size="16" text-anchor="start" font-weight="normal" fill="#000">Each flick sends a short pulse to one relay, which turns one step and stays there. The relays&#x27; contacts decide the LEDs.</text>
 <rect x="40" y="140" width="170" height="130" rx="10" fill="#ffd9d9" stroke="#e00000" stroke-width="3"/>
 <text x="125" y="172" font-size="18" text-anchor="middle" font-weight="bold" fill="#e00000">DC supply</text>
-<text x="125" y="194" font-size="14" text-anchor="middle" font-weight="normal" fill="#e00000">9 V (or 12 V)</text>
-<text x="125" y="214" font-size="12" text-anchor="middle" font-weight="normal" fill="#e00000">5 V: too weak</text>
+<text x="125" y="194" font-size="14" text-anchor="middle" font-weight="normal" fill="#e00000">12 V</text>
+<text x="125" y="214" font-size="12" text-anchor="middle" font-weight="normal" fill="#e00000">(5 V too weak, 9 V sticks)</text>
 <text x="125" y="232" font-size="12" text-anchor="middle" font-weight="normal" fill="#e00000">1 A or more</text>
 <text x="222" y="175" font-size="18" text-anchor="start" font-weight="bold" fill="#e00000">+</text>
 <text x="222" y="262" font-size="20" text-anchor="start" font-weight="bold" fill="#000000">−</text>
@@ -102,7 +102,7 @@
 <text x="870" y="402" font-size="13" text-anchor="end" font-weight="bold" fill="#008a00">THEN Y 1–2</text>
 <text x="870" y="420" font-size="12" text-anchor="end" font-weight="normal" fill="#008a00">(both must be closed)</text>
 <rect x="991" y="720" width="18" height="44" rx="2" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
-<text x="1016" y="748" font-size="13" text-anchor="start" font-weight="normal" fill="#000">R</text>
+<text x="1016" y="748" font-size="13" text-anchor="start" font-weight="normal" fill="#000">680 Ω</text>
 <polyline points="1000,764 1000,788" fill="none" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
 <polygon points="986,788 1014,788 1000,810" fill="#ffd400" stroke="#000" stroke-width="2.5"/>
 <polyline points="986,811 1014,811" fill="none" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
@@ -113,7 +113,7 @@
 <polyline points="993,849 1007,849" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
 <polyline points="997,854 1003,854" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
 <rect x="1171" y="720" width="18" height="44" rx="2" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
-<text x="1196" y="748" font-size="13" text-anchor="start" font-weight="normal" fill="#000">R</text>
+<text x="1196" y="748" font-size="13" text-anchor="start" font-weight="normal" fill="#000">680 Ω</text>
 <polyline points="1180,764 1180,788" fill="none" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
 <polygon points="1166,788 1194,788 1180,810" fill="#ffd400" stroke="#000" stroke-width="2.5"/>
 <polyline points="1166,811 1194,811" fill="none" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
@@ -123,7 +123,7 @@
 <polyline points="1168,844 1192,844" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
 <polyline points="1173,849 1187,849" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
 <polyline points="1177,854 1183,854" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
-<text x="1080" y="900" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">R = 470 Ω at 9 V,  680 Ω at 12 V,  220 Ω at 5 V</text>
+<text x="1080" y="900" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">R = 680 Ω (e.g. 470 + 220 in series), about 14 mA</text>
 <rect x="40" y="690" width="400" height="150" rx="8" fill="#f7f7f7" stroke="#888" stroke-width="2"/>
 <text x="55" y="714" font-size="14" text-anchor="start" font-weight="bold" fill="#000">Finder 26.04 step sequence (datasheet)</text>
 <text x="55" y="740" font-size="13" text-anchor="start" font-weight="normal" fill="#000">step 1</text>
@@ -140,6 +140,6 @@
 <text x="290" y="806" font-size="13" text-anchor="start" font-weight="normal" fill="#777">3–4 open</text>
 <text x="55" y="832" font-size="12" text-anchor="start" font-weight="normal" fill="#555">then back to step 1. Check yours on the two-relay test board.</text>
 <text x="30" y="860" font-size="14" text-anchor="start" font-weight="normal" fill="#000">Diodes: 1N5408, 1N5819 or 1N5822, stripe on A1. Backwards = a short every flick. Wires crossing without a dot are not joined.</text>
-<text x="30" y="884" font-size="14" text-anchor="start" font-weight="normal" fill="#000">Coil on DC: flick only (0.1–0.5 s). A held switch overheats the coil, most of all at 12 V. Terminal order: 2 4 A2 A1 3 1.</text>
+<text x="30" y="884" font-size="14" text-anchor="start" font-weight="normal" fill="#000">Coil on DC: flick only (0.1–0.5 s). At 12 V a coil draws 0.7 A: a held switch overheats it. A hung relay frees with a finger flick. Terminal order: 2 4 A2 A1 3 1.</text>
 <text x="30" y="908" font-size="14" text-anchor="start" font-weight="normal" fill="#000">Y 1 is fed only through X 3–4, never from +V: that series link is the AND for LED 2.</text>
 </svg>

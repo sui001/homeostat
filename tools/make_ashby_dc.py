@@ -2,7 +2,7 @@
 
 Same logic as ashby_no_mcu.svg (LED 1 = X 1-2 OR Y 3-4, LED 2 = X 3-4 AND Y 1-2).
 Coil is 12 V AC, 17 ohm. On DC: 5 V = 0.29 A (marginal, measured too weak on Sui's bench 18 Nov),
-9 V = 0.53 A, 12 V = 0.7 A (pulses only). LED resistor depends on the supply voltage.
+9 V = 0.53 A (steps, sticks), 12 V = 0.7 A: the demo build (pulses only), LEDs on 680 ohm.
 """
 import html, os
 
@@ -73,8 +73,8 @@ tx(30, 72, 'Each flick sends a short pulse to one relay, which turns one step an
 # one DC supply
 rect(40, 140, 170, 130, '#ffd9d9', P5, 3, 10)
 tx(125, 172, 'DC supply', 18, 'middle', col=P5)
-tx(125, 194, '9 V (or 12 V)', 14, 'middle', 'normal', P5)
-tx(125, 214, '5 V: too weak', 12, 'middle', 'normal', P5)
+tx(125, 194, '12 V', 14, 'middle', 'normal', P5)
+tx(125, 214, '(5 V too weak, 9 V sticks)', 12, 'middle', 'normal', P5)
 tx(125, 232, '1 A or more', 12, 'middle', 'normal', P5)
 tx(222, 175, '+', 18, 'start', col=P5); tx(222, 262, '−', 20, 'start', col=GND)
 dot(210, 180, P5, 5); dot(210, 250, GND, 5)
@@ -134,11 +134,11 @@ tx(870, 402, 'THEN Y 1–2', 13, 'end', col=CON)
 tx(870, 420, '(both must be closed)', 12, 'end', col=CON, weight='normal')
 for x, lab in ((1000, 'LED 1'), (1180, 'LED 2')):
     rect(x - 9, 720, 18, 44, '#ffffff', '#000', 2.5, 2)
-    tx(x + 16, 748, 'R', 13, weight='normal')
+    tx(x + 16, 748, '680 Ω', 13, weight='normal')
     ln([(x, 764), (x, 788)], '#000', 3)
     led(x, 800, lab)
     ln([(x, 811), (x, 834)], GND, 3); ground(x, 834)
-tx(1080, 900, 'R = 470 Ω at 9 V,  680 Ω at 12 V,  220 Ω at 5 V', 13, 'middle', 'normal')
+tx(1080, 900, 'R = 680 Ω (e.g. 470 + 220 in series), about 14 mA', 13, 'middle', 'normal')
 
 # 26.04 step sequence panel
 rect(40, 690, 400, 150, '#f7f7f7', '#888', 2, 8)
@@ -153,7 +153,7 @@ tx(55, 832, 'then back to step 1. Check yours on the two-relay test board.', 12,
 
 notes = [
     'Diodes: 1N5408, 1N5819 or 1N5822, stripe on A1. Backwards = a short every flick. Wires crossing without a dot are not joined.',
-    'Coil on DC: flick only (0.1–0.5 s). A held switch overheats the coil, most of all at 12 V. Terminal order: 2 4 A2 A1 3 1.',
+    'Coil on DC: flick only (0.1–0.5 s). At 12 V a coil draws 0.7 A: a held switch overheats it. A hung relay frees with a finger flick. Terminal order: 2 4 A2 A1 3 1.',
     'Y 1 is fed only through X 3–4, never from +V: that series link is the AND for LED 2.',
 ]
 for i, t in enumerate(notes):
