@@ -1,13 +1,13 @@
 """Generate step_relay_options.svg: two ways to combine Finder 26.08 step relays, as a thinking picture.
 
-Assumed 26.08 contact sequence (measure yours):  step 1: none, 2: c1, 3: c2, 4: c1 + c2.
+26.08 contact sequence (Finder 26 series datasheet): step 1 none, 2 c1, 3 none, 4 c2.  c1 = terminals 1-2, c2 = 3-4.
 """
 import html, math, os
 
 AC = '#7a1fd6'; P5 = '#e00000'; CON = '#008a00'; LAMP = '#ffd400'
 e = []
-C1 = {1: 0, 2: 1, 3: 0, 4: 1}
-C2 = {1: 0, 2: 0, 3: 1, 4: 1}
+C1 = {1: 0, 2: 1, 3: 0, 4: 0}
+C2 = {1: 0, 2: 0, 3: 0, 4: 1}
 
 
 def ln(pts, col, w=3, dash=None):
@@ -68,7 +68,7 @@ def contact_box(x, y, label):
 W, H = 1600, 1080
 tx(30, 44, 'Combining step relays: two ways to think about it', 28)
 tx(30, 74, 'Each 26.08 is a little dial: a pulse turns it one step, 1 → 2 → 3 → 4 → 1, and it stays put with no power. Its two contacts open and close as it turns.', 16, weight='normal')
-tx(30, 98, 'Assumed contacts per step:  1 none,  2 c1,  3 c2,  4 c1 + c2.  Measure yours first.', 15, weight='normal')
+tx(30, 98, '26.08 contacts per step (datasheet):  1 none,  2 c1,  3 none,  4 c2.   c1 = terminals 1–2,  c2 = 3–4.', 15, weight='normal')
 
 # ---------------- panel 1: cascade
 rect(20, 120, 770, 900, '#ffffff', '#000', 1.5, 14)
@@ -82,7 +82,7 @@ arrow(360, 270, 500, 270, AC, 3.5, '9 6')
 tx(430, 245, 'carry', 14, 'middle', col=AC)
 tx(430, 300, 'only when A', 12, 'middle', 'normal', AC)
 tx(430, 316, 'is on step 4', 12, 'middle', 'normal', AC)
-tx(300, 375, 'uses both of A\'s contacts', 12, 'middle', col='#e00000')
+tx(300, 375, 'uses A\'s c2 (closed only on step 4)', 12, 'middle', col='#e00000')
 tx(560, 375, 'B\'s contacts → the LEDs', 12, 'middle', col=CON)
 
 # odometer strip
@@ -118,20 +118,22 @@ dial(1060, 380, 'dial Y', 3)
 arrow(940, 230, 1000, 230, AC)
 arrow(940, 360, 1003, 372, AC)
 # contact logic
-tx(1180, 205, 'LED 1 = X c1 OR Y c2  (parallel)', 14, col=CON)
-contact_box(1180, 240, 'X c1'); contact_box(1180, 290, 'Y c2')
+tx(1180, 205, 'LED 1 = X c1 OR Y c1  (parallel)', 14, col=CON)
+contact_box(1180, 240, 'X c1'); contact_box(1180, 290, 'Y c1')
 ln([(1160, 240), (1180, 240)], P5, 3); ln([(1160, 290), (1180, 290)], P5, 3); ln([(1160, 240), (1160, 290)], P5, 3)
 tx(1150, 270, '5V', 12, 'end', col=P5)
 ln([(1250, 240), (1280, 240), (1280, 290), (1250, 290)], CON, 3)
 arrow(1280, 265, 1330, 265, CON, 3)
 lamp(1350, 265, 1, 'LED 1')
-tx(1180, 345, 'LED 2 = X c2 AND Y c1  (series)', 14, col=CON)
-ln([(1160, 380), (1180, 380)], P5, 3); tx(1150, 385, '5V', 12, 'end', col=P5)
-contact_box(1180, 380, 'X c2'); ln([(1250, 380), (1270, 380)], CON, 3)
-contact_box(1270, 380, 'Y c1')
-arrow(1340, 380, 1390, 380, CON, 3)
-lamp(1410, 380, 0, 'LED 2')
-tx(1180, 440, 'Each contact used once. No diodes.', 13, weight='normal')
+tx(1180, 335, 'LED 2 = X c2 OR Y c2  (parallel)', 14, col=CON)
+contact_box(1180, 370, 'X c2'); contact_box(1180, 420, 'Y c2')
+ln([(1160, 370), (1180, 370)], P5, 3); ln([(1160, 420), (1180, 420)], P5, 3); ln([(1160, 370), (1160, 420)], P5, 3)
+tx(1150, 400, '5V', 12, 'end', col=P5)
+ln([(1250, 370), (1280, 370), (1280, 420), (1250, 420)], CON, 3)
+arrow(1280, 395, 1330, 395, CON, 3)
+lamp(1350, 395, 0, 'LED 2')
+tx(1180, 462, 'Each contact used once. No diodes.', 13, weight='normal')
+tx(1180, 480, 'Either switch changes the lamps in 12 of 16 states.', 13, weight='normal')
 
 # 4x4 grid
 gx, gy, cs = 1000, 540, 92
@@ -149,8 +151,8 @@ for yi in range(1, 5):
 for yi in range(1, 5):
     for xi in range(1, 5):
         x, y = gx + (xi - 1) * cs, gy + (yi - 1) * cs
-        l1 = C1[xi] or C2[yi]
-        l2 = C2[xi] and C1[yi]
+        l1 = C1[xi] or C1[yi]
+        l2 = C2[xi] or C2[yi]
         here = (xi, yi) == (2, 3)
         rect(x, y, cs, cs, '#fff3c4' if here else '#ffffff', '#000', 3 if here else 1.5, 0)
         lamp(x + cs / 2 - 18, y + cs / 2, l1)
