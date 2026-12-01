@@ -28,9 +28,17 @@ time) while the knob is TL's needle and hand. **Node 2 is TR** (`node_v1_11`, th
 every node: `id N` sets the unit, and each node keeps its unit, calibration and minimum push in
 flash). With both on USB, the sim page links every node it hears: the lowest unit keeps the clock,
 the others follow it, and the page runs the units with no node. **Node 3 is BR** (on a perf board;
-a slower motor, stiff from -36 to -50, so min 600). Not yet: BL, and the wired ring.
+a slower motor, stiff from -36 to -50, so min 600).
 
-Setting up a new node: flash `bench/node_v1_12`, then over serial `id N` (0 TL, 1 TR, 2 BR, 3 BL),
+Status (1 Dec 2026): **all four nodes on the wired ring, no laptop needed** (`bench/node_v1_21`).
+**Node 4 is BL.** The ring starts itself 6 s after power-up and runs at x0.25; a node that is
+reflashed or unplugged rejoins at the run's time within 5 s. One USB cable into any node shows all
+four on the sim page (*Der Volkshomöostat*, `localhost:8792/sim`), where each unit can be taken out
+of the run, calibrated from the page, and put back, and *Disturb* throws every unit to a random
+20-48° (`kick`). The sim's timer card counts the ring's pulses and uniselector steps, and can clack
+when one steps. Photo of BR's two dry joints against BL: `img/br_vs_bl_joints.jpg`.
+
+Setting up a new node: flash `bench/node_v1_21`, then over serial `id N` (0 TL, 1 TR, 2 BR, 3 BL),
 `lo` / `zero` / `hi` at its three marks, and `min N` if the pot is stiff (node 2 needs 650). Then
 fit its push: `u 20` ... `u 50` print deg/s at each duty; `ff0` is the duty where it starts moving
 (x10.23 for counts) and `kv` the duty per count/s above that (node 1: 280 / 2.8, node 2: 190 / 4.1,
@@ -156,9 +164,19 @@ went), then `homeostat_node/homeostat_node.ino`.
 Each node's TX goes to the next node's RX, round the four, with one shared GND. No transceivers, no
 collisions, no bus arbitration: just UART2 at 115200 and the resistors already in the parts list.
 
-- Every 60 ms a node sends one line: `X <id> <seq> <x>` (e.g. `X 1 4821 -12.40`).
-- It passes on every line it hears from another node, unchanged. Its own line coming back after three
-  hops (≈2 ms each) is dropped, and is also the sign that the ring is whole.
+**GPIO17 → GPIO16, not the board's pins marked TX/RX** (those are GPIO1/3, the USB serial). The
+order round the ring doesn't matter.
+
+What runs on it (v1.20/v1.21), one line each, `~~<type> <from> <hops> ...*HH` at 8N2:
+
+- `X`: a unit's state every step; `R`: its needle report every 250 ms (raw, needle, mode, in/out).
+- `G`: the run's start, resent every 5 s by the clock keeper (time and speed), so a node joining late
+  picks up the run's time. `S`: stop. `P` / `V`: ping and versions.
+- `C <to> <cmd>`: a command for unit `to` (9: all). On a node's USB, `@U cmd` sends one round the
+  ring (`@a cmd` to all), which is how the sim page reaches all four through one cable.
+- Every node prints `{"ring":[...]}` ten times a second with all four units, for the page.
+- A node passes on every line it hears from another, unchanged; its own coming back is dropped, and
+  is the sign the ring is whole.
 - A ring break loses some nodes for some others; each node falls back to simulating whoever it can't
   hear. Nothing stops.
 - Bare 3.3 V UART is fine across a table, a metre or two. For room-scale runs: RS-485 (MAX485 /
@@ -198,5 +216,6 @@ flash.
 - Motor voltage and stall current of this exact pot (sets the supply and `MAX_DUTY`).
 - Does this part have a touch-sense terminal? If so, touch is a cleaner hand signal than displacement
   (ESP32 `touchRead` on a touch-capable pin, e.g. GPIO32/33).
-- Whether the laptop sim should be able to join the ring as a fifth listener (via node 1's USB) to show
-  all four needles on the page.
+- ~~Whether the laptop sim should join the ring as a listener to show all four needles~~: yes, since
+  v1.20, through any one node's USB.
+- A physical click (buzzer or solenoid) on each node when its uniselector steps.
