@@ -129,13 +129,19 @@ _driver = dict(id=None, at=0.0)
 def send(who, claim=False, needles=None, cmd=None):
     """From the page `who`: all four needles at the clock's time (needles = [t, x0, x1, x2, x3]) for
     every node, and/or a command line. A command 'U:text' goes to the node that is unit U, plain
-    'text' to every node. One page drives at a time, as each page runs its own homeostat: the page
+    'text' to every node, '!text' to one node only (on the v1.20 ring, '!@U text' reaches unit U's
+    node round the ring, so one USB cable reaches all four). One page drives at a time, as each page runs its own homeostat: the page
     that last claimed them, or any page once the driver has gone quiet. True if `who` is the driver."""
     now = time.time()
     with _lock:
         if not (claim or _driver["id"] is None or who == _driver["id"] or now - _driver["at"] > DRIVER_STALE):
             return False
         _driver.update(id=who, at=now)
+        if cmd and cmd.startswith("!"):      # '!text': to one node only (v1.20 ring: it passes '@U ...' round)
+            live = sorted((st for st in _nodes.values() if st["connected"]), key=lambda st: st["port"])
+            if live:
+                live[0]["out"].append(cmd[1:].strip()[:80])
+            cmd = None
         for st in _nodes.values():
             if not st["connected"]:
                 continue

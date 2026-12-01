@@ -70,6 +70,11 @@ button:hover { border-color: var(--muted); }
 button.primary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .check { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; }
+.ringt { border-collapse: collapse; font: 12px/1.4 var(--mono); font-variant-numeric: tabular-nums; }
+.ringt th { font: 11px var(--body); color: var(--muted); text-align: left; padding: 2px 10px 4px 0; }
+.ringt td { padding: 3px 10px 3px 0; white-space: nowrap; }
+.ringt button { padding: 3px 8px; font-size: 12px; }
+.cal { border: 1px solid var(--rule); border-radius: 4px; padding: 10px; display: grid; gap: 8px; background: #fff; }
 .nodes { font: 12px/1.5 var(--mono); font-variant-numeric: tabular-nums; white-space: pre; overflow-x: auto; margin: 0 0 6px; color: var(--ink); }
 #log { font: 12px/1.5 var(--mono); font-variant-numeric: tabular-nums; white-space: pre; overflow-x: auto; margin: 0; min-height: 6.2em; color: var(--ink); }
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
@@ -129,11 +134,31 @@ button.primary { background: var(--ink); color: var(--paper); border-color: var(
     <div class="card" id="nodeCard">
       <h2>Pot nodes</h2>
       <div class="row">
-        <label class="check"><input type="checkbox" id="nodeOn"> Units with a pot node run there; the rest run here, at the nodes' pace</label>
+        <button id="ringStart">Start the ring</button>
+        <button id="ringStop">Stop the ring</button>
+        <span id="ringState" class="num"></span>
+      </div>
+      <table id="ringTable" class="ringt" hidden></table>
+      <div id="calPanel" class="cal" hidden>
+        <b id="calTitle"></b>
+        <div class="num" id="calRead"></div>
+        <p class="note">Out of the run: the other nodes simulate this unit, and its motor is off. Turn the knob by hand (or jog it) to each mark.</p>
+        <div class="row"><button data-c="-">◀ Jog</button><button data-c="+">Jog ▶</button>
+          <button data-c="shift" data-ask="The needle points at 0 now: move the whole scale (−50 and +50 with it)?">Needle is at 0: shift the scale</button></div>
+        <div class="row"><span class="note">Or each mark:</span>
+          <button data-c="lo" data-ask="Set the −50° mark here?">This is −50°</button>
+          <button data-c="zero" data-ask="Set the 0° mark here?">This is 0°</button>
+          <button data-c="hi" data-ask="Set the +50° mark here?">This is +50°</button></div>
+        <div class="row"><span class="note">Test:</span><button data-c="h -40">Go to −40°</button><button data-c="h 0">Go to 0°</button><button data-c="h 40">Go to +40°</button></div>
+        <div class="row"><button class="primary" id="calDone">Done: back in the run</button></div>
+      </div>
+      <div class="row">
+        <label class="check"><input type="checkbox" id="nodeOn"> Run the nodes from this page instead: takes them off the ring (every node on USB); the page runs the units with no node</label>
       </div>
       <pre id="nodeList" class="nodes">no nodes heard yet</pre>
       <div id="nodeStatus" class="note" role="status"></div>
-      <p class="note">Each pot node on USB (an ESP32 with a motorised knob, <code>homeostat/node</code>) runs one unit itself: whichever it was set to (<code>id N</code> on the node). One of them keeps the clock; this page runs the units that have no node, steps them to that clock, and passes every node all four needles 20 times a second, so the whole homeostat runs at the nodes' speed (×0.25 by default, as fast as a needle can follow; the run-speed slider sets it). Take hold of a knob and push: that unit is held where you put it, and the rest answer. Let go and it carries on. Pause here and the nodes wait.</p>
+      <p class="note"><b>The ring</b> (node firmware v1.20): the four nodes run the homeostat on their own wires, and start it themselves when they power up. This page only watches: one node on USB is enough, as every node hears the whole ring. Untick a node to take it out of the run (the others simulate its unit) and tick it to put it back; Calibrate takes it out and walks its marks. Speed and timer here go to every node.</p>
+      <p class="note"><b>Run from this page:</b> each pot node on USB (an ESP32 with a motorised knob, <code>homeostat/node</code>) runs one unit itself: whichever it was set to (<code>id N</code> on the node). One of them keeps the clock; this page runs the units that have no node, steps them to that clock, and passes every node all four needles 20 times a second, so the whole homeostat runs at the nodes' speed (×0.25 by default, as fast as a needle can follow; the run-speed slider sets it). Take hold of a knob and push: that unit is held where you put it, and the rest answer. Let go and it carries on. Pause here and the nodes wait.</p>
     </div>
 
     <div class="card">
@@ -349,7 +374,7 @@ function drawDial(i) {
     ctx.beginPath(); ctx.moveTo(cx + (R + 4) * fs, cy - (R + 4) * fc); ctx.lineTo(cx + (R + 16) * fs, cy - (R + 16) * fc); ctx.stroke();
   }
   const F = Math.abs(model.x[i]) > LIMIT, rd = unitEls[i].read;
-  rd.textContent = `${(model.x[i] >= 0 ? "+" : "") + model.x[i].toFixed(1)}°   pos ${model.q[i] + 1}   D ${(model.D[i] >= 0 ? "+" : "") + model.D[i].toFixed(1)}${F ? "   F" : ""}${nd && nd.held ? "   held at the node" : ""}${nd ? "   (on its node)" : ""}`;
+  rd.textContent = `${(model.x[i] >= 0 ? "+" : "") + model.x[i].toFixed(1)}°   pos ${model.q[i] + 1}   D ${(model.D[i] >= 0 ? "+" : "") + model.D[i].toFixed(1)}${F ? "   F" : ""}${nd && nd.held ? "   held at the node" : ""}${nd ? "   (on its node)" : ""}${!nd && ringView.live ? "   (on the ring)" : ""}`;
   rd.classList.toggle("f", F);
 }
 
@@ -409,6 +434,19 @@ function tick(now) {
       nodeLink.units.forEach(u => { model.q[u] = nodeLink.nodes[u].q; });
     }
     if (nodeLink.live) put();              // the nodes' dials at their 20 Hz, not the 8 frames a second x0.25 gives
+  } else if (ringView.live) {              // the ring runs the homeostat on its own wires: this page only shows it
+    let moved = false;
+    for (const [u, heard, , x, q, , needle, , , out] of ringView.data) {
+      if (!heard) continue;
+      const v = out ? needle : x;           // a node stepped out shows its needle; the others simulate its unit
+      if (model.x[u] !== v) moved = true;
+      model.x[u] = v; model.q[u] = q;
+    }
+    model.t = ringView.t;
+    if (moved) {
+      model.hist.push([model.x[0], model.x[1], model.x[2], model.x[3], model.lastCol, model.t, model.q.slice()]);
+      if (model.hist.length > 20000) model.hist.splice(0, 5000);
+    }
   } else if (running) {
     acc = Math.min(acc + dt * SPEEDS[$("speed").value], 0.6);
     while (acc >= 0.03) { frame(model); acc -= 0.03; }
@@ -462,6 +500,66 @@ $("nodeOn").onchange = () => {
 ["reset", "preset", "signed"].forEach(id => $(id).addEventListener(id === "reset" ? "click" : "change", () => { if (nodeLink.on) nodeLinkStart(); }));
 $("speed").addEventListener("input", () => nodeCmd("speed " + SPEEDS[$("speed").value]));
 $("period").addEventListener("input", () => nodeCmd("period " + (+$("period").value).toFixed(1)));
+$("speed").addEventListener("change", () => { if (ringView.live) ringCmd("@a speed " + SPEEDS[$("speed").value]); });
+$("period").addEventListener("change", () => { if (ringView.live) ringCmd("@a period " + (+$("period").value).toFixed(1)); });
+
+/* ---------------- The ring (node v1.20): the nodes run the homeostat; this page watches ----------------
+   Any node on USB prints the whole ring 10 times a second ({"ring": per unit [u, heard, t, x, q, held,
+   needle, raw, mode, out, on]}). Commands go to one node as '!…'; '@U cmd' travels the ring to unit U. */
+const MODES = ["coast", "brake", "jog", "hold", "follow", "held", "fault"];
+const ringView = { live: false, data: [], t: 0, via: null, calU: null, rows: [] };
+async function ringCmd(c) {
+  try { await fetch("/api/node?id=" + nodeLink.id + "&claim=1&cmd=" + encodeURIComponent("!" + c)); }
+  catch (e) { $("ringState").textContent = "Couldn't reach the editor"; }
+}
+(function buildRingTable() {
+  const tb = $("ringTable");
+  tb.innerHTML = "<tr><th>unit</th><th>needle</th><th>unit at</th><th>pos</th><th>state</th><th>in the run</th><th></th></tr>";
+  NAMES_U.forEach((name, u) => {
+    const tr = tb.insertRow(), c = [0, 1, 2, 3, 4, 5, 6].map(() => tr.insertCell());
+    c[0].textContent = name; c[0].style.color = COLORS[u];
+    const box = document.createElement("input"); box.type = "checkbox";
+    box.title = "Untick: this node leaves the run (the others simulate its unit). Tick: it rejoins";
+    box.onchange = () => ringCmd(`@${u} ${box.checked ? "in" : "out"}`);
+    c[5].appendChild(box);
+    const cal = document.createElement("button"); cal.textContent = "Calibrate";
+    cal.onclick = () => { ringView.calU = u; ringCmd(`@${u} out`); $("calPanel").hidden = false;
+                          $("calTitle").textContent = `Calibrating ${name}`; };
+    c[6].appendChild(cal);
+    ringView.rows[u] = { c, box };
+  });
+})();
+document.querySelectorAll("#calPanel button[data-c]").forEach(b => b.onclick = () => {
+  const u = ringView.calU; if (u == null) return;
+  if (b.dataset.ask && !confirm(`${NAMES_U[u]}: ${b.dataset.ask}`)) return;
+  ringCmd(`@${u} ${b.dataset.c}`);
+});
+$("calDone").onclick = () => { if (ringView.calU != null) ringCmd(`@${ringView.calU} in`); ringView.calU = null; $("calPanel").hidden = true; };
+$("ringStart").onclick = () => ringCmd("ring");
+$("ringStop").onclick = () => ringCmd("ringstop");
+function showRing(list) {
+  const src = list.find(n => n.connected && n.ring && n.age != null && n.age < 1.5);
+  const tb = $("ringTable");
+  if (!src) { ringView.live = false; tb.hidden = true; $("ringState").textContent = "no ring heard (node firmware v1.20 on USB?)"; return; }
+  tb.hidden = false; ringView.data = src.ring; ringView.via = src.port;
+  const on = src.ring.filter(r => r[1] && r[10]);
+  ringView.t = on.length ? Math.max(...on.map(r => r[2])) : 0;
+  ringView.live = !nodeLink.on && src.on;
+  const usb = Object.fromEntries(list.filter(n => n.connected && n.u != null).map(n => [n.u, n.port]));
+  $("ringState").textContent = (src.on ? `running, t ${ringView.t.toFixed(1)} s` : "not running") +
+    (src.whole ? "" : "  ·  ring open (a wire?)") + `  ·  watching through ${src.port}`;
+  for (const [u, heard, , x, q, held, needle, raw, md, out, unitOn] of src.ring) {
+    const { c, box } = ringView.rows[u];
+    c[1].textContent = heard ? fmt(needle) + "°" : "  –";
+    c[2].textContent = heard && unitOn ? fmt(x) + "°" : "  –";
+    c[3].textContent = heard && unitOn ? q + 1 : "–";
+    c[4].textContent = !heard ? "not heard" : out ? "out" : MODES[md] === "fault" ? "fault" : held ? "held by a hand" : unitOn ? "running" : "idle";
+    c[4].textContent += usb[u] ? `  (USB ${usb[u]})` : "";
+    if (document.activeElement !== box) box.checked = heard && !out;
+    box.disabled = !heard;
+    if (u === ringView.calU) $("calRead").textContent = `needle ${fmt(needle)}°   raw ${raw}   ${out ? "out of the run" : "in the run"}   ${MODES[md]}`;
+  }
+}
 unitEls.forEach((el, i) => el.slider.addEventListener("input", () => { if (nodeOf(i)) nodeCmd(`${i}:d0 ${(+el.slider.value).toFixed(2)}`); }));
 
 const fmt = v => v == null ? "   –  " : (v >= 0 ? "+" : "") + v.toFixed(1).padStart(5);
@@ -493,6 +591,8 @@ async function nodeTick() {
     const list = s.nodes || [];
     list.forEach(n => { if (n.version && !(n.port in nodeLink.firstVersion)) nodeLink.firstVersion[n.port] = n.version; });
     showNodes(list);
+    showRing(list);
+    $("nodeList").hidden = !nodeLink.on && ringView.data.length > 0;   // the table says it, while watching the ring
     if (!nodeLink.on) return;
     nodeLink.claim = false;
     if (s.driving === false) { nodeOff("Another open sim page has the nodes now (each page runs its own homeostat). Tick the box again to take them back."); return; }
