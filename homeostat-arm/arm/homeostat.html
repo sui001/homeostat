@@ -89,7 +89,7 @@ button.primary { background: var(--ink); color: var(--paper); border-color: var(
 <main>
   <header>
     <h1>Der Volkshomöostat</h1>
-    <p>PT's minimal Homeostat model: four units of magnet and trough, coupled all-to-all, with 25-position uniselectors and a shared timer. The four deflections (TL, TR, BR, BL) form one point in 4-D, drawn inside the ±45° tesseract.</p>
+    <p>Prof. Thomas Fischer's minimal Homeostat model: four units of magnet and trough, coupled all-to-all, with 25-position uniselectors and a shared timer. The four deflections (TL, TR, BR, BL) form one point in 4-D, drawn inside the ±45° tesseract.</p>
   </header>
 
   <section class="bench">
@@ -113,6 +113,8 @@ button.primary { background: var(--ink); color: var(--paper); border-color: var(
       <div class="row">
         <button class="primary" id="run">Pause</button>
         <button id="reset">Restart</button>
+        <button id="disturb" title="Throw every unit to a random deflection, 20-48° either way (on the ring: every node throws its own)">Disturb</button>
+        <label class="check" title="A uniselector clack each time one steps"><input type="checkbox" id="sound" checked> Sound</label>
         <label for="preset">Preset</label>
         <select id="preset"></select>
       </div>
@@ -219,10 +221,10 @@ class PyRandom {
   uniform(a, b) { return a + (b - a) * this.random(); }
 }
 
-/* ---------------- PT's model (essential_Homeostat_EN_physically_realistic), ported line for line ---------------- */
+/* ---------------- Prof. Thomas Fischer's model (essential_Homeostat_EN_physically_realistic), ported line for line ---------------- */
 const N = 4, POS = 25, LIMIT = 45.0, STOP = 50.0, DT = 0.01;
 const GAIN = 4.0, DAMP = 4.0, SAT = 80.0, I_MAX = 80.0;
-const PRESETS = [   // found by PT's search_spiral.py for this model
+const PRESETS = [   // found by Prof. Thomas Fischer's search_spiral.py for this model
   { name: "435017 · 10 s (default)", seed: 435017, D: [-0.8, -0.8, -0.5, -0.3], x0: [-5, 10, -17, 49], period: 2.0 },
   { name: "104283 · 12 s edges, deep spiral", seed: 104283, D: [0.1, 0.0, -0.9, -0.5], x0: [-43, -6, 28, -17], period: 1.5 },
   { name: "489235 · 18 s, 97% periphery", seed: 489235, D: [-0.3, -0.5, 0.4, -0.7], x0: [-47, -47, 31, -35], period: 2.5 },
@@ -242,7 +244,7 @@ function makeSchedule(seed, signed) {
       const row = [];
       for (let j = 0; j < N; j++) {
         if (j === i) { row.push(0); continue; }
-        const sign = rng.choice([-1, 1]), mag = rng.uniform(0.1, 1.0);   // same draw order as PT's code
+        const sign = rng.choice([-1, 1]), mag = rng.uniform(0.1, 1.0);   // same draw order as Prof. Thomas Fischer's code
         row.push((signed ? sign : 1) * mag);
       }
       rows.push(row);
@@ -272,7 +274,7 @@ function accel(m, th, om) {
   }
   return a;
 }
-function frame(m) {                       // one GUI frame of PT's loop(): 30 ms of model time
+function frame(m) {                       // one GUI frame of Prof. Thomas Fischer's loop(): 30 ms of model time
   const { x, v } = m;
   for (let r = 0; r < 3; r++) {
     const a1 = accel(m, x, v);
@@ -297,14 +299,14 @@ function frame(m) {                       // one GUI frame of PT's loop(): 30 ms
   }
   m.hist.push([x[0], x[1], x[2], x[3], m.lastCol, m.t, m.q.slice()]);
 }
-// for checking against PT's Python: run a preset headless for n frames
+// for checking against Prof. Thomas Fischer's Python: run a preset headless for n frames
 window.homeostatHeadless = (presetIndex, n) => {
   const p = PRESETS[presetIndex]; const m = newModel({ ...p, signed: true });
   for (let k = 0; k < n; k++) frame(m);
   return { hist: m.hist.map(h => h.slice(0, 4)), sched00: m.schedule[0][0], sched3_24: m.schedule[3][24], events: m.events.length };
 };
 
-/* ---------------- 4-D projection (as in PT's proj) ---------------- */
+/* ---------------- 4-D projection (as in Prof. Thomas Fischer's proj) ---------------- */
 const EYE = 3.5 * STOP;
 const view = { yaw: 0.5, pitch: 0.3, xw: 0, yw: 0.4 };
 const turn = (a, b, ang) => [a * Math.cos(ang) - b * Math.sin(ang), a * Math.sin(ang) + b * Math.cos(ang)];
@@ -451,6 +453,7 @@ function tick(now) {
     acc = Math.min(acc + dt * SPEEDS[$("speed").value], 0.6);
     while (acc >= 0.03) { frame(model); acc -= 0.03; }
   }
+  uniselectorSounds();
   if ($("spin").checked) view.xw += 0.003;
   NAMES.forEach((_, i) => drawDial(i));
   drawPlot();
@@ -460,6 +463,56 @@ function tick(now) {
   $("log").textContent = model.events.slice(-6).join("\n");
   requestAnimationFrame(tick);
 }
+
+/* ---------------- Disturb, and the uniselector's clack ---------------- */
+function randomThrow() { const d = 20 + Math.random() * 28; return Math.random() < 0.5 ? -d : d; }
+$("disturb").onclick = () => {
+  if (ringView.live) return ringCmd("@a kick");                // each node throws its own unit
+  for (let i = 0; i < 4; i++) {
+    if (nodeOf(i)) nodeCmd(`${i}:kick`);                        // linked: the node throws its unit
+    else { model.x[i] = randomThrow(); model.v[i] = 0; }       // this page's units
+  }
+};
+// A stepping-switch clack, made here: the solenoid's thump, the armature's sharp click, and the
+// wiper landing on the next contact a moment later. Loud on purpose. Browsers start sound only after
+// a click on the page, so the first click anywhere (or ticking Sound) wakes it.
+let audio = null;
+function wakeAudio() {
+  if (!audio) { try { audio = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; } }
+  if (audio.state === "suspended") audio.resume();
+}
+document.addEventListener("pointerdown", wakeAudio);
+function noiseHit(t, len, freq, q, level) {
+  const n = Math.floor(audio.sampleRate * len), buf = audio.createBuffer(1, n, audio.sampleRate), d = buf.getChannelData(0);
+  for (let k = 0; k < n; k++) d[k] = (Math.random() * 2 - 1) * Math.pow(1 - k / n, 5);
+  const src = audio.createBufferSource(), bp = audio.createBiquadFilter(), g = audio.createGain();
+  src.buffer = buf; bp.type = "bandpass"; bp.frequency.value = freq; bp.Q.value = q; g.gain.value = level;
+  src.connect(bp).connect(g).connect(audio.destination); src.start(t);
+}
+function thump(t, f0, level) {
+  const o = audio.createOscillator(), g = audio.createGain();
+  o.type = "triangle"; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f0 * 0.35, t + 0.06);
+  g.gain.setValueAtTime(level, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.08);
+  o.connect(g).connect(audio.destination); o.start(t); o.stop(t + 0.09);
+}
+function clack(delay) {
+  if (!audio || audio.state !== "running" || !$("sound").checked) return;
+  const t = audio.currentTime + delay, pitch = 0.9 + Math.random() * 0.2;
+  thump(t, 150 * pitch, 0.9);                       // the solenoid pulls in
+  noiseHit(t, 0.025, 3200 * pitch, 1.2, 2.5);       // the armature strikes its stop
+  noiseHit(t + 0.045, 0.02, 4200 * pitch, 2, 1.6);  // the wiper drops onto the next contact
+  noiseHit(t + 0.05, 0.05, 900 * pitch, 0.8, 0.8);  // the frame rings
+}
+const lastQ = [null, null, null, null];
+function uniselectorSounds() {                      // a clack for every uniselector that stepped on one position
+  let n = 0;
+  for (let i = 0; i < 4; i++) {
+    const q = model.q[i];
+    if (lastQ[i] != null && (q - lastQ[i] + POS) % POS === 1) clack(0.06 * n++);   // not a restart or a new source
+    lastQ[i] = q;
+  }
+}
+$("sound").onchange = () => { if ($("sound").checked) { wakeAudio(); setTimeout(() => clack(0), 50); } };
 
 const served = location.protocol.startsWith("http") && location.pathname.replace(/\/$/, "").endsWith("/sim");
 /* ---------------- Pot nodes: units run on ESP32s on USB, through the editor's /api/node ----------------

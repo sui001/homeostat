@@ -1,6 +1,6 @@
 # Homeostat strand on the Kinova
 
-Free-form extruding the 3-D path of PT's 4-D homeostat model with a Kinova Gen3 (6-DOF), without the
+Free-form extruding the 3-D path of Prof. Thomas Fischer's 4-D homeostat model with a Kinova Gen3 (6-DOF), without the
 arm or hot end running into strand it has already printed. Everything is in `arm/`.
 
 ## Layout editor
