@@ -438,13 +438,21 @@ function tick(now) {
     if (nodeLink.live) put();              // the nodes' dials at their 20 Hz, not the 8 frames a second x0.25 gives
   } else if (ringView.live) {              // the ring runs the homeostat on its own wires: this page only shows it
     let moved = false;
+    const stepped = [];
     for (const [u, heard, , x, q, , needle, , , out] of ringView.data) {
       if (!heard) continue;
       const v = out ? needle : x;           // a node stepped out shows its needle; the others simulate its unit
       if (model.x[u] !== v) moved = true;
+      if ((q - model.q[u] + POS) % POS === 1) stepped.push(u);   // a uniselector stepped on the ring
       model.x[u] = v; model.q[u] = q;
     }
     model.t = ringView.t;
+    model.pulses = Math.floor(model.t / model.period + 1e-6);   // the timer's pulses so far, on the nodes' clock
+    if (stepped.length) {                   // the timer card, as when this page runs the units itself
+      model.steps += stepped.length;
+      model.lastCol = mix(stepped.map(u => COLORS[u]));
+      model.events.push(`t=${model.t.toFixed(1).padStart(6)}  pulse  stepped ${stepped.map(u => NAMES[u]).join(", ")}  → pos ${model.q.map(p => p + 1).join("/")}  (on the ring)`);
+    }
     if (moved) {
       model.hist.push([model.x[0], model.x[1], model.x[2], model.x[3], model.lastCol, model.t, model.q.slice()]);
       if (model.hist.length > 20000) model.hist.splice(0, 5000);
