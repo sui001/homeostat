@@ -50,7 +50,7 @@ Start with one node; it simulates the other three until real ones join.
 
 | Part | Notes |
 |---|---|
-| ESP32-DevKitC-32E (WROOM-32E) | classic ESP32, not an S3: pins differ from the fader's SuperMini |
+| ESP32-DevKitC-32E (WROOM-32E), or an ESP32-S3 SuperMini (v1.22+) | same sketch, pins chosen at build: see the SuperMini wiring below |
 | Alps 16 mm motorised pot, 100 kΩ linear (RK16812MG-class) | 3 pot pins + 2 motor tabs; motor usually 5 V |
 | Adafruit DRV8833 breakout | two H-bridges, only channel A used; 2.7–10.8 V motor supply, silent at 20 kHz |
 | 100 nF ceramic | wiper to pot GND (the 100 kΩ track is a high-impedance source for the ADC) |
@@ -78,6 +78,29 @@ Start with one node; it simulates the other three until real ones join.
 | GPIO16 (RX2) | previous node's TX | wired link IN |
 | GND | every node's GND | one common ground for the link |
 | USB | laptop | power, flashing, serial view |
+
+### On an ESP32-S3 SuperMini (v1.22+): one side of the board
+
+The same sketch builds for the S3 SuperMini (`flash.ps1 -Board supermini`), wired from the board's
+power side so a node fits the smallest perf board. That header reads, from the USB end:
+
+| SuperMini pin | To | Note |
+|---|---|---|
+| **5V** | 5 V supply + | not while USB is in as well (the USB 5 V would meet the supply) |
+| **GND** | supply −, DRV8833 GND, ring GND, **and the pot's own GND wire** | one pin, so the pot's wire lands on it by itself, not via the motor's ground |
+| **3V3** | pot pin 2 | |
+| **13** | ring IN (previous node's TX) | |
+| **12** → 220 Ω | ring OUT (next node's IN) | |
+| **11** | DRV8833 FLT | S3's own pull-up: the 10 kΩ is optional |
+| **10** | pot wiper (pin 4) + 100 nF to pot GND | ADC1_CH9 |
+| **9** / **8** | DRV8833 AIN1 / AIN2 | 20 kHz PWM |
+| **7** (other side, far corner) | DRV8833 SLP | the one pin off this side, straight across from 8; optional (the breakout holds SLP high) |
+
+None of these are S3 strapping pins (0, 3, 45, 46), and the wiper is on ADC1 so ESP-NOW can still come
+later. An S3's ADC gives the same volts ~13% more counts than the DevKitC's, so calibrate each new
+node (`lo` / `zero` / `hi`; the defaults are only node 1 scaled). It shows up as Espressif's USB id
+303A, like the TL fader: the editor's bridge (`arm/node.py`) asks each 303A port and leaves the
+fader to `arm/fader.py`. DevKitC and SuperMini nodes share one ring as long as all run the same version.
 
 **Pins to stay off** on the classic ESP32: GPIO6–11 (flash) and 0/2/5/12/15 (strapping: GPIO12 pulled
 high at boot sets the flash to 1.8 V and the board won't start). **Never read an analog value on ADC2**

@@ -20,13 +20,20 @@ _lock = threading.Lock()
 _state = dict(connected=False, port=None, version=None, deg=None, pos=None, tgt=None, mode=None,
               at=0.0, note=None, notes=[], error=None if serial else "pyserial is not installed here")
 _out = []                            # lines to send
+_nodes_seen = set()                  # Espressif ports that answered as a pot node, not the fader
 _started = [False]
 
 
 def find_port():
     if os.environ.get("FADER_PORT"):
         return os.environ["FADER_PORT"]
-    ports = [p.device for p in list_ports.comports() if p.vid == ESPRESSIF_VID]
+    try:                             # an S3 SuperMini pot node (node_v1.22+) has the same USB id: skip nodes
+        from node import is_node_port
+    except ImportError:
+        from .node import is_node_port
+    present = [p.device for p in list_ports.comports() if p.vid == ESPRESSIF_VID]
+    _nodes_seen.intersection_update(present)                  # unplugged: ask again next time
+    ports = [p for p in present if p not in _nodes_seen and not is_node_port(p)]
     return ports[0] if len(ports) == 1 else None
 
 
@@ -51,7 +58,11 @@ def _run():
                     buf += s.read(s.in_waiting or 1)
                     while b"\n" in buf:
                         raw, buf = buf.split(b"\n", 1)
-                        _take(raw.decode(errors="replace").strip())
+                        text = raw.decode(errors="replace").strip()
+                        if text.startswith("node_v") or text.startswith('{"version":"node_v'):
+                            _nodes_seen.add(port)     # a SuperMini pot node: node.py's, not ours
+                            raise IOError("%s is a pot node, not the fader" % port)
+                        _take(text)
         except Exception as e:           # unplugged, flashed, or busy: try again shortly
             with _lock:
                 _state.update(connected=False, error="lost the fader on %s: %s" % (port, e))

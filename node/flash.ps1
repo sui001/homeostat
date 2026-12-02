@@ -1,17 +1,20 @@
-# Build and flash a pot node (ESP32-DevKitC-32E).
+# Build and flash a pot node (ESP32-DevKitC-32E, or from node_v1_22 an ESP32-S3 SuperMini).
 #
-#   powershell -File node\flash.ps1 -Sketch bench\node_v1_0
-#   powershell -File node\flash.ps1 -Sketch bench\node_v1_0 -Port COM75
+#   powershell -File node\flash.ps1 -Sketch bench\node_v1_22
+#   powershell -File node\flash.ps1 -Sketch bench\node_v1_22 -Port COM75
+#   powershell -File node\flash.ps1 -Sketch bench\node_v1_22 -Board supermini
 #
 # Writes <sketch>\version.h from git first (commit, date, uncommitted changes in node\), so the
 # board's first serial line says which code it runs. Commit before the final flash.
-param([Parameter(Mandatory = $true)][string]$Sketch, [string]$Port = "")
+param([Parameter(Mandatory = $true)][string]$Sketch, [string]$Port = "",
+      [ValidateSet("devkit", "supermini")][string]$Board = "devkit")
+$super = $Board -eq "supermini"
 $ErrorActionPreference = "Stop"
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $sketchDir = Join-Path $here $Sketch
 $cli = (Get-Command arduino-cli -ErrorAction SilentlyContinue).Source
 if (-not $cli) { $cli = "C:\Program Files\Arduino CLI\arduino-cli.exe" }
-$fqbn = "esp32:esp32:esp32"
+$fqbn = if ($super) { "esp32:esp32:esp32s3:CDCOnBoot=cdc" } else { "esp32:esp32:esp32" }
 
 # --- version.h: "commit · 26 Nov 13:20 +2 uncommitted"
 Push-Location $here
@@ -26,11 +29,13 @@ $h = "// written by flash.ps1 - do not edit, do not commit`n#define FW_VERSION `
 [IO.File]::WriteAllText((Join-Path $sketchDir "version.h"), $h, (New-Object Text.UTF8Encoding $false))
 Write-Host "version $label"
 
-# --- the port: the one CP210x (10C4) or CH340 (1A86) USB-serial bridge, unless told
+# --- the port, unless told: the one CP210x (10C4) or CH340 (1A86) USB-serial bridge, or for a
+#     SuperMini the one Espressif native-USB port (303A; the TL fader is one too: unplug it or say -Port)
 if (-not $Port) {
   $dev = @(Get-CimInstance Win32_PnPEntity | Where-Object {
-      ($_.DeviceID -like "USB\VID_10C4*" -or $_.DeviceID -like "USB\VID_1A86*") -and $_.Name -match '\((COM\d+)\)' })
-  if ($dev.Count -ne 1) { throw "Found $($dev.Count) USB-serial bridges; say which with -Port COMn" }
+      $(if ($super) { $_.DeviceID -like "USB\VID_303A*" }
+        else { $_.DeviceID -like "USB\VID_10C4*" -or $_.DeviceID -like "USB\VID_1A86*" }) -and $_.Name -match '\((COM\d+)\)' })
+  if ($dev.Count -ne 1) { throw "Found $($dev.Count) $Board USB ports; say which with -Port COMn" }
   $Port = [regex]::Match($dev[0].Name, 'COM\d+').Value
 }
 Write-Host "port $Port"
@@ -45,8 +50,12 @@ Start-Sleep -Seconds 1
 $sp = New-Object System.IO.Ports.SerialPort $Port, 115200
 $sp.ReadTimeout = 4000
 try {
-  $sp.Open()
-  $sp.DtrEnable = $false; $sp.RtsEnable = $true; Start-Sleep -Milliseconds 100; $sp.RtsEnable = $false  # EN reset
+  if ($super) {                     # native USB: it restarted after upload and its boot line is gone; ask
+    Start-Sleep -Seconds 2; $sp.Open(); $sp.Write("V`n")
+  } else {
+    $sp.Open()
+    $sp.DtrEnable = $false; $sp.RtsEnable = $true; Start-Sleep -Milliseconds 100; $sp.RtsEnable = $false  # EN reset
+  }
   $t = [DateTime]::Now
   while (([DateTime]::Now - $t).TotalSeconds -lt 5) {
     $line = $sp.ReadLine().Trim()

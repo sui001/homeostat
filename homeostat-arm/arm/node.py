@@ -20,6 +20,9 @@ except ImportError:                  # armster may not have pyserial: the editor
     serial = None
 
 USB_UART_VIDS = (0x10C4, 0x1A86)     # Silicon Labs CP210x (the DevKitC), WCH CH340
+ESPRESSIF_VID = 0x303A               # an S3 SuperMini node (node_v1.22+): but the TL fader is one too
+NOT_NODE_AFTER = 3.0                 # s: an Espressif port that hasn't said node_v by then is let go
+_not_node = set()                    # Espressif ports that turned out not to be nodes (the fader), till unplugged
 NAMES = ("TL", "TR", "BR", "BL")
 _lock = threading.Lock()
 _nodes = {}                          # port -> its state, and the lines waiting for it
@@ -36,7 +39,17 @@ def _fresh(port):
 def find_ports():
     if os.environ.get("NODE_PORT"):
         return [p.strip() for p in os.environ["NODE_PORT"].split(",") if p.strip()]
-    return [p.device for p in list_ports.comports() if p.vid in USB_UART_VIDS]
+    ports = list_ports.comports()
+    _not_node.intersection_update(p.device for p in ports)          # unplugged: ask again next time
+    return [p.device for p in ports if p.vid in USB_UART_VIDS
+            or (p.vid == ESPRESSIF_VID and p.device not in _not_node)]
+
+
+def is_node_port(port):
+    """True if `port` is a node that said so (fader.py leaves those alone)."""
+    with _lock:
+        st = _nodes.get(port)
+        return bool(st and st.get("is_node"))
 
 
 def _run(port):
@@ -51,7 +64,12 @@ def _run(port):
                 st.update(connected=True, error=None)
             s.write(b"V\n")
             buf = b""
+            opened = time.time()
+            espressif = any(p.device == port and p.vid == ESPRESSIF_VID for p in list_ports.comports())
             while True:                      # until the port goes (a read or write then raises)
+                if espressif and time.time() - opened > NOT_NODE_AFTER and not is_node_port(port):
+                    _not_node.add(port)      # an S3 that isn't a node (the fader): leave it to fader.py
+                    break
                 with _lock:
                     out, st["out"] = st["out"], []
                 for line in out:
@@ -92,6 +110,9 @@ def _set_unit(st, u):
 def _take(st, line):
     if not line:
         return
+    if line.startswith("node_v") or line.startswith('{"version":"node_v'):
+        with _lock:
+            st["is_node"] = True             # its boot line, or its answer to V
     if line.startswith("{"):
         try:
             d = json.loads(line)
