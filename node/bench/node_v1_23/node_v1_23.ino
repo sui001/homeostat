@@ -12,7 +12,8 @@
  * its pot reading 0) the ring stopped with it, every follower waiting on a clock that no longer moved,
  * and the fault never cleared. Now a faulted node keeps its unit running (motor off), and a wiper
  * fault clears itself once the reading has been good for WIPER_BACK_MS: the needle follows again.
- * The version ends in the board: 1.23d on a DevKitC, 1.23s on an S3 SuperMini.
+ * The version ends in the board it was built for: 1.23-dev on a DevKitC, 1.23-s3 on an S3 SuperMini,
+ * so one source can run on both kinds of node and each says which it is.
  *
  * v1.22: the same sketch on an ESP32-S3 SuperMini, wired almost all from ONE side of the board, so a
  * node fits the smallest perf board. The SuperMini's power side reads 5V GND 3V3 13 12 11 10 9 8: power
@@ -219,7 +220,7 @@
 #if CONFIG_IDF_TARGET_ESP32S3
 // ESP32-S3 SuperMini: everything on the power side's header (5V GND 3V3 13 12 11 10 9 8)
 #define BOARD "ESP32-S3 SuperMini"
-#define VERSION VERSION_NUM "s"
+#define VERSION VERSION_NUM "-s3"
 const int PIN_WIPER = 10;   // ADC1_CH9: keeps working when the radio is on
 const int PIN_AIN1  = 9;
 const int PIN_AIN2  = 8;
@@ -228,7 +229,7 @@ const bool FLT_PULLUP = true;   // the S3's own pull-up on FLT
 const int PIN_FLT   = 11;   // internal pull-up; low = DRV8833 fault
 #else
 #define BOARD "ESP32-DevKitC"
-#define VERSION VERSION_NUM "d"
+#define VERSION VERSION_NUM "-dev"
 const int PIN_WIPER = 34;   // ADC1_CH6, input only: keeps working when the radio is on
 const int PIN_AIN1  = 25;
 const int PIN_AIN2  = 26;
