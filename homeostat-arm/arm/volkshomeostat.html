@@ -356,17 +356,20 @@ function fitCanvas(cv) {
 }
 const ORDER = [0, 1, 3, 2];                 // grid: TL TR / BL BR
 const unitEls = [];
+const dTouched = [0, 0, 0, 0];       // when each D slider was last moved here (followD waits after it)
+const D_HOLDOFF_MS = 1500;
+const fmtD = d => (Math.round(d * 20) % 2 ? d.toFixed(2) : d.toFixed(1));   // 0.05 steps show two places
 ORDER.forEach(i => {
   const el = document.createElement("div"); el.className = "unit";
   el.innerHTML = `<div class="unit-head"><span class="unit-name" style="color:${COLORS[i]}">${NAMES[i]}</span><span class="unit-where">${FULL[i]}</span></div>
     <canvas width="440" height="253" aria-label="dial of unit ${NAMES[i]}; drag to hold the magnet"></canvas>
     <div class="readout"></div>
     <div class="dctl"><label for="d${i}">coil D: self-feedback <output class="num" style="color:inherit"></output></label>
-    <input type="range" id="d${i}" min="-1" max="1" step="0.1"><div class="ends"><span>← self-correcting</span><span>self-aggravating →</span></div></div>`;
+    <input type="range" id="d${i}" min="-1" max="1" step="0.05"><div class="ends"><span>← self-correcting</span><span>self-aggravating →</span></div></div>`;
   $("units").appendChild(el);
   const cv = el.querySelector("canvas"), slider = el.querySelector("input");
   unitEls[i] = { cv, ctx: cv.getContext("2d"), read: el.querySelector(".readout"), slider, dOut: el.querySelector("output") };
-  slider.addEventListener("input", () => { model.D[i] = +slider.value; unitEls[i].dOut.textContent = (+slider.value).toFixed(1); });
+  slider.addEventListener("input", () => { model.D[i] = +slider.value; unitEls[i].dOut.textContent = fmtD(+slider.value); dTouched[i] = performance.now(); });
   const hold = (ev, down) => {
     const r = cv.getBoundingClientRect();
     const px = (ev.clientX - r.left) * DIAL_W / r.width, py = (ev.clientY - r.top) * DIAL_H / r.height;
@@ -403,7 +406,7 @@ function drawDial(i) {
     ctx.beginPath(); ctx.moveTo(cx + (R + 4) * fs, cy - (R + 4) * fc); ctx.lineTo(cx + (R + 16) * fs, cy - (R + 16) * fc); ctx.stroke();
   }
   const F = Math.abs(model.x[i]) > LIMIT, rd = unitEls[i].read;
-  rd.textContent = `${(model.x[i] >= 0 ? "+" : "") + model.x[i].toFixed(1)}°   pos ${model.q[i] + 1}   D ${(model.D[i] >= 0 ? "+" : "") + model.D[i].toFixed(1)}${F ? "   F" : ""}${nd && nd.held ? "   held at the node" : ""}${nd ? "   (on its node)" : ""}${!nd && ringView.live ? "   (on the ring)" : ""}`;
+  rd.textContent = `${(model.x[i] >= 0 ? "+" : "") + model.x[i].toFixed(1)}°   pos ${model.q[i] + 1}   D ${(model.D[i] >= 0 ? "+" : "") + fmtD(model.D[i])}${F ? "   F" : ""}${nd && nd.held ? "   held at the node" : ""}${nd ? "   (on its node)" : ""}${!nd && ringView.live ? "   (on the ring)" : ""}`;
   rd.classList.toggle("f", F);
 }
 
@@ -496,7 +499,7 @@ function restart() {
   const p = PRESETS[$("preset").value];
   model = newModel({ ...p, seed: +$("seed").value || p.seed, signed: $("signed").checked });
   $("period").value = p.period;
-  ORDER.forEach(i => { unitEls[i].slider.value = model.D[i]; unitEls[i].dOut.textContent = model.D[i].toFixed(1); });
+  ORDER.forEach(i => { unitEls[i].slider.value = model.D[i]; unitEls[i].dOut.textContent = fmtD(model.D[i]); });
   view.xw = 0;
 }
 $("reset").onclick = restart;
@@ -643,7 +646,7 @@ $("period").addEventListener("change", () => { if (ringView.live) ringCmd("@a pe
 
 /* ---------------- The ring (node v1.20): the nodes run the homeostat; this page watches ----------------
    Any node on USB prints the whole ring 10 times a second ({"ring": per unit [u, heard, t, x, q, held,
-   needle, raw, mode, out, on]}). Commands go to one node as '!…'; '@U cmd' travels the ring to unit U. */
+   needle, raw, mode, out, on, D]}; D from v1.24, null from older nodes). Commands go to one node as '!…'; '@U cmd' travels the ring to unit U. */
 const MODES = ["coast", "brake", "jog", "hold", "follow", "held", "fault"];
 const ringView = { live: false, data: [], t: 0, via: null, calU: null, rows: [] };
 async function ringCmd(c) {
@@ -686,8 +689,9 @@ function showRing(list) {
   const usb = Object.fromEntries(list.filter(n => n.connected && n.u != null).map(n => [n.u, n.port]));
   $("ringState").textContent = (src.on ? `running, t ${ringView.t.toFixed(1)} s` : "not running") +
     (src.whole ? "" : "  ·  ring open (a wire?)") + `  ·  watching through ${src.port}`;
-  for (const [u, heard, , x, q, held, needle, raw, md, out, unitOn] of src.ring) {
+  for (const [u, heard, , x, q, held, needle, raw, md, out, unitOn, d] of src.ring) {
     const { c, box } = ringView.rows[u];
+    if (ringView.live && heard && unitOn) followD(u, d);   // v1.24 nodes say their coil D (null from older ones)
     c[1].textContent = heard ? fmt(needle) + "°" : "  –";
     c[2].textContent = heard && unitOn ? fmt(x) + "°" : "  –";
     c[3].textContent = heard && unitOn ? q + 1 : "–";
@@ -698,7 +702,19 @@ function showRing(list) {
     if (u === ringView.calU) $("calRead").textContent = `needle ${fmt(needle)}°   raw ${raw}   ${out ? "out of the run" : "in the run"}   ${MODES[md]}`;
   }
 }
-unitEls.forEach((el, i) => el.slider.addEventListener("input", () => { if (nodeOf(i)) nodeCmd(`${i}:d0 ${(+el.slider.value).toFixed(2)}`); }));
+unitEls.forEach((el, i) => el.slider.addEventListener("input", () => {
+  if (nodeOf(i)) nodeCmd(`${i}:d0 ${(+el.slider.value).toFixed(2)}`);
+  else if (ringView.live) ringCmd(`@${i} d0 ${(+el.slider.value).toFixed(2)}`);   // watching the ring: tell that unit's node
+}));
+
+/* Node v1.24: a coil D knob on the node. Whatever moved last wins, here as on the node: the node's D
+   moves this slider, except for a moment after the slider was moved here (the node hasn't heard yet). */
+function followD(u, d) {
+  if (d == null || !isFinite(d) || !unitEls[u]) return;
+  if (performance.now() - dTouched[u] < D_HOLDOFF_MS) return;
+  if (Math.abs(model.D[u] - d) < 0.005) return;
+  model.D[u] = d; unitEls[u].slider.value = d; unitEls[u].dOut.textContent = fmtD(d);
+}
 
 const fmt = v => v == null ? "   –  " : (v >= 0 ? "+" : "") + v.toFixed(1).padStart(5);
 function showNodes(list) {
@@ -753,6 +769,7 @@ async function nodeTick() {
       const n = byU[u];
       if (n.t + 0.5 < nodeLink.nodes[u].t) { nodeOff(`${NAMES_U[u]}'s node restarted (reflashed or reset). Tick the box to link again.`); return; }
       Object.assign(nodeLink.nodes[u], { x: n.x, q: n.q, held: !!n.held, needle: n.needle, t: n.t, mode: n.mode });
+      followD(u, n.d);                     // its coil D (a v1.24 node's knob, or 'd0')
     }
     nodeLink.t = Math.min(...nodeLink.units.map(u => byU[u].t));
     nodeLink.speed = byU[nodeLink.master].speed;
