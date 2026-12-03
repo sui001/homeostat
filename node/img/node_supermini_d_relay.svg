@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 900" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <!-- homeostat pot node on an ESP32-S3 SuperMini, plus a coil D (self-feedback) knob and a click relay.
+       Drawn 3 Dec 2026 from 955b928 (node v1.23). Planned wiring, not yet built. -->
+  <defs>
+    <g id="gnd"><line x1="0" y1="0" x2="0" y2="8" stroke="#222" stroke-width="2"/><line x1="-10" y1="8" x2="10" y2="8" stroke="#222" stroke-width="2"/><line x1="-6" y1="12" x2="6" y2="12" stroke="#222" stroke-width="2"/><line x1="-2" y1="16" x2="2" y2="16" stroke="#222" stroke-width="2"/></g>
+  </defs>
+  <rect width="1060" height="900" fill="#fbfaf7"/>
+  <text x="40" y="40" font-size="20" font-weight="bold" fill="#222">Homeostat pot node, SuperMini: + coil D knob + click relay</text>
+  <text x="40" y="60" fill="#666">ESP32-S3 SuperMini · Adafruit DRV8833 · Alps 16 mm motorised pot 100 kΩ · 10 kΩ pot (coil D) · Soldered 1-ch 5 V relay (contacts cut off)</text>
+  <text x="40" y="78" font-size="11" fill="#999">planned 3 Dec 2026 · drawn from 955b928 (node v1.23) · new parts in orange</text>
+
+  <!-- legend -->
+  <g font-size="12" fill="#444">
+    <line x1="700" y1="92" x2="724" y2="92" stroke="#c0392b" stroke-width="3"/><text x="730" y="96">3V3 / 5V</text>
+    <line x1="800" y1="92" x2="824" y2="92" stroke="#222" stroke-width="3"/><text x="830" y="96">GND</text>
+    <line x1="880" y1="92" x2="904" y2="92" stroke="#2471a3" stroke-width="3"/><text x="910" y="96">signal</text>
+    <line x1="960" y1="92" x2="984" y2="92" stroke="#e67e22" stroke-width="3"/><text x="990" y="96">new</text>
+  </g>
+
+  <!-- ===== SuperMini ===== -->
+  <rect x="425" y="122" width="50" height="22" rx="4" fill="#bbb" stroke="#555"/>
+  <text x="450" y="137" text-anchor="middle" font-size="10" fill="#222">USB-C</text>
+  <rect x="380" y="140" width="140" height="380" rx="8" fill="#e8eef5" stroke="#34495e" stroke-width="2"/>
+  <text x="450" y="300" text-anchor="middle" font-size="15" font-weight="bold" fill="#34495e">ESP32-S3</text>
+  <text x="450" y="318" text-anchor="middle" font-size="13" fill="#34495e">SuperMini</text>
+  <text x="450" y="340" text-anchor="middle" font-size="10" fill="#7f8c8d">top view, USB up</text>
+  <!-- left (other side): 43 44 1 2 3 4 5 6 7 -->
+  <g font-size="12">
+    <g fill="#bbb"><circle cx="380" cy="170" r="4"/><circle cx="380" cy="210" r="4"/><circle cx="380" cy="250" r="4"/><circle cx="380" cy="290" r="4"/><circle cx="380" cy="330" r="4"/><circle cx="380" cy="370" r="4"/></g>
+    <g fill="#e67e22"><circle cx="380" cy="410" r="5"/><circle cx="380" cy="450" r="5"/></g>
+    <circle cx="380" cy="490" r="5" fill="#2471a3"/>
+    <g fill="#999"><text x="392" y="174">TX 43</text><text x="392" y="214">RX 44</text><text x="392" y="254">1</text><text x="392" y="294">2</text><text x="392" y="334">3</text><text x="392" y="374">4</text></g>
+    <g fill="#222" font-weight="bold"><text x="392" y="414">5</text><text x="392" y="454">6</text><text x="392" y="494">7</text></g>
+    <g font-size="10" fill="#999" text-anchor="end"><text x="370" y="174">USB serial</text><text x="370" y="214">USB serial</text><text x="370" y="254">spare ADC1</text><text x="370" y="294">spare ADC1</text><text x="370" y="374">spare ADC1</text></g>
+    <text x="370" y="334" font-size="10" fill="#c0392b" text-anchor="end">strapping: no</text>
+  </g>
+  <!-- right (power side): 5V GND 3V3 13 12 11 10 9 8 -->
+  <g font-size="12" font-weight="bold" fill="#222" text-anchor="end">
+    <text x="508" y="174">5V</text><text x="508" y="214">GND</text><text x="508" y="254">3V3</text><text x="508" y="294">13</text><text x="508" y="334">12</text><text x="508" y="374">11</text><text x="508" y="414">10</text><text x="508" y="454">9</text><text x="508" y="494">8</text>
+  </g>
+  <g fill="#2471a3"><circle cx="520" cy="290" r="5"/><circle cx="520" cy="330" r="5"/><circle cx="520" cy="370" r="5"/><circle cx="520" cy="410" r="5"/><circle cx="520" cy="450" r="5"/><circle cx="520" cy="490" r="5"/></g>
+  <circle cx="520" cy="170" r="5" fill="#c0392b"/><circle cx="520" cy="210" r="5" fill="#222"/><circle cx="520" cy="250" r="5" fill="#c0392b"/>
+
+  <!-- power side stubs -->
+  <line x1="520" y1="170" x2="580" y2="170" stroke="#c0392b" stroke-width="3"/><text x="586" y="174" font-weight="bold" fill="#c0392b">5V supply +</text>
+  <line x1="520" y1="210" x2="560" y2="210" stroke="#222" stroke-width="3"/><use href="#gnd" x="560" y="210"/><text x="576" y="226" font-size="11" fill="#222">one GND pin: see note 3</text>
+  <line x1="520" y1="250" x2="580" y2="250" stroke="#c0392b" stroke-width="3"/><text x="586" y="254" font-weight="bold" fill="#c0392b">3V3</text>
+
+  <!-- ring -->
+  <line x1="520" y1="290" x2="700" y2="290" stroke="#8e44ad" stroke-width="3"/><text x="560" y="284" font-size="11" fill="#8e44ad">ring IN ← previous node's OUT</text>
+  <line x1="520" y1="330" x2="550" y2="330" stroke="#8e44ad" stroke-width="3"/>
+  <polyline points="550,330 555,322 563,338 571,322 579,338 587,322 595,338 600,330" fill="none" stroke="#8e44ad" stroke-width="2"/>
+  <line x1="600" y1="330" x2="700" y2="330" stroke="#8e44ad" stroke-width="3"/>
+  <text x="575" y="318" font-size="10" text-anchor="middle" fill="#8e44ad">220 Ω</text><text x="610" y="324" font-size="11" fill="#8e44ad">ring OUT → next IN</text>
+
+  <!-- FLT: 11 -> DRV, hops the wiper at x=740 -->
+  <path d="M520,370 H732 A8,8 0 0 1 748,370 H830" fill="none" stroke="#2471a3" stroke-width="3"/>
+  <text x="560" y="364" font-size="11" fill="#2471a3">FLT</text>
+  <!-- wiper: 10 -> motor pot pin 4 -->
+  <polyline points="520,410 740,410 740,170 870,170" fill="none" stroke="#2471a3" stroke-width="3"/>
+  <text x="560" y="404" font-size="11" fill="#2471a3">wiper (ADC1_CH9)</text>
+  <!-- AIN1 / AIN2 -->
+  <line x1="520" y1="450" x2="830" y2="450" stroke="#2471a3" stroke-width="3"/><text x="560" y="444" font-size="11" fill="#2471a3">AIN1 · 20 kHz PWM</text>
+  <line x1="520" y1="490" x2="830" y2="490" stroke="#2471a3" stroke-width="3"/><text x="560" y="484" font-size="11" fill="#2471a3">AIN2 · 20 kHz PWM</text>
+
+  <!-- ===== motorised pot ===== -->
+  <rect x="870" y="110" width="150" height="120" rx="6" fill="#f2ebe1" stroke="#6e5a3c" stroke-width="2"/>
+  <text x="945" y="138" text-anchor="middle" font-size="12" font-weight="bold" fill="#6e5a3c">Alps motorised</text>
+  <text x="945" y="154" text-anchor="middle" font-size="12" fill="#6e5a3c">pot 100 kΩ</text>
+  <g font-size="11" fill="#222"><text x="876" y="134">2</text><text x="876" y="174">4 w</text><text x="876" y="214">3</text><text x="912" y="224">M+</text><text x="972" y="224">M−</text></g>
+  <line x1="870" y1="130" x2="830" y2="130" stroke="#c0392b" stroke-width="3"/><text x="825" y="134" text-anchor="end" font-weight="bold" fill="#c0392b">3V3</text>
+  <line x1="870" y1="210" x2="845" y2="210" stroke="#222" stroke-width="3"/><use href="#gnd" x="845" y="210"/>
+  <!-- 100 nF wiper cap -->
+  <line x1="800" y1="170" x2="800" y2="186" stroke="#2471a3" stroke-width="2"/><circle cx="800" cy="170" r="4" fill="#2471a3"/>
+  <line x1="790" y1="186" x2="810" y2="186" stroke="#222" stroke-width="2"/><line x1="790" y1="193" x2="810" y2="193" stroke="#222" stroke-width="2"/>
+  <line x1="800" y1="193" x2="800" y2="203" stroke="#222" stroke-width="2"/><use href="#gnd" x="800" y="203"/>
+  <text x="786" y="196" font-size="10" text-anchor="end" fill="#222">100 nF</text>
+
+  <!-- motor -->
+  <line x1="920" y1="230" x2="920" y2="330" stroke="#1e8449" stroke-width="3"/>
+  <line x1="980" y1="230" x2="980" y2="330" stroke="#1e8449" stroke-width="3"/>
+
+  <!-- ===== DRV8833 ===== -->
+  <rect x="830" y="330" width="190" height="280" rx="6" fill="#e9f3ec" stroke="#1e8449" stroke-width="2"/>
+  <text x="925" y="420" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e8449">DRV8833</text>
+  <text x="925" y="436" text-anchor="middle" font-size="11" fill="#1e8449">Adafruit, channel A</text>
+  <g font-size="11" fill="#222"><text x="838" y="374">FLT</text><text x="838" y="454">AIN1</text><text x="838" y="494">AIN2</text><text x="838" y="594">SLP</text><text x="905" y="348">AOUT1</text><text x="965" y="348">AOUT2</text><text x="860" y="603">VM</text><text x="942" y="603">GND</text></g>
+  <!-- VM / GND -->
+  <line x1="870" y1="610" x2="870" y2="700" stroke="#c0392b" stroke-width="3"/><text x="870" y="716" text-anchor="middle" font-weight="bold" fill="#c0392b">5V supply +</text>
+  <line x1="950" y1="610" x2="950" y2="690" stroke="#222" stroke-width="3"/><use href="#gnd" x="950" y="690"/>
+  <line x1="870" y1="650" x2="905" y2="650" stroke="#c0392b" stroke-width="2"/><line x1="905" y1="638" x2="905" y2="662" stroke="#222" stroke-width="2"/><line x1="913" y1="638" x2="913" y2="662" stroke="#222" stroke-width="2"/><line x1="913" y1="650" x2="950" y2="650" stroke="#222" stroke-width="2"/>
+  <circle cx="870" cy="650" r="3.5" fill="#c0392b"/><circle cx="950" cy="650" r="3.5" fill="#222"/>
+  <text x="909" y="680" text-anchor="middle" font-size="10" fill="#222">10 µF + 0.1 µF</text>
+
+  <!-- SLP from 7, round the bottom -->
+  <polyline points="380,490 345,490 345,690 800,690 800,590 830,590" fill="none" stroke="#2471a3" stroke-width="3"/>
+  <text x="560" y="684" font-size="11" fill="#2471a3">SLP (optional: the breakout holds it high)</text>
+
+  <!-- ===== NEW: relay board ===== -->
+  <rect x="50" y="180" width="190" height="150" rx="6" fill="#fdf1e4" stroke="#e67e22" stroke-width="2"/>
+  <rect x="50" y="180" width="55" height="150" rx="6" fill="none" stroke="#e67e22" stroke-width="1.5" stroke-dasharray="5,4" opacity="0.7"/>
+  <line x1="105" y1="170" x2="105" y2="340" stroke="#c0392b" stroke-width="2" stroke-dasharray="6,4"/>
+  <text x="78" y="248" text-anchor="middle" font-size="10" fill="#c0392b">contact</text><text x="78" y="261" text-anchor="middle" font-size="10" fill="#c0392b">end:</text><text x="78" y="274" text-anchor="middle" font-size="10" fill="#c0392b">cut off</text>
+  <rect x="118" y="215" width="60" height="44" rx="3" fill="#fff" stroke="#e67e22"/><text x="148" y="242" text-anchor="middle" font-size="11" fill="#e67e22">relay 5 V</text>
+  <text x="172" y="200" text-anchor="middle" font-size="12" font-weight="bold" fill="#e67e22">Soldered 1-ch</text>
+  <text x="172" y="285" text-anchor="middle" font-size="10" fill="#7f6a50">keep: coil, transistor,</text><text x="172" y="298" text-anchor="middle" font-size="10" fill="#7f6a50">flyback diode, LED</text>
+  <g font-size="11" fill="#222" text-anchor="end"><text x="234" y="224">VCC</text><text x="234" y="269">IN</text><text x="234" y="314">GND</text></g>
+  <line x1="240" y1="220" x2="275" y2="220" stroke="#c0392b" stroke-width="3"/><text x="280" y="224" font-weight="bold" fill="#c0392b">5V supply +</text>
+  <line x1="240" y1="310" x2="270" y2="310" stroke="#222" stroke-width="3"/><use href="#gnd" x="270" y="310"/>
+  <polyline points="380,410 320,410 320,265 240,265" fill="none" stroke="#e67e22" stroke-width="3"/>
+  <text x="250" y="259" font-size="11" fill="#e67e22">IN ← GPIO5</text>
+  <text x="250" y="352" font-size="10" fill="#7f6a50">one click per uniselector step</text>
+
+  <!-- ===== NEW: coil D pot ===== -->
+  <line x1="200" y1="385" x2="200" y2="400" stroke="#c0392b" stroke-width="3"/><text x="200" y="378" text-anchor="middle" font-weight="bold" fill="#c0392b">3V3</text>
+  <polyline points="200,400 192,406 208,418 192,430 208,442 192,454 208,466 192,478 208,490 200,496" fill="none" stroke="#e67e22" stroke-width="2.5"/>
+  <line x1="200" y1="496" x2="200" y2="515" stroke="#222" stroke-width="3"/><use href="#gnd" x="200" y="515"/>
+  <line x1="250" y1="450" x2="214" y2="450" stroke="#e67e22" stroke-width="3"/><polygon points="212,450 224,444 224,456" fill="#e67e22"/>
+  <line x1="250" y1="450" x2="380" y2="450" stroke="#e67e22" stroke-width="3"/>
+  <circle cx="290" cy="450" r="4" fill="#e67e22"/>
+  <line x1="290" y1="450" x2="290" y2="468" stroke="#e67e22" stroke-width="2"/><line x1="280" y1="468" x2="300" y2="468" stroke="#222" stroke-width="2"/><line x1="280" y1="475" x2="300" y2="475" stroke="#222" stroke-width="2"/><line x1="290" y1="475" x2="290" y2="488" stroke="#222" stroke-width="2"/><use href="#gnd" x="290" y="488"/>
+  <text x="304" y="476" font-size="10" fill="#222">100 nF</text>
+  <text x="250" y="444" font-size="11" fill="#e67e22">wiper → GPIO6 (ADC1_CH5)</text>
+  <text x="120" y="440" text-anchor="end" font-size="12" font-weight="bold" fill="#e67e22">10 kΩ lin</text>
+  <text x="120" y="456" text-anchor="end" font-size="11" fill="#7f6a50">coil D</text>
+  <text x="120" y="470" text-anchor="end" font-size="11" fill="#7f6a50">(self-feedback)</text>
+
+  <!-- ===== notes ===== -->
+  <g font-size="12" fill="#333">
+    <text x="40" y="750" font-weight="bold">Notes</text>
+    <text x="40" y="770">1. Relay VCC on the 5 V supply, never 3V3 (coil ~70–90 mA). Before wiring IN to GPIO5, test it with VCC + GND on: touch IN to 3V3, then to GND. Whichever clicks sets RELAY_ON_LEVEL.</text>
+    <text x="40" y="788">    If it only clicks on GND and 3V3 won't release it, it's an opto board pulled to 5 V: a 3.3 V pin can't drive that cleanly, so put an NPN between them.</text>
+    <text x="40" y="806">2. The cut: only the screw terminal and the trace area behind it go. The relay itself is the noise; its coil, transistor, flyback diode and LED stay on the kept piece.</text>
+    <text x="40" y="824">3. The SuperMini has one GND pin. Both pots' GND wires land on it directly (twist them together there), not via the driver or relay ground, which carry the motor and coil current.</text>
+    <text x="40" y="842">4. One 5 V supply now feeds the ESP, motor and relay. If a click resets the board, add 100–220 µF across the relay's VCC/GND.</text>
+    <text x="40" y="860">5. Kept off: 3 (strapping), 43/44 (UART0). Spare for later: 1, 2, 4 (all ADC1, safe with ESP-NOW). Both pots are on ADC1.</text>
+  </g>
+</svg>

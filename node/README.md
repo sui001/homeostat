@@ -96,6 +96,30 @@ power side so a node fits the smallest perf board. That header reads, from the U
 | **9** / **8** | DRV8833 AIN1 / AIN2 | 20 kHz PWM |
 | **7** (other side, far corner) | DRV8833 SLP | the one pin off this side, straight across from 8; optional (the breakout holds SLP high) |
 
+#### v1.24: a coil D knob and a click relay (other side, next to SLP)
+
+![SuperMini node with the coil D knob and the click relay](img/node_supermini_d_relay.svg)
+
+| SuperMini pin | To | Note |
+|---|---|---|
+| **6** | coil D knob wiper + 100 nF to GND | a plain 10 kΩ linear pot, ends on 3V3 / GND; ADC1_CH5 |
+| **5** | relay board IN | Soldered 1-ch 5 V relay: VCC on the **5 V supply** (not 3V3), GND to GND |
+
+- **Coil D** is the unit's self-feedback, the sim page's D slider. The knob gives −1…+1 in steps of
+  0.05, with a dead band at the middle for 0. Whatever moved last wins: the page's slider (`d0`) sets D
+  until the knob is next turned. A run starts with the knob's D, not the preset's. The X line carries
+  D, so a node simulating this unit uses the same D (v1.23 nodes ignore the extra field).
+- **The relay** is only there for its click: its contact end is cut off. It pulses 40 ms on every
+  step of this unit's uniselector. Keep the coil, transistor, flyback diode and LED on the piece
+  you keep.
+- Both are **off until switched on** (saved): `knob 1`, then `relay high` or `relay low`, whichever
+  level made it click on the bench (VCC and GND on, touch IN to 3V3, then to GND). If it only clicks
+  on GND and 3V3 won't release it, it's an opto board pulled to 5 V: put an NPN between pin and IN.
+  `knob?`, `knob r`, `click`, `relayms N` for the rest. On a DevKitC: knob GPIO32, relay GPIO33.
+- The one GND pin takes both pots' GND wires directly, not via the driver's or relay's ground.
+  One 5 V supply now feeds the board, the motor and the relay coil (~70–90 mA): if a click resets
+  the board, put 100–220 µF across the relay's VCC/GND.
+
 None of these are S3 strapping pins (0, 3, 45, 46), and the wiper is on ADC1 so ESP-NOW can still come
 later. An S3's ADC gives the same volts ~13% more counts than the DevKitC's, so calibrate each new
 node (`lo` / `zero` / `hi`; the defaults are only node 1 scaled). It shows up as Espressif's USB id
