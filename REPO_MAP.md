@@ -85,7 +85,8 @@ first Pages tidy-up: `bca0ce7` (pot node v1.24) and `d63be21` (sim zoom and pan)
 
 - `C:\Users\u4419394\homeostat-arm`: the old standalone repo (no remote), stuck at `78f9c76` (23 Nov). It is stale;
   the work continued here. Safe to delete once you're sure.
-- `C:\Users\u4419394\uniselector-reimagined`, `C:\Users\u4419394\door-counter` (and a copy at
-  `Documents\GitHub\door counter`): the old repos, left as they were. Archive them on GitHub when you're ready.
+- `sui001/uniselector-reimagined` and `sui001/door-counter`: **archived on GitHub (read-only, still private) on
+  3 Dec 2026**; their work continues here. The local clones `C:\Users\u4419394\uniselector-reimagined` and
+  `C:\Users\u4419394\door-counter` (and a copy at `Documents\GitHub\door counter`) are left as they were.
 - `builds/fader/HANDOVER.md` is a private handover note, kept out of git with `.git/info/exclude` in the main
   checkout.
