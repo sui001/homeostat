@@ -1,9 +1,9 @@
 # Build and flash the TL fader (ESP32-S3 SuperMini).
 #
-#   powershell -File fader\flash.ps1              finds the SuperMini by its USB id (303A)
-#   powershell -File fader\flash.ps1 -Port COM4
+#   powershell -File builds\fader\flash.ps1              finds the SuperMini by its USB id (303A)
+#   powershell -File builds\fader\flash.ps1 -Port COM4
 #
-# Writes homeostat_fader\version.h from git first (commit, date, uncommitted changes in fader\),
+# Writes homeostat_fader\version.h from git first (commit, date, uncommitted changes in builds\fader\),
 # so the board can say which code it runs: first serial line, the editor's /fader page, the sim.
 param([string]$Port = "")
 $ErrorActionPreference = "Stop"

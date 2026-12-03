@@ -312,8 +312,8 @@ void loop() {
 }
 
 /*
- * FLASH:  powershell -File fader\flash.ps1            (finds the SuperMini by its USB id)
- *         powershell -File fader\flash.ps1 -Port COM4
+ * FLASH:  powershell -File builds\fader\flash.ps1            (finds the SuperMini by its USB id)
+ *         powershell -File builds\fader\flash.ps1 -Port COM4
  * Writes version.h from git, compiles for "ESP32S3 Dev Module" with USB CDC on
  * boot, uploads, and prints the first serial line so you can see the version.
  * Close anything holding the port first (the editor's bridge lets go when the

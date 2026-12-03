@@ -848,7 +848,7 @@ void loop() {
 }
 
 /*
- * FLASH:  powershell -File node\flash.ps1 -Sketch bench\node_v1_17
+ * FLASH:  powershell -File builds\node\flash.ps1 -Sketch bench\node_v1_17
  *   board "ESP32 Dev Module" (esp32:esp32:esp32), DevKitC shows as a CP210x COM port.
  *   If upload stalls at "Connecting...", hold BOOT until it starts writing.
  */

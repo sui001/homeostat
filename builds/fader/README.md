@@ -11,11 +11,11 @@ fader follows one page at a time: ticking the box claims it, and any other page 
 itself and says so. **http://…:8792/fader** shows the fader on its own, with a slider
 to drive it from the page and a 20 s trace.
 
-The fader is on USB to whichever machine runs the editor: `fader.py` finds it (Espressif's USB id
+The fader is on USB to whichever machine runs the sim server (`python sim/serve.py`) or the Kinova editor: `sim/fader.py` finds it (Espressif's USB id
 303A, or `FADER_PORT=COM4` / `/dev/ttyACM0`) and the pages reach it through `/api/fader`. With the
-fader on the laptop, use the laptop's own editor (`python arm/editor.py`, then
-http://localhost:8792/sim). Plugged into armster, it works from http://armster:8792/sim too (armster
-needs `pyserial`; without it the editor runs and the card says so). The editor lets go of the port
+fader on the laptop, run `python sim/serve.py` and open
+http://localhost:8792/sim. Plugged into armster, it works from http://armster:8792/sim too (armster
+needs `pyserial`; without it the editor runs and the card says so). The server lets go of the port
 when it vanishes and finds it again, so the fader can be unplugged at any time.
 
 Hardware: ESP32-S3 SuperMini, L293D, a B10K dual-track motorised fader (track 1-4 only).
@@ -33,7 +33,7 @@ hums while it moves; the L293D can't creep the motor slowly at inaudible frequen
 could). The firmware is `homeostat_fader/`; flash it with
 
 ```powershell
-powershell -File fader\flash.ps1        # writes version.h from git, compiles, uploads, prints the boot line
+powershell -File builds\fader\flash.ps1        # writes version.h from git, compiles, uploads, prints the boot line
 ```
 
 Stop the editor first (it holds the port). `bench/` holds the bring-up sketches (v1.0-1.9) the

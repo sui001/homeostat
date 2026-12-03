@@ -1,10 +1,10 @@
 # Build and flash a pot node (ESP32-DevKitC-32E, or from node_v1_22 an ESP32-S3 SuperMini).
 #
-#   powershell -File node\flash.ps1 -Sketch bench\node_v1_22
-#   powershell -File node\flash.ps1 -Sketch bench\node_v1_22 -Port COM75
-#   powershell -File node\flash.ps1 -Sketch bench\node_v1_22 -Board supermini
+#   powershell -File builds\node\flash.ps1 -Sketch bench\node_v1_22
+#   powershell -File builds\node\flash.ps1 -Sketch bench\node_v1_22 -Port COM75
+#   powershell -File builds\node\flash.ps1 -Sketch bench\node_v1_22 -Board supermini
 #
-# Writes <sketch>\version.h from git first (commit, date, uncommitted changes in node\), so the
+# Writes <sketch>\version.h from git first (commit, date, uncommitted changes in builds\node\), so the
 # board's first serial line says which code it runs. Commit before the final flash.
 param([Parameter(Mandatory = $true)][string]$Sketch, [string]$Port = "",
       [ValidateSet("devkit", "supermini")][string]$Board = "devkit")

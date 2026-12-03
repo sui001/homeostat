@@ -347,7 +347,7 @@ void loop() {
 
 /*
  * FLASHING
- *   powershell -File cyd\flash.ps1 -Sketch cyd_v1_0 -Port COM59
+ *   powershell -File builds\cyd\flash.ps1 -Sketch cyd_v1_0 -Port COM59
  * The first serial line is the version. If the picture is mirrored: 'flip' (four ways round); colours
  * negative: 'inv'; red and blue swapped: 'bgr'. All kept in flash.
  */

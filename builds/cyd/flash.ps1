@@ -1,9 +1,9 @@
 # Build and flash the CYD display (ESP32-2432S028R, the "Cheap Yellow Display").
 #
-#   powershell -File cyd\flash.ps1 -Sketch cyd_v1_0
-#   powershell -File cyd\flash.ps1 -Sketch cyd_v1_0 -Port COM75
+#   powershell -File builds\cyd\flash.ps1 -Sketch cyd_v1_0
+#   powershell -File builds\cyd\flash.ps1 -Sketch cyd_v1_0 -Port COM75
 #
-# Writes <sketch>\version.h from git first (commit, date, uncommitted changes in cyd\), so the
+# Writes <sketch>\version.h from git first (commit, date, uncommitted changes in builds\cyd\), so the
 # board's first serial line says which code it runs. Commit before the final flash.
 param([Parameter(Mandatory = $true)][string]$Sketch, [string]$Port = "")
 $ErrorActionPreference = "Stop"

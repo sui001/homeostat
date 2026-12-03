@@ -1094,8 +1094,8 @@ void loop() {
 }
 
 /*
- * FLASH:  powershell -File node\flash.ps1 -Sketch bench\node_v1_23                    (DevKitC)
- *         powershell -File node\flash.ps1 -Sketch bench\node_v1_23 -Board supermini   (S3 SuperMini)
+ * FLASH:  powershell -File builds\node\flash.ps1 -Sketch bench\node_v1_23                    (DevKitC)
+ *         powershell -File builds\node\flash.ps1 -Sketch bench\node_v1_23 -Board supermini   (S3 SuperMini)
  *   DevKitC: "ESP32 Dev Module" (esp32:esp32:esp32), a CP210x COM port.
  *   SuperMini: "ESP32S3 Dev Module", USB CDC on boot (esp32:esp32:esp32s3:CDCOnBoot=cdc), USB id 303A.
  *   If upload stalls at "Connecting...", hold BOOT, tap RESET, let go of BOOT.
