@@ -25,6 +25,7 @@
   color-scheme: light;
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }   /* so a class that sets display (.row, .cal) still hides */
 html, body { margin: 0; background: var(--paper); color: var(--ink); font: 14px/1.45 var(--body); }
 main { max-width: 1320px; margin: 0 auto; padding: 18px 16px 40px; display: grid; gap: 16px; }
 header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; }
@@ -135,6 +136,10 @@ button.primary { background: var(--ink); color: var(--paper); border-color: var(
 
     <div class="card" id="nodeCard">
       <h2>Pot nodes</h2>
+      <div class="row" id="usbRow" hidden>
+        <button id="usbConnect" title="Pick a node's USB port (CP210x, CH340 or an ESP32-S3). Ports picked before connect by themselves">Connect a node over USB…</button>
+        <span id="usbState" class="note"></span>
+      </div>
       <div class="row">
         <button id="ringStart">Start the ring</button>
         <button id="ringStop">Stop the ring</button>
@@ -603,6 +608,132 @@ function uniselectorSounds() {                      // a clack for every unisele
 $("sound").onchange = () => { if ($("sound").checked) { wakeAudio(); setTimeout(() => clack(0), 50); } };
 
 const served = location.protocol.startsWith("http") && location.pathname.replace(/\/$/, "").endsWith("/sim");
+/* ---------------- Web Serial: the nodes straight over USB, with no server (Chrome or Edge) ----------------
+   node.py's bridge, in the page: each USB port picked (or picked before, and plugged in again) is opened at
+   115200 without resetting the board, asked 'V', and its status lines kept; api() answers the same queries
+   as /api/node, so the rest of the page can't tell which one it is talking to. Used only when no server
+   is serving this page (serve.py or the editor would be holding the ports). */
+const webSerial = (() => {
+  const VIDS = [0x10C4, 0x1A86, 0x303A], ESPRESSIF = 0x303A, NOT_NODE_AFTER = 3000;
+  const can = "serial" in navigator && !served;
+  const nodes = new Map();                 // port -> its state, and the lines waiting for it
+  const notNodes = new WeakSet();          // let go as not a node (the fader), until unplugged
+  let count = 0;
+  const fresh = name => ({ port: name, connected: false, u: null, unit: null, version: null, t: null, x: null, q: null,
+                           held: null, needle: null, mode: null, speed: null, link: null, master: null, at: 0,
+                           note: null, notes: [], stepped_at: null, error: null, out: [], isNode: false, running: false });
+  const setUnit = (st, u) => { st.u = u; st.unit = Number.isInteger(u) && u >= 0 && u < 4 ? NAMES_U[u] : null; };
+  function take(st, line) {               // one line from a node, as node.py's _take
+    if (!line) return;
+    if (line.startsWith("node_v") || line.startsWith('{"version":"node_v')) st.isNode = true;
+    if (line.startsWith("{")) {
+      let d; try { d = JSON.parse(line); } catch (e) { return; }
+      if ("version" in d) { st.version = d.version; setUnit(st, d.u ?? 0); return; }
+      if ("tl" in d) { d.x = d.tl; delete d.tl; d.u ??= 0; d.master ??= true; }   // v1.9/v1.10: TL only
+      if (d.stepped) st.stepped_at = d.t;
+      setUnit(st, d.u ?? st.u);
+      Object.assign(st, d, { at: performance.now() });
+      return;
+    }
+    if (/^(pot raw|unit t|status raw)/.test(line)) return;      // the bench sketch's debug stream
+    st.note = line;
+    st.notes = [...st.notes, new Date().toTimeString().slice(0, 8) + " " + line].slice(-12);
+  }
+  async function run(port) {
+    if (notNodes.has(port)) return;
+    let st = nodes.get(port);
+    if (st && st.running) return;
+    if (!st) { st = fresh("USB" + ++count); nodes.set(port, st); }
+    st.running = true; st.gone = false;
+    const espressif = (port.getInfo ? port.getInfo() : {}).usbVendorId === ESPRESSIF;
+    try {
+      await port.open({ baudRate: 115200 });
+      try { await port.setSignals({ dataTerminalReady: false, requestToSend: false }); } catch (e) {}   // don't reset the DevKitC
+      Object.assign(st, { connected: true, error: null });
+      const writer = port.writable.getWriter(), reader = port.readable.getReader(), enc = new TextEncoder(), dec = new TextDecoder();
+      const write = line => writer.write(enc.encode(line + "\n")).catch(() => {});
+      write("V");
+      const opened = performance.now();
+      const pump = setInterval(() => {     // what the page has said for this node, and the fader check
+        const out = st.out; st.out = []; out.forEach(write);
+        if (espressif && !st.isNode && performance.now() - opened > NOT_NODE_AFTER) {
+          st.notNode = true; reader.cancel().catch(() => {});
+        }
+      }, 20);
+      let buf = "";
+      try {
+        for (;;) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          buf += dec.decode(value, { stream: true });
+          let k; while ((k = buf.indexOf("\n")) >= 0) { take(st, buf.slice(0, k).trim()); buf = buf.slice(k + 1); }
+        }
+      } finally { clearInterval(pump); reader.releaseLock(); writer.releaseLock(); }
+    } catch (e) { st.error = `lost the node on ${st.port}: ${e && e.message ? e.message : e}`; }
+    try { await port.close(); } catch (e) {}
+    st.connected = false; st.running = false;
+    if (st.notNode) notNodes.add(port);
+    if (st.gone || st.notNode) nodes.delete(port);
+  }
+  function send(needles, cmd) {            // node.py's send(): this page is the only driver
+    const live = [...nodes.values()].filter(st => st.connected).sort((a, b) => a.port.localeCompare(b.port));
+    if (cmd && cmd.startsWith("!")) { if (live.length) live[0].out.push(cmd.slice(1).trim().slice(0, 80)); cmd = null; }
+    for (const st of live) {
+      if (cmd) {
+        let c = cmd.trim();
+        if (c.length > 2 && c[1] === ":" && /\d/.test(c[0])) c = st.u === +c[0] ? c.slice(2) : null;
+        if (c) st.out.push(c.slice(0, 80));
+      }
+      if (needles) {
+        const [t, ...x] = needles.map(Number);
+        st.out = st.out.filter(l => !l.startsWith("N ")).concat(`N ${t.toFixed(3)} ${x.map(v => v.toFixed(2)).join(" ")}`);
+      }
+    }
+    return true;
+  }
+  function state() {
+    const now = performance.now();
+    const list = [...nodes.values()].map(st => {
+      const s = { ...st, notes: st.notes.slice() }; delete s.out; delete s.running; delete s.isNode; delete s.gone; delete s.notNode;
+      s.age = st.at ? +((now - st.at) / 1000).toFixed(2) : null;
+      if (s.connected && s.age != null && s.age > 1 && !s.error) s.error = "gone quiet (not linked yet, or stopped)";
+      return s;
+    }).sort((a, b) => (a.u ?? 9) - (b.u ?? 9) || a.port.localeCompare(b.port));
+    return { nodes: list, error: list.length ? null : "no node connected over USB" };
+  }
+  async function api(query) {               // '?id=…&claim=1&n=t,a,b,c,d&cmd=…', as /api/node
+    const q = new URLSearchParams(query.replace(/^\?/, ""));
+    const r = { driving: null };
+    if (q.has("id")) r.driving = send(q.get("n") ? q.get("n").split(",") : null, q.get("cmd"));
+    return { ...state(), ...r };
+  }
+  if (can) {
+    navigator.serial.getPorts().then(ps => ps.forEach(run));                  // ports picked on an earlier visit
+    navigator.serial.addEventListener("connect", e => run(e.target));          // plugged in again (or reflashed)
+    navigator.serial.addEventListener("disconnect", e => { notNodes.delete(e.target); const st = nodes.get(e.target); if (st) st.gone = true; });
+  }
+  return {
+    can, run, api,
+    get active() { return !served && nodes.size > 0; },
+    pick: () => navigator.serial.requestPort({ filters: VIDS.map(v => ({ usbVendorId: v })) }).then(run),
+    summary: () => [...nodes.values()].map(st => `${st.port} ${st.connected ? st.unit || "?" : "closed"}`).join(", "),
+  };
+})();
+async function nodeApi(q) {                 // the server's bridge, or this page's own over Web Serial
+  if (webSerial.active) return webSerial.api(q);
+  return (await fetch("/api/node" + q)).json();
+}
+(function usbRow() {
+  if (served) return;
+  $("usbRow").hidden = false;
+  if (!webSerial.can) {
+    $("usbConnect").disabled = true;
+    $("usbState").textContent = "This browser can't reach USB ports: open the page in Chrome or Edge, or from python sim/serve.py (localhost:8792/sim).";
+    return;
+  }
+  $("usbConnect").onclick = () => webSerial.pick().catch(e => { if (e && e.name !== "NotFoundError") $("usbState").textContent = "Couldn't open it: " + (e.message || e); });
+  setInterval(() => { $("usbState").textContent = webSerial.active ? "On USB here: " + webSerial.summary() : "No node connected. Chrome and Edge reach the nodes straight over USB."; }, 500);
+})();
 /* ---------------- Pot nodes: units run on ESP32s on USB, through the editor's /api/node ----------------
    Each node runs one unit and says which. The lowest-numbered linked node keeps the clock; the others
    step only up to the time this page passes on from it. 20 times a second this page sends every node
@@ -635,7 +766,7 @@ function nodeOff(why) {
 $("nodeOn").onchange = () => {
   if (!$("nodeOn").checked) { nodeCmd("stop"); nodeTick(); return nodeOff(""); }
   nodeLink.on = true; nodeLinkStart();
-  if (!served) $("nodeStatus").textContent = "Open this page from python sim/serve.py (localhost:8792/sim), or the layout editor, to reach the nodes.";
+  if (!served && !webSerial.active) $("nodeStatus").textContent = "Connect a node over USB (above), or open this page from python sim/serve.py (localhost:8792/sim) or the layout editor, to reach the nodes.";
 };
 // restarts and settings that the nodes need to hear about
 ["reset", "preset", "signed"].forEach(id => $(id).addEventListener(id === "reset" ? "click" : "change", () => { if (nodeLink.on) nodeLinkStart(); }));
@@ -650,8 +781,8 @@ $("period").addEventListener("change", () => { if (ringView.live) ringCmd("@a pe
 const MODES = ["coast", "brake", "jog", "hold", "follow", "held", "fault"];
 const ringView = { live: false, data: [], t: 0, via: null, calU: null, rows: [] };
 async function ringCmd(c) {
-  try { await fetch("/api/node?id=" + nodeLink.id + "&claim=1&cmd=" + encodeURIComponent("!" + c)); }
-  catch (e) { $("ringState").textContent = "Couldn't reach the editor"; }
+  try { await nodeApi("?id=" + nodeLink.id + "&claim=1&cmd=" + encodeURIComponent("!" + c)); }
+  catch (e) { $("ringState").textContent = "Couldn't reach the nodes"; }
 }
 (function buildRingTable() {
   const tb = $("ringTable");
@@ -728,7 +859,7 @@ function showNodes(list) {
 }
 
 async function nodeTick() {
-  if (!served) return;
+  if (!served && !webSerial.active) return;
   if (nodeLink.busy) return;
   nodeLink.busy = true;
   try {
@@ -741,7 +872,7 @@ async function nodeTick() {
         q += "&n=" + [nodeLink.nodes[nodeLink.master].t, ...x].map(v => v.toFixed(3)).join(",");
       }
     }
-    const s = await (await fetch("/api/node" + q)).json();
+    const s = await nodeApi(q);
     const list = s.nodes || [];
     list.forEach(n => { if (n.version && !(n.port in nodeLink.firstVersion)) nodeLink.firstVersion[n.port] = n.version; });
     showNodes(list);
@@ -779,7 +910,7 @@ async function nodeTick() {
       `${[0, 1, 2, 3].filter(i => !nodeLink.units.includes(i)).map(i => NAMES_U[i]).join(", ") || "none"} here. ` +
       `${NAMES_U[nodeLink.master]} keeps the clock.` + (waiting ? " Waiting for this page." : "");
   } catch (e) {
-    $("nodeStatus").textContent = "Couldn't reach the editor: " + (e && e.message ? e.message : e);
+    $("nodeStatus").textContent = (webSerial.active ? "USB: " : "Couldn't reach the server: ") + (e && e.message ? e.message : e);
   } finally { nodeLink.busy = false; }
 }
 setInterval(nodeTick, 50);
@@ -809,8 +940,9 @@ requestAnimationFrame(tick);
    v1.12  d63be21  3 Dec   wheel zoom and pan, full path detail on long runs, sharp on HiDPI
           c8ccc6b  3 Dec   (renamed volkshomeostat.html; no change to the page)
    v1.13  362f35f  3 Dec   the coil D slider follows a v1.24 node's knob
-   v1.14           3 Dec   this number, in the corner tag */
-const SIM_VERSION = "1.14";
+   v1.14  c0d5cbd  3 Dec   this number, in the corner tag
+   v1.15           3 Dec   Web Serial: Chrome or Edge reach the nodes over USB with no server (GitHub Pages too) */
+const SIM_VERSION = "1.15";
 console.log("Der Volkshomöostat v" + SIM_VERSION);
 // which version is running on armster, and a nudge when it changes under an open page
 (() => {

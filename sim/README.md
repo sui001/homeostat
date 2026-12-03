@@ -9,7 +9,10 @@ One page, [`volkshomeostat.html`](https://sui001.github.io/homeostat/sim/volksho
   ([`kinova/`](../kinova/README.md)) imports;
 - **the Der Volkshomöostat view**: the four deflections as one point in 4-D, spinning inside the tesseract.
 
-It runs on its own from GitHub Pages or as a local file. To reach the nodes and the fader, serve it from this laptop:
+It runs on its own from GitHub Pages or as a local file. In Chrome or Edge it reaches the pot nodes straight
+over USB from there too (v1.15, Web Serial): **Connect a node over USB…** on the Pot nodes card, pick the port, and
+ports picked before connect by themselves when plugged in. To reach the fader as well, or from another browser,
+serve it from this laptop:
 
     python sim/serve.py          then open http://localhost:8792/sim
 
