@@ -1,166 +1,93 @@
-# Homeostat i and [Homeostat ii -- Distributed Units](distributed/README.md) 
+# Homeostat
 
-A physical recreation of W. Ross Ashby's homeostat (1947), running on an ESP32-S3 Supermini with four WS2812 LED strips.
+Rebuilding W. Ross Ashby's homeostat (1947) in several forms: LEDs, a browser sim, ESP32 nodes with
+motorised needles you can take hold of, a hard-drive voice coil, a robot arm and a cheap touchscreen.
+Built by Sui with Thomas (Prof. Thomas Fischer, whose 4-D homeostat model the later builds run).
 
-Built by Sui and Thomas for educational and illustrative purposes - to make Ashby's ideas about ultrastability visible, tangible, and alive.
+**[Every page that opens in a browser →](https://sui001.github.io/homeostat/visualiser/)** (sims, build
+logs, tools). The original LED sim is at
+[visualiser/homeostat_final.html](https://sui001.github.io/homeostat/visualiser/homeostat_final.html).
 
----
-
-
-## Live Demo - Visualiser
-
-[![Homeostat II -- Distributed Units](distributed/visualiser.png)](https://sui001.github.io/homeostat/visualiser/)
-
-[Homeostat unit, redrawn](https://sui001.github.io/homeostat/visualiser/homeostat_unit_redrawn.html) - a modern schematic of Ashby's unit, plus the wiring for four units.
-
-[The first needle, a bench build](https://sui001.github.io/homeostat/visualiser/homeostat_bench_build.html) - one unit's needle from a salvaged hard drive arm, a motor shield and a ToF sensor: schematic, results and firmware.
-
-[TL's needle, a motorised fader](https://sui001.github.io/homeostat/visualiser/homeostat_tl_fader_build.html) - a $4 ESP32, an L293D and the cheapest motorised fader play unit TL of the simulator: it follows TL's needle, and a hand on it becomes the needle. The build, what went wrong on the way, and how well it follows.
-
-[A unit you can hold: the pot node](https://sui001.github.io/homeostat/visualiser/homeostat_pot_node_build.html) - one unit on an ESP32 with a motorised rotary pot for its needle and its hand control; four wired together make a homeostat with no laptop. Day one: from a blank board to a needle that lands on its marks, and the printable needle. [Code and wiring](node/README.md).
-
-[Homeostat on the Kinova arm](homeostat-arm/README.md) - extruding the 4-D path of Prof. Thomas Fischer's model as a free-standing strand with a Kinova Gen3, and a motorised fader that plays unit TL: it follows TL's needle, and a hand on it holds TL.
+For a map of where everything lives (written for future Claude sessions, useful to anyone):
+[REPO_MAP.md](REPO_MAP.md).
 
 ---
 
-## What is the homeostat?
+## The work, by folder
 
-In 1947, the British psychiatrist W. Ross Ashby built a machine he called the homeostat. It was one of the first devices designed to model biological homeostasis - the capacity of living systems to maintain stability in the face of disturbance.
+### [Pot nodes and the wired ring](node/README.md) · `node/` · 26 Nov – Dec 2026, current
 
-What made it remarkable was what it did *not* have. No goal. No memory. No intelligence. Just four coupled units influencing each other through a matrix of electrical connections, and a mechanism (the uniselector) that randomly reconfigured those connections whenever the system went out of range.
+One homeostat unit per ESP32, with a motorised rotary pot as its needle and its hand control: the
+motor turns the knob to follow the unit, and a hand on the knob takes over. Each node runs Prof. Fischer's
+model itself, so four wired in a ring are a homeostat with no laptop. Four nodes are running as a ring
+(v1.21, 1 Dec); v1.22–v1.23 (2 Dec) move to the ESP32-S3 SuperMini and harden the clock, and v1.24 is
+on the bench. Build log: [A unit you can hold](https://sui001.github.io/homeostat/visualiser/homeostat_pot_node_build.html).
 
-It kept trying random organisations until it found one that kept it alive.
+### [Kinova arm and the TL fader](homeostat-arm/README.md) · `homeostat-arm/` · 23 Nov – 2 Dec 2026
 
-Ashby called this **ultrastability**: not the stability of a fixed state, but the stability of the *capacity to find stability*. The system didn't know what equilibrium was. It just kept changing its relations until it stopped failing.
+Two things share this folder. A layout editor and planner for extruding the 3-D path of the 4-D model
+as a free-standing strand with a Kinova Gen3 arm (runs as a service on the arm's Pi), and the TL fader,
+a motorised slide fader that plays unit TL of the browser sim. It also holds the sim page,
+**Der Volkshomöostat** (`arm/homeostat.html`), which the pot nodes and the fader link to over USB.
+Fader build log: [TL's needle](https://sui001.github.io/homeostat/visualiser/homeostat_tl_fader_build.html).
 
-This build makes that process visible.
+### [Cheap Yellow Display](https://github.com/sui001/homeostat/tree/main/cyd) · `cyd/` · 1 Dec 2026
+
+Der Volkshomöostat's 4-D view on a CYD (ESP32-2432S028R): the model runs on the board, and its four
+deflections are drawn as one point spinning inside a tesseract, with a clack and an LED flash when a
+uniselector steps. v1.0 is a standalone demo; listening to the wired ring is next.
+
+### [Hard-drive voice-coil bench](https://github.com/sui001/homeostat/tree/main/wired) · `wired/` · 4–5 Nov 2026
+
+The first physical needle: a salvaged hard-drive arm driven through a motor shield, with a ToF sensor
+reading where it is, so it can hold any position. Bench sketches (sweep, sense, hold) and a live range
+page. It proved a needle could hold, then the work moved to the faders and pots.
+Build log: [The first needle](https://sui001.github.io/homeostat/visualiser/homeostat_bench_build.html).
+
+### [Distributed units (Homeostat ii)](distributed/README.md) · `distributed/` · May – 20 Nov 2026
+
+A room-scale homeostat: four equation nodes in the corners of a room and a PIR sensor node, five
+ESP32-S3s talking over ESP-NOW, LED strips for needles. Started in May; v1.2 (20 Nov) brought the
+dappled, breathing display from the Glade visualiser.
+
+### [Visualisers and build logs](https://sui001.github.io/homeostat/visualiser/) · `visualiser/` · May – Dec 2026
+
+The browser side: the LED sim (May), the Glade and audio visualisers (Aug), the redrawn unit schematic
+(Nov), and the build-log pages for the bench needle, the TL fader and the pot node. Its index lists
+every page in the repo that opens in a browser.
+
+### [Working archive](https://github.com/sui001/homeostat/tree/main/working) · `working/` · committed 3 Jul 2026
+
+`working/old/to be sorted - hoarding/`: earlier sketches and visualiser drafts kept as they were
+(buzzer, I2S and piezo audio tests, dual and quad active versions). Not maintained; the newer versions
+live in the folders above.
+
+### [Homeostat i: the LED homeostat](HOMEOSTAT_I.md) · `homeostat_v3_final_1.ino` · 22 May 2026
+
+Where it began: four coupled equations and a random uniselector on one ESP32-S3 Supermini, shown on
+four WS2812 strips, with a button to knock it. The write-up that used to be this page (how it works,
+wiring, tuning) is now [HOMEOSTAT_I.md](HOMEOSTAT_I.md).
 
 ---
 
-## How it works
+## Timeline
 
-**S1 -- the dynamical system**
-
-Four coupled differential equations run continuously:
-
-```
-dx_i/dt = sum_j( k[i][j] * x[j] ) + disturbance
-```
-
-Four state variables x[0] through x[3] influence each other through a 4x4 matrix of coupling coefficients k. The system may be stable (all variables stay bounded) or unstable (variables drift out of range).
-
-**S2 -- the uniselector**
-
-When any x[i] exceeds the viable range (BOUND), S2 randomly reassigns that unit's row of k coefficients. It does this one unit at a time, and keeps going until the system finds a configuration whose dynamics bring all variables back within range.
-
-Crucially: x[i] is not reset to zero on reconfiguration. The system must recover through its new dynamics. It heals by changing the relations among its parts, not by erasing the disturbance.
-
-**The disturbance**
-
-A momentary button press delivers a random-strength knock to x[0]. This propagates through the coupling matrix to all four units, throwing the system into visible oscillation and hunting behaviour.
-
----
-
-## What you see
-
-| Visual | Meaning |
+| When | What |
 |---|---|
-| 4 green LEDs per strip | x[i] at rest, near zero - healthy |
-| LEDs dropping out | x[i] moving away from zero - stressed |
-| Red | x[i] positive |
-| Blue | x[i] negative |
-| Yellow flash (all 16) | Button knocked - disturbance entering |
-| White flash (one strip) | That unit just reconfigured its connections |
-
-Open Serial Plotter at 115200 to watch all four x variables as live scrolling lines - the closest thing to Ashby's original needles.
-
----
-
-## Hardware
-
-| Component | Detail |
-|---|---|
-| MCU | ESP32-S3 Supermini |
-| LEDs | 4x WS2812 strips, 4 LEDs each |
-| Input | Momentary push button |
-| LED power | External 5V supply recommended |
-
-## Wiring
-
-| GPIO | Connection |
-|---|---|
-| 4 | Strip 1 data (x[0]) |
-| 5 | Strip 2 data (x[1]) |
-| 6 | Strip 3 data (x[2]) |
-| 7 | Strip 4 data (x[3]) |
-| 9 | Button -> GND (internal pullup, no resistor needed) |
+| 22 May 2026 | Homeostat i: LED firmware on an ESP32-S3 (`homeostat_v3_final_1.ino`) |
+| 24 May 2026 | Browser LED sim (`visualiser/`); distributed units started |
+| Jul – Aug 2026 | Audio and piezo experiments (`working/`), the Glade and audio visualisers |
+| 3 Nov 2026 | Ashby's unit redrawn as a modern schematic |
+| 4–5 Nov 2026 | Hard-drive voice-coil needle on the bench (`wired/`) |
+| 20 Nov 2026 | Distributed nodes v1.1–v1.2, dappled display |
+| 23 Nov 2026 | Kinova strand editor and the TL motorised fader (`homeostat-arm/`) |
+| 26–27 Nov 2026 | Pot nodes 1–3: hand takeover, the model on the node, the sim page link |
+| 1 Dec 2026 | Four-node ring (v1.21), Der Volkshomöostat sim page, CYD v1.0 |
+| 2 Dec 2026 | Pot node v1.22–v1.23 on the ESP32-S3 SuperMini; v1.24 on the bench |
 
 ---
 
-## Libraries
+Concept: W. Ross Ashby (1947). Model and theoretical grounding: Prof. Thomas Fischer. Build, firmware
+and pages: Sui. Code assistance: Claude (Anthropic). Licence: [GPL-3.0](LICENSE).
 
-- **FastLED** - via Arduino Library Manager
-
-## Arduino IDE settings
-
-- Board: ESP32S3 Dev Module (or ESP32-S3 Supermini)
-- USB Mode: Hardware CDC and JTAG
-- Baud: 115200
-
----
-
-## Firmware versions
-
-| File | Description |
-|---|---|
-| `homeostat_v3_final.ino` | Tuned and confirmed working |
-| `homeostat_v3_1.ino` | Adds no-reset on reconfig + variable diagonal damping |
-
----
-
-## Tuning parameters
-
-```cpp
-const float BOUND                    = 1.0f;   // viable range - triggers S2
-const float DT                       = 0.06f;  // integration timestep
-const float K_MAX                    = 0.35f;  // off-diagonal coupling strength
-const float DIAGONAL_DAMPING         = 0.15f;  // sets self-damping range
-const float KNOCK_STRENGTH_MIN       = 2.0f;
-const float KNOCK_STRENGTH_MAX       = 5.0f;
-const unsigned long BUTTON_DEBOUNCE_MS        = 400;
-const unsigned long MIN_RECONFIG_INTERVAL_MS  = 200;
-const unsigned long KNOCK_FLASH_MS            = 250;
-const unsigned long RECONFIG_FLASH_MS         = 300;
-```
-
-| Parameter | Effect |
-|---|---|
-| `BOUND` | Viable range. Smaller = tips into chaos faster. |
-| `DT` | Integration step. Larger = slower display. |
-| `K_MAX` | Coupling strength. Higher = more dramatic propagation. |
-| `DIAGONAL_DAMPING` | Sets range of self-damping. Higher = faster return to green. |
-| `KNOCK_STRENGTH_MIN/MAX` | Random knock range on button press. |
-| `MIN_RECONFIG_INTERVAL_MS` | How fast S2 hunts. Lower = faster balance. |
-
----
-
-## Notes
-
-- WS2812 strips on this hardware are GRB not RGB - FastLED configured accordingly
-- Display magnitude scaling (0.3f in renderState) is separate from physics BOUND -- do not conflate
-- No LEAK -- system oscillates freely, S2 handles instability not artificial damping
-- Diagonal k[i][i] randomised within a range so some organisations are genuinely harder to stabilise - intentional and faithful to Ashby
-- x[i] is not reset to zero on reconfiguration - the system must earn its recovery
-
----
-
-## Credits
-
-Concept: W. Ross Ashby (1947).
-Theoretical grounding: Thomas.
-Build, firmware, and tuning: Sui.
-Code assistance: Claude (Anthropic).
-
----
-
-*"The system does not heal by erasing the disturbance. It heals by changing the relations among its parts."*
+<script src="version.js"></script>
