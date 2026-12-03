@@ -12,7 +12,7 @@ Keep it current when you add a folder, a page or a firmware line.
 - Version tag: `version.json` (Jekyll fills in `site.github.build_revision` and the build time) and
   `version.js` (shows it in the bottom-right corner, re-checks every minute and says "updated, reload this
   page" when a new build lands). Add `<script src="version.js"></script>` (relative to the root) to any new
-  page. Older pages in `visualiser/` don't have it yet.
+  page. All pages in `visualiser/` have it; the `homeostat-arm/arm/` pages show their own tag from the editor server (`/api/version`).
 
 | URL | File | What |
 |---|---|---|
