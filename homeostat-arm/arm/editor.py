@@ -469,8 +469,8 @@ class H(BaseHTTPRequestHandler):
         try:
             if u.path in ("/", "/editor.html"):
                 return self.send(200, open(os.path.join(HERE, "editor.html"), "rb").read(), "text/html; charset=utf-8")
-            if u.path in ("/sim", "/sim/"):
-                return self.send(200, open(os.path.join(HERE, "homeostat.html"), "rb").read(), "text/html; charset=utf-8")
+            if u.path in ("/sim", "/sim/", "/volkshomeostat.html", "/homeostat.html"):   # homeostat.html: its old name
+                return self.send(200, open(os.path.join(HERE, "volkshomeostat.html"), "rb").read(), "text/html; charset=utf-8")
             if u.path in ("/fader", "/fader/"):
                 return self.send(200, open(os.path.join(HERE, "fader.html"), "rb").read(), "text/html; charset=utf-8")
             if u.path == "/api/fader":       # ?tl=<deg>&id=<page>[&claim=1]: where that page's TL is now

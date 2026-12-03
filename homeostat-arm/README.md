@@ -113,7 +113,7 @@ simulator's card and the /fader page show it.
 | `arm_sim.py` | Runs on armster. Checks a plan with the arm's own IK and trajectory validation. No motion |
 | `air_run.py` | Runs on armster. Traces a plan on the real arm, raised, no extrusion. Needs `KINOVA_CONFIRM=yes` |
 | `editor.py`, `editor.html`, `editor_core.py` | The layout editor (serves the simulator at /sim too) |
-| `homeostat.html` | The homeostat simulator; Send to the arm passes its path to the editor |
+| `volkshomeostat.html` | The homeostat simulator, Der Volkshomöostat (was `homeostat.html`, now a redirect stub); Send to the arm passes its path to the editor |
 | `exit_path.py`, `safe_park.py` | The checked way out of a print, and Park built on it |
 | `armmove.py` | Running joint waypoint lists, timing fitted to the arm, the live feed |
 | `gripper.py` | Opens the gripper, or closes it slowly until it meets something |

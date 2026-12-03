@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Der Volkshomöostat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout: lab bench. Four black unit boxes (2x2, as wired) on the left, the 4-D view on the right,
+   timer strip underneath. One visual world (paper + black instrument boxes), single theme. */
+:root {
+  --paper: #f1efe9;
+  --panel: #fbfaf6;
+  --box: #1b1c1e;
+  --ink: #1d1e20;
+  --muted: #6c6a64;
+  --rule: #d5d1c7;
+  --accent: #b5452b;      /* relay/limit red, as on the dials */
+  --box-ink: #ecebe6;
+  --box-dim: #8f8e89;
+  --display: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--paper); color: var(--ink); font: 14px/1.45 var(--body); }
+main { max-width: 1320px; margin: 0 auto; padding: 18px 16px 40px; display: grid; gap: 16px; }
+header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; }
+h1 { font: 600 24px/1.1 var(--display); letter-spacing: .01em; margin: 0; text-wrap: balance; }
+header p { margin: 0; color: var(--muted); max-width: 70ch; }
+h2 { font: 600 13px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+
+.bench { display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 980px) { .bench { grid-template-columns: 1fr; } }
+
+.units { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.unit { background: var(--box); color: var(--box-ink); border-radius: 4px; padding: 10px 12px 12px; display: grid; gap: 4px; }
+.unit-head { display: flex; align-items: baseline; gap: 8px; }
+.unit-name { font: 600 18px/1 var(--display); }
+.unit-where { font-size: 11px; color: var(--box-dim); }
+.unit canvas { width: 100%; height: auto; aspect-ratio: 2 / 1.15; display: block; cursor: grab; touch-action: none; }
+.unit canvas:active { cursor: grabbing; }
+.readout { font: 12px/1.3 var(--mono); font-variant-numeric: tabular-nums; text-align: center; min-height: 1.3em; }
+.readout.f { color: #ff7b66; }
+.dctl { display: grid; gap: 2px; }
+.dctl label { font-size: 11px; color: var(--box-dim); display: flex; justify-content: space-between; }
+.dctl .ends { display: flex; justify-content: space-between; font-size: 10px; }
+.dctl .ends span:first-child { color: #79c97a; } .dctl .ends span:last-child { color: #ff8a7a; }
+input[type=range] { width: 100%; accent-color: var(--accent); }
+
+.view { background: var(--panel); border: 1px solid var(--rule); border-radius: 4px; padding: 10px; display: grid; gap: 8px; }
+#plot { width: 100%; aspect-ratio: 1; display: block; cursor: grab; touch-action: none; background: #fff; border-radius: 2px; }
+.caption { font-size: 12px; color: var(--muted); }
+
+.strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.card { background: var(--panel); border: 1px solid var(--rule); border-radius: 4px; padding: 14px; display: grid; gap: 10px; align-content: start; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.row > label { font-size: 12px; color: var(--muted); }
+.field { display: grid; gap: 3px; }
+.field label { font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; }
+.field output, .num { font: 12px var(--mono); font-variant-numeric: tabular-nums; color: var(--ink); }
+select, input[type=number], button {
+  font: 13px var(--body); color: var(--ink); background: #fff; border: 1px solid var(--rule); border-radius: 3px; padding: 6px 9px;
+}
+input[type=number] { width: 7.5em; font-family: var(--mono); }
+button { cursor: pointer; background: #fff; }
+button:hover { border-color: var(--muted); }
+button.primary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.check { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; }
+.ringt { border-collapse: collapse; font: 12px/1.4 var(--mono); font-variant-numeric: tabular-nums; }
+.ringt th { font: 11px var(--body); color: var(--muted); text-align: left; padding: 2px 10px 4px 0; }
+.ringt td { padding: 3px 10px 3px 0; white-space: nowrap; }
+.ringt button { padding: 3px 8px; font-size: 12px; }
+.cal { border: 1px solid var(--rule); border-radius: 4px; padding: 10px; display: grid; gap: 8px; background: #fff; }
+.nodes { font: 12px/1.5 var(--mono); font-variant-numeric: tabular-nums; white-space: pre; overflow-x: auto; margin: 0 0 6px; color: var(--ink); }
+#log { font: 12px/1.5 var(--mono); font-variant-numeric: tabular-nums; white-space: pre; overflow-x: auto; margin: 0; min-height: 6.2em; color: var(--ink); }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.stat { border-left: 3px solid var(--rule); padding-left: 8px; }
+.stat b { display: block; font: 500 18px/1.1 var(--mono); font-variant-numeric: tabular-nums; }
+.stat span { font-size: 11px; color: var(--muted); }
+.note { font-size: 12px; color: var(--muted); margin: 0; max-width: 70ch; }
+@media (prefers-reduced-motion: reduce) { #plot { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Der Volkshomöostat</h1>
+    <p>Prof. Thomas Fischer's minimal Homeostat model: four units of magnet and trough, coupled all-to-all, with 25-position uniselectors and a shared timer. The four deflections (TL, TR, BR, BL) form one point in 4-D, drawn inside the ±45° tesseract.</p>
+  </header>
+
+  <section class="bench">
+    <div>
+      <div class="units" id="units"></div>
+    </div>
+    <div class="view">
+      <canvas id="plot" width="900" height="900" aria-label="4-D path of the four deflections, projected"></canvas>
+      <div class="row">
+        <label class="check"><input type="checkbox" id="spin" checked> 4-D spin</label>
+        <button id="clearPath">Clear path</button>
+        <button id="resetView">Reset view</button>
+        <span class="caption">Drag to turn in 3-D; wheel to zoom at the cursor, Shift-drag or right-drag to pan, double-click to zoom back out. Colour = the unit(s) whose uniselector stepped last.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="strip">
+    <div class="card">
+      <h2>Run</h2>
+      <div class="row">
+        <button class="primary" id="run">Pause</button>
+        <button id="reset">Restart</button>
+        <button id="disturb" title="Throw every unit to a random deflection, 20-48° either way (on the ring: every node throws its own)">Disturb</button>
+        <label class="check" title="A uniselector clack each time one steps"><input type="checkbox" id="sound" checked> Sound</label>
+        <label for="preset">Preset</label>
+        <select id="preset"></select>
+      </div>
+      <div class="row">
+        <label for="seed">Seed</label><input type="number" id="seed">
+        <label class="check"><input type="checkbox" id="signed" checked> Uniselector can reverse polarity</label>
+      </div>
+      <div class="field">
+        <label for="period">Timer interval <output id="periodOut"></output></label>
+        <input type="range" id="period" min="1" max="10" step="0.5">
+      </div>
+      <div class="field">
+        <label for="speed">Run speed <output id="speedOut"></output></label>
+        <input type="range" id="speed" min="0" max="5" step="1" value="2">
+      </div>
+      <p class="note">Restart applies the preset, seed and polarity setting. Model time per frame is fixed (3 RK4 steps of 10 ms), so a given seed always traces the same path at any speed.</p>
+    </div>
+
+    <div class="card" id="nodeCard">
+      <h2>Pot nodes</h2>
+      <div class="row">
+        <button id="ringStart">Start the ring</button>
+        <button id="ringStop">Stop the ring</button>
+        <span id="ringState" class="num"></span>
+      </div>
+      <table id="ringTable" class="ringt" hidden></table>
+      <div id="calPanel" class="cal" hidden>
+        <b id="calTitle"></b>
+        <div class="num" id="calRead"></div>
+        <p class="note">Out of the run: the other nodes simulate this unit, and its motor is off. Turn the knob by hand (or jog it) to each mark.</p>
+        <div class="row"><button data-c="-">◀ Jog</button><button data-c="+">Jog ▶</button>
+          <button data-c="shift" data-ask="The needle points at 0 now: move the whole scale (−50 and +50 with it)?">Needle is at 0: shift the scale</button></div>
+        <div class="row"><span class="note">Or each mark:</span>
+          <button data-c="lo" data-ask="Set the −50° mark here?">This is −50°</button>
+          <button data-c="zero" data-ask="Set the 0° mark here?">This is 0°</button>
+          <button data-c="hi" data-ask="Set the +50° mark here?">This is +50°</button></div>
+        <div class="row"><span class="note">Test:</span><button data-c="h -40">Go to −40°</button><button data-c="h 0">Go to 0°</button><button data-c="h 40">Go to +40°</button></div>
+        <div class="row"><button class="primary" id="calDone">Done: back in the run</button></div>
+      </div>
+      <div class="row">
+        <label class="check"><input type="checkbox" id="nodeOn"> Run the nodes from this page instead: takes them off the ring (every node on USB); the page runs the units with no node</label>
+      </div>
+      <pre id="nodeList" class="nodes">no nodes heard yet</pre>
+      <div id="nodeStatus" class="note" role="status"></div>
+      <p class="note"><b>The ring</b> (node firmware v1.20): the four nodes run the homeostat on their own wires, and start it themselves when they power up. This page only watches: one node on USB is enough, as every node hears the whole ring. Untick a node to take it out of the run (the others simulate its unit) and tick it to put it back; Calibrate takes it out and walks its marks. Speed and timer here go to every node.</p>
+      <p class="note"><b>Run from this page:</b> each pot node on USB (an ESP32 with a motorised knob, <code>homeostat/node</code>) runs one unit itself: whichever it was set to (<code>id N</code> on the node). One of them keeps the clock; this page runs the units that have no node, steps them to that clock, and passes every node all four needles 20 times a second, so the whole homeostat runs at the nodes' speed (×0.25 by default, as fast as a needle can follow; the run-speed slider sets it). Take hold of a knob and push: that unit is held where you put it, and the rest answer. Let go and it carries on. Pause here and the nodes wait.</p>
+    </div>
+
+    <div class="card">
+      <h2>Timer and uniselectors</h2>
+      <div class="stats">
+        <div class="stat"><b id="tOut">0.0</b><span>model time, s</span></div>
+        <div class="stat"><b id="pulsesOut">0</b><span>pulses</span></div>
+        <div class="stat"><b id="stepsOut">0</b><span>uniselector steps</span></div>
+      </div>
+      <pre id="log"></pre>
+    </div>
+  </section>
+</main>
+
+<script>
+"use strict";
+/* ---------------- Python-compatible random (MT19937, as in CPython's random module) ---------------- */
+class PyRandom {
+  constructor(seed) { this.mt = new Uint32Array(624); this.mti = 625; this.seed(seed); }
+  initGenrand(s) {
+    const mt = this.mt; mt[0] = s >>> 0;
+    for (let i = 1; i < 624; i++) mt[i] = (Math.imul(1812433253, mt[i - 1] ^ (mt[i - 1] >>> 30)) + i) >>> 0;
+    this.mti = 624;
+  }
+  seed(n) {                                   // random.seed(int): key = 32-bit words of abs(n)
+    n = Math.abs(Math.trunc(n)); const key = [];
+    if (n === 0) key.push(0);
+    while (n > 0) { key.push(n % 4294967296); n = Math.floor(n / 4294967296); }
+    this.initGenrand(19650218); const mt = this.mt;
+    let i = 1, j = 0, k = Math.max(624, key.length);
+    for (; k; k--) {
+      mt[i] = ((mt[i] ^ Math.imul(mt[i - 1] ^ (mt[i - 1] >>> 30), 1664525)) + key[j] + j) >>> 0;
+      i++; j++; if (i >= 624) { mt[0] = mt[623]; i = 1; } if (j >= key.length) j = 0;
+    }
+    for (k = 623; k; k--) {
+      mt[i] = ((mt[i] ^ Math.imul(mt[i - 1] ^ (mt[i - 1] >>> 30), 1566083941)) - i) >>> 0;
+      i++; if (i >= 624) { mt[0] = mt[623]; i = 1; }
+    }
+    mt[0] = 0x80000000;
+  }
+  u32() {
+    const mt = this.mt; let y;
+    if (this.mti >= 624) {
+      for (let kk = 0; kk < 624; kk++) {
+        y = (mt[kk] & 0x80000000) | (mt[(kk + 1) % 624] & 0x7fffffff);
+        mt[kk] = mt[(kk + 397) % 624] ^ (y >>> 1) ^ ((y & 1) ? 0x9908b0df : 0);
+      }
+      this.mti = 0;
+    }
+    y = mt[this.mti++];
+    y ^= y >>> 11; y ^= (y << 7) & 0x9d2c5680; y ^= (y << 15) & 0xefc60000; y ^= y >>> 18;
+    return y >>> 0;
+  }
+  random() { const a = this.u32() >>> 5, b = this.u32() >>> 6; return (a * 67108864 + b) / 9007199254740992; }
+  getrandbits(k) { return this.u32() >>> (32 - k); }      // k <= 32
+  randbelow(n) { const k = Math.floor(Math.log2(n)) + 1; let r = this.getrandbits(k); while (r >= n) r = this.getrandbits(k); return r; }
+  choice(seq) { return seq[this.randbelow(seq.length)]; }
+  uniform(a, b) { return a + (b - a) * this.random(); }
+}
+
+/* ---------------- Prof. Thomas Fischer's model (essential_Homeostat_EN_physically_realistic), ported line for line ---------------- */
+const N = 4, POS = 25, LIMIT = 45.0, STOP = 50.0, DT = 0.01;
+const GAIN = 4.0, DAMP = 4.0, SAT = 80.0, I_MAX = 80.0;
+const PRESETS = [   // found by Prof. Thomas Fischer's search_spiral.py for this model
+  { name: "435017 · 10 s (default)", seed: 435017, D: [-0.8, -0.8, -0.5, -0.3], x0: [-5, 10, -17, 49], period: 2.0 },
+  { name: "104283 · 12 s edges, deep spiral", seed: 104283, D: [0.1, 0.0, -0.9, -0.5], x0: [-43, -6, 28, -17], period: 1.5 },
+  { name: "489235 · 18 s, 97% periphery", seed: 489235, D: [-0.3, -0.5, 0.4, -0.7], x0: [-47, -47, 31, -35], period: 2.5 },
+  { name: "186963 · 22 s, most conical", seed: 186963, D: [-0.2, -0.9, 0.1, -0.5], x0: [28, 28, 3, 33], period: 2.0 },
+  { name: "476128 · 9 s, 8.3 turns", seed: 476128, D: [-0.7, -0.8, 0.0, -0.3], x0: [-49, 46, 22, 24], period: 3.0 },
+  { name: "634613 · 9 s, deepest", seed: 634613, D: [-0.3, -0.9, -0.9, -0.7], x0: [-45, 10, -8, 22], period: 3.0 },
+];
+const NAMES = ["TL", "TR", "BR", "BL"], FULL = ["top left", "top right", "bottom right", "bottom left"];
+const COLORS = ["#d62728", "#1f77b4", "#9467bd", "#2ca02c"];
+
+function makeSchedule(seed, signed) {
+  const rng = new PyRandom(seed);
+  const s = [];
+  for (let i = 0; i < N; i++) {
+    const rows = [];
+    for (let p = 0; p < POS; p++) {
+      const row = [];
+      for (let j = 0; j < N; j++) {
+        if (j === i) { row.push(0); continue; }
+        const sign = rng.choice([-1, 1]), mag = rng.uniform(0.1, 1.0);   // same draw order as Prof. Thomas Fischer's code
+        row.push((signed ? sign : 1) * mag);
+      }
+      rows.push(row);
+    }
+    s.push(rows);
+  }
+  return s;
+}
+const out = th => I_MAX * Math.tanh(th / SAT);
+const rad = d => d * Math.PI / 180;
+function mix(cols) {
+  const rgb = cols.map(c => [1, 3, 5].map(k => parseInt(c.slice(k, k + 2), 16)));
+  return "#" + [0, 1, 2].map(ch => Math.floor(rgb.reduce((a, r) => a + r[ch], 0) / rgb.length).toString(16).padStart(2, "0")).join("");
+}
+
+function newModel(cfg) {
+  return { cfg, schedule: makeSchedule(cfg.seed, cfg.signed), D: cfg.D.slice(), q: [0, 0, 0, 0], x: cfg.x0.slice(), v: [0, 0, 0, 0],
+           held: [false, false, false, false], t: 0, nextPulse: cfg.period, period: cfg.period,
+           events: [], lastCol: "#444444", path: newPath(), pulses: 0, steps: 0 };
+}
+function accel(m, th, om) {
+  const g = th.map(out), a = [];
+  for (let i = 0; i < N; i++) {
+    const row = m.schedule[i][m.q[i]];
+    let s = 0; for (let j = 0; j < N; j++) s += row[j] * g[j];
+    a.push(GAIN * Math.cos(rad(th[i])) * (s + m.D[i] * g[i]) - DAMP * om[i]);
+  }
+  return a;
+}
+function frame(m) {                       // one GUI frame of Prof. Thomas Fischer's loop(): 30 ms of model time
+  const { x, v } = m;
+  for (let r = 0; r < 3; r++) {
+    const a1 = accel(m, x, v);
+    const x1 = x.map((xi, i) => xi + 0.5 * DT * v[i]), v1 = v.map((vi, i) => vi + 0.5 * DT * a1[i]), a2 = accel(m, x1, v1);
+    const x2 = x.map((xi, i) => xi + 0.5 * DT * v1[i]), v2 = v.map((vi, i) => vi + 0.5 * DT * a2[i]), a3 = accel(m, x2, v2);
+    const x3 = x.map((xi, i) => xi + DT * v2[i]), v3 = v.map((vi, i) => vi + DT * a3[i]), a4 = accel(m, x3, v3);
+    for (let i = 0; i < N; i++) {
+      if (m.held[i]) { v[i] = 0; continue; }
+      x[i] += DT / 6 * (v[i] + 2 * v1[i] + 2 * v2[i] + v3[i]);
+      v[i] += DT / 6 * (a1[i] + 2 * a2[i] + 2 * a3[i] + a4[i]);
+      if (Math.abs(x[i]) > STOP) { x[i] = Math.max(-STOP, Math.min(STOP, x[i])); v[i] = 0; }
+    }
+    m.t += DT;
+    if (m.t >= m.nextPulse - 1e-9) {     // timer pulse: relay F closed -> step
+      m.nextPulse = m.t + m.period; m.pulses++;
+      const F = x.map(xi => Math.abs(out(xi)) > out(LIMIT));
+      const stepped = NAMES.filter((_, i) => F[i]);
+      for (let i = 0; i < N; i++) if (F[i]) { m.q[i] = (m.q[i] + 1) % POS; m.steps++; }
+      if (stepped.length) m.lastCol = mix(COLORS.filter((_, i) => F[i]));
+      m.events.push(`t=${m.t.toFixed(1).padStart(6)}  pulse  ` + (stepped.length ? `stepped ${stepped.join(", ")}  → pos ${m.q.map(p => p + 1).join("/")}` : "all within limits"));
+    }
+    pathAdd(m.path, x, m.lastCol);       // the drawn path keeps every 10 ms step that moves
+  }
+  if (m.hist) m.hist.push([x[0], x[1], x[2], x[3], m.lastCol, m.t, m.q.slice()]);   // headless check only
+}
+/* The drawn path: a ring buffer of 4-D points (Float32), one per 10 ms model step that moved at least
+   PATH_EPS degrees from the last one kept, so a settled homeostat adds nothing and a long run keeps
+   full detail. Past PATH_CAP points the oldest go. Colours are kept as an index into pathCols. */
+const PATH_CAP = 150000, PATH_EPS2 = 0.04 * 0.04;
+const pathCols = [], pathColIx = new Map();
+function colIx(c) { let k = pathColIx.get(c); if (k === undefined) { k = pathCols.length; pathCols.push(c); pathColIx.set(c, k); } return k; }
+function newPath() { return { xs: new Float32Array(PATH_CAP * 4), col: new Uint8Array(PATH_CAP), start: 0, n: 0 }; }
+function pathAdd(P, x, colour) {
+  const c = colIx(colour), b = P.xs;
+  if (P.n) {
+    const j = (P.start + P.n - 1) % PATH_CAP, o = 4 * j;
+    const d0 = x[0] - b[o], d1 = x[1] - b[o + 1], d2 = x[2] - b[o + 2], d3 = x[3] - b[o + 3];
+    if (P.col[j] === c && d0 * d0 + d1 * d1 + d2 * d2 + d3 * d3 < PATH_EPS2) return;
+  }
+  let j;
+  if (P.n < PATH_CAP) j = (P.start + P.n++) % PATH_CAP;
+  else { j = P.start; P.start = (P.start + 1) % PATH_CAP; }
+  b.set(x, 4 * j); P.col[j] = c;
+}
+// for checking against Prof. Thomas Fischer's Python: run a preset headless for n frames
+window.homeostatHeadless = (presetIndex, n) => {
+  const p = PRESETS[presetIndex]; const m = newModel({ ...p, signed: true }); m.hist = [];
+  for (let k = 0; k < n; k++) frame(m);
+  return { hist: m.hist.map(h => h.slice(0, 4)), sched00: m.schedule[0][0], sched3_24: m.schedule[3][24], events: m.events.length };
+};
+
+/* ---------------- 4-D projection (as in Prof. Thomas Fischer's proj) ---------------- */
+const EYE = 3.5 * STOP;
+const view = { yaw: 0.5, pitch: 0.3, xw: 0, yw: 0.4 };
+const turn = (a, b, ang) => [a * Math.cos(ang) - b * Math.sin(ang), a * Math.sin(ang) + b * Math.cos(ang)];
+function to3(p) {                          // two 4-D rotations, then perspective along w
+  let [px, py, pz, pw] = p;
+  [px, pw] = turn(px, pw, view.xw); [py, pw] = turn(py, pw, view.yw);
+  const k = EYE / (EYE - pw); return [px * k, py * k, pz * k];
+}
+function to2(p) {                          // 3-D view (yaw, pitch); y up
+  let [px, py, pz] = to3(p);
+  [px, pz] = turn(px, pz, view.yaw); [py, pz] = turn(py, pz, view.pitch);
+  return [px, py];
+}
+const L = LIMIT, CORNERS = [];
+for (const a of [-L, L]) for (const b of [-L, L]) for (const c of [-L, L]) for (const d of [-L, L]) CORNERS.push([a, b, c, d]);
+const EDGES = [];
+CORNERS.forEach((a, i) => CORNERS.forEach((b, j) => { if (i < j && a.filter((u, k) => u !== b[k]).length === 1) EDGES.push([a, b]); }));
+
+/* ---------------- UI ---------------- */
+const $ = id => document.getElementById(id);
+let model, running = true;
+const DIAL_W = 440, DIAL_H = 253, PLOT_S = 900;   // drawing units; the bitmaps follow the screen's pixels
+function fitCanvas(cv) {
+  const r = cv.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+  const w = Math.round(r.width * d), h = Math.round(r.height * d);
+  if (w > 0 && h > 0 && (cv.width !== w || cv.height !== h)) { cv.width = w; cv.height = h; }
+}
+const ORDER = [0, 1, 3, 2];                 // grid: TL TR / BL BR
+const unitEls = [];
+ORDER.forEach(i => {
+  const el = document.createElement("div"); el.className = "unit";
+  el.innerHTML = `<div class="unit-head"><span class="unit-name" style="color:${COLORS[i]}">${NAMES[i]}</span><span class="unit-where">${FULL[i]}</span></div>
+    <canvas width="440" height="253" aria-label="dial of unit ${NAMES[i]}; drag to hold the magnet"></canvas>
+    <div class="readout"></div>
+    <div class="dctl"><label for="d${i}">coil D: self-feedback <output class="num" style="color:inherit"></output></label>
+    <input type="range" id="d${i}" min="-1" max="1" step="0.1"><div class="ends"><span>← self-correcting</span><span>self-aggravating →</span></div></div>`;
+  $("units").appendChild(el);
+  const cv = el.querySelector("canvas"), slider = el.querySelector("input");
+  unitEls[i] = { cv, ctx: cv.getContext("2d"), read: el.querySelector(".readout"), slider, dOut: el.querySelector("output") };
+  slider.addEventListener("input", () => { model.D[i] = +slider.value; unitEls[i].dOut.textContent = (+slider.value).toFixed(1); });
+  const hold = (ev, down) => {
+    const r = cv.getBoundingClientRect();
+    const px = (ev.clientX - r.left) * DIAL_W / r.width, py = (ev.clientY - r.top) * DIAL_H / r.height;
+    const cx = DIAL_W / 2, cy = DIAL_H * 0.86;
+    model.x[i] = Math.max(-STOP, Math.min(STOP, Math.atan2(px - cx, cy - py) * 180 / Math.PI)); model.v[i] = 0; model.held[i] = down;
+  };
+  cv.addEventListener("pointerdown", e => { cv.setPointerCapture(e.pointerId); hold(e, true); });
+  cv.addEventListener("pointermove", e => { if (model.held[i]) hold(e, true); });
+  cv.addEventListener("pointerup", () => { model.held[i] = false; });
+  cv.addEventListener("pointercancel", () => { model.held[i] = false; });
+});
+
+function drawDial(i) {
+  const { cv, ctx } = unitEls[i], W = DIAL_W, H = DIAL_H, cx = W / 2, cy = H * 0.86, R = H * 0.74;
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
+  ctx.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0);
+  ctx.lineWidth = 3; ctx.strokeStyle = "#ecebe6";
+  ctx.beginPath(); ctx.arc(cx, cy, R, rad(-90 - STOP), rad(-90 + STOP)); ctx.stroke();
+  ctx.font = "500 15px 'IBM Plex Mono', monospace"; ctx.textAlign = "center";
+  for (const a of [-LIMIT, 0, LIMIT]) {
+    const s = Math.sin(rad(a)), c = Math.cos(rad(a));
+    ctx.strokeStyle = a ? "#ff5a45" : "#8f8e89"; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(cx + (R - 14) * s, cy - (R - 14) * c); ctx.lineTo(cx + R * s, cy - R * c); ctx.stroke();
+    if (a) { ctx.fillStyle = "#ff8a7a"; ctx.fillText((a > 0 ? "+" : "−") + "45°", cx + (R - 34) * s, cy - (R - 34) * c + 5); }
+  }
+  const s = Math.sin(rad(model.x[i])), c = Math.cos(rad(model.x[i]));
+  ctx.strokeStyle = COLORS[i]; ctx.lineWidth = 7; ctx.lineCap = "round";
+  ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + (R - 18) * s, cy - (R - 18) * c); ctx.stroke();
+  ctx.fillStyle = "#ecebe6"; ctx.beginPath(); ctx.arc(cx, cy, 7, 0, 7); ctx.fill();
+  const nd = nodeOf(i), tick0 = nd && nodeLink.live && !nd.held ? nd.needle : null;
+  if (tick0 != null) {                     // where the node's needle is, as a short white tick
+    const fs = Math.sin(rad(tick0)), fc = Math.cos(rad(tick0));
+    ctx.strokeStyle = "#ecebe6"; ctx.lineWidth = 3; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(cx + (R + 4) * fs, cy - (R + 4) * fc); ctx.lineTo(cx + (R + 16) * fs, cy - (R + 16) * fc); ctx.stroke();
+  }
+  const F = Math.abs(model.x[i]) > LIMIT, rd = unitEls[i].read;
+  rd.textContent = `${(model.x[i] >= 0 ? "+" : "") + model.x[i].toFixed(1)}°   pos ${model.q[i] + 1}   D ${(model.D[i] >= 0 ? "+" : "") + model.D[i].toFixed(1)}${F ? "   F" : ""}${nd && nd.held ? "   held at the node" : ""}${nd ? "   (on its node)" : ""}${!nd && ringView.live ? "   (on the ring)" : ""}`;
+  rd.classList.toggle("f", F);
+}
+
+const plot = $("plot"), pctx = plot.getContext("2d");
+const zoom = { z: 1, x: 0, y: 0 };         // screen zoom and pan, in PLOT_S units from the centre
+function drawPlot() {
+  const k = plot.width / PLOT_S, sc = PLOT_S / 2 * 0.92 / 100 * zoom.z, ox = PLOT_S / 2 + zoom.x, oy = PLOT_S / 2 + zoom.y;
+  const X = p => ox + sc * p[0], Y = p => oy - sc * p[1];
+  pctx.setTransform(1, 0, 0, 1, 0, 0); pctx.clearRect(0, 0, plot.width, plot.height);
+  pctx.setTransform(k, 0, 0, k, 0, 0);
+  pctx.lineWidth = 1.2; pctx.strokeStyle = "#f2a59a"; pctx.setLineDash([3, 5]);
+  pctx.beginPath();
+  for (const [a, b] of EDGES) { const p = to2(a), q = to2(b); pctx.moveTo(X(p), Y(p)); pctx.lineTo(X(q), Y(q)); }
+  pctx.stroke();
+  pctx.setLineDash([]); pctx.font = "500 18px 'IBM Plex Mono', monospace"; pctx.textAlign = "center";
+  NAMES.forEach((n, k) => {
+    const e = [0, 0, 0, 0]; e[k] = STOP; const o = to2([0, 0, 0, 0]), p = to2(e), t = to2(e.map(v => v * 1.14));
+    pctx.strokeStyle = "#a9a7a0"; pctx.lineWidth = 1.5; pctx.beginPath(); pctx.moveTo(X(o), Y(o)); pctx.lineTo(X(p), Y(p)); pctx.stroke();
+    pctx.fillStyle = COLORS[k]; pctx.fillText(n, X(t), Y(t) + 6);
+  });
+  // the path: to2() inlined for speed; points closer than ~0.6 screen pixel to the last one drawn are
+  // skipped (after zoom, so zooming in brings the detail back), and the rest joined by midpoint curves
+  const P = model.path, b = P.xs, head = model.x;
+  const c1 = Math.cos(view.xw), s1 = Math.sin(view.xw), c2 = Math.cos(view.yw), s2 = Math.sin(view.yw);
+  const c3 = Math.cos(view.yaw), s3 = Math.sin(view.yaw), c4 = Math.cos(view.pitch), s4 = Math.sin(view.pitch);
+  let sx = 0, sy = 0;
+  const proj = (a, bb, c, d) => {
+    let px = a * c1 - d * s1, pw = a * s1 + d * c1;
+    const py = bb * c2 - pw * s2; pw = bb * s2 + pw * c2;
+    const kk = EYE / (EYE - pw), x3 = px * kk, y3 = py * kk, z3 = c * kk;
+    const z4 = x3 * s3 + z3 * c3;
+    sx = ox + sc * (x3 * c3 - z3 * s3); sy = oy - sc * (y3 * c4 - z4 * s4);
+  };
+  const md = 0.6 / k;
+  pctx.lineWidth = 1.6; pctx.lineJoin = "round"; pctx.lineCap = "round";
+  let lx, ly;
+  if (P.n) {
+    let j = P.start, cur = P.col[j];
+    proj(b[4 * j], b[4 * j + 1], b[4 * j + 2], b[4 * j + 3]); lx = sx; ly = sy;
+    pctx.strokeStyle = pathCols[cur]; pctx.beginPath(); pctx.moveTo(lx, ly);
+    for (let n = 1; n < P.n; n++) {
+      if (++j === PATH_CAP) j = 0;
+      const o = 4 * j, c = P.col[j];
+      proj(b[o], b[o + 1], b[o + 2], b[o + 3]);
+      if (c !== cur) {                     // a new colour from here: finish this run, start the next
+        pctx.lineTo(lx, ly); pctx.stroke();
+        pctx.strokeStyle = pathCols[c]; pctx.beginPath(); pctx.moveTo(lx, ly); cur = c;
+      } else if (Math.abs(sx - lx) + Math.abs(sy - ly) < md) continue;
+      pctx.quadraticCurveTo(lx, ly, (lx + sx) / 2, (ly + sy) / 2); lx = sx; ly = sy;
+    }
+    pctx.lineTo(lx, ly);
+    proj(head[0], head[1], head[2], head[3]);
+    pctx.strokeStyle = model.lastCol; pctx.lineTo(sx, sy); pctx.stroke();
+  } else proj(head[0], head[1], head[2], head[3]);
+  pctx.fillStyle = "#1d1e20"; pctx.beginPath(); pctx.arc(sx, sy, 6, 0, 7); pctx.fill();
+}
+// drag turns in 3-D; Shift-drag, right-drag or middle-drag pans; the wheel zooms at the cursor; double-click resets the zoom
+let drag = null;
+plot.addEventListener("contextmenu", e => e.preventDefault());
+plot.addEventListener("pointerdown", e => { plot.setPointerCapture(e.pointerId); drag = { x: e.clientX, y: e.clientY, pan: e.shiftKey || e.button !== 0 }; });
+plot.addEventListener("pointermove", e => {
+  if (!drag) return;
+  const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  if (drag.pan || e.shiftKey) { const u = PLOT_S / plot.getBoundingClientRect().width; zoom.x += dx * u; zoom.y += dy * u; }
+  else { view.yaw += dx * 0.01; view.pitch += dy * 0.01; }
+  drag.x = e.clientX; drag.y = e.clientY;
+});
+plot.addEventListener("pointerup", () => drag = null);
+plot.addEventListener("pointercancel", () => drag = null);
+plot.addEventListener("wheel", e => {
+  e.preventDefault();
+  const r = plot.getBoundingClientRect(), u = PLOT_S / r.width;
+  const mx = (e.clientX - r.left) * u - PLOT_S / 2, my = (e.clientY - r.top) * u - PLOT_S / 2;
+  const f = Math.exp(-e.deltaY * (e.deltaMode === 1 ? 0.05 : e.deltaMode === 2 ? 1 : 0.0015));
+  const z = Math.min(80, Math.max(0.5, zoom.z * f)), g = z / zoom.z;
+  zoom.x = mx - (mx - zoom.x) * g; zoom.y = my - (my - zoom.y) * g; zoom.z = z;
+}, { passive: false });
+const resetZoom = () => Object.assign(zoom, { z: 1, x: 0, y: 0 });
+plot.addEventListener("dblclick", resetZoom);
+$("resetView").onclick = () => { Object.assign(view, { yaw: 0.5, pitch: 0.3, xw: 0, yw: 0.4 }); resetZoom(); };
+$("clearPath").onclick = () => { model.path.n = 0; model.path.start = 0; };
+const fitAll = () => { fitCanvas(plot); unitEls.forEach(u => fitCanvas(u.cv)); };
+new ResizeObserver(fitAll).observe(document.body);
+window.addEventListener("resize", fitAll);             // a new devicePixelRatio (browser zoom, another screen)
+fitAll();
+
+PRESETS.forEach((p, k) => $("preset").add(new Option(p.name, k)));
+$("preset").onchange = () => { const p = PRESETS[$("preset").value]; $("seed").value = p.seed; restart(); };
+function restart() {
+  const p = PRESETS[$("preset").value];
+  model = newModel({ ...p, seed: +$("seed").value || p.seed, signed: $("signed").checked });
+  $("period").value = p.period;
+  ORDER.forEach(i => { unitEls[i].slider.value = model.D[i]; unitEls[i].dOut.textContent = model.D[i].toFixed(1); });
+  view.xw = 0;
+}
+$("reset").onclick = restart;
+$("signed").onchange = restart;
+$("run").onclick = () => { running = !running; $("run").textContent = running ? "Pause" : "Run"; };
+const SPEEDS = [0.25, 0.5, 1, 2, 4, 8];
+$("period").oninput = () => { model.period = +$("period").value; };
+
+let acc = 0, last = performance.now();
+function tick(now) {
+  const dt = Math.min((now - last) / 1000, 0.1); last = now;
+  if (running && nodeLink.on) {            // the nodes keep the clock: step the rest up to it, each node's unit as it says
+    let n = 0;
+    const put = () => nodeLink.units.forEach(u => { const d = nodeLink.nodes[u]; model.x[u] = d.x; model.held[u] = true; });
+    while (nodeLink.live && model.t + 0.03 <= nodeLink.t + 1e-9 && n++ < 20) {
+      put(); frame(model);
+      nodeLink.units.forEach(u => { model.q[u] = nodeLink.nodes[u].q; });
+    }
+    if (nodeLink.live) put();              // the nodes' dials at their 20 Hz, not the 8 frames a second x0.25 gives
+  } else if (ringView.live) {              // the ring runs the homeostat on its own wires: this page only shows it
+    let moved = false;
+    const stepped = [];
+    for (const [u, heard, , x, q, , needle, , , out] of ringView.data) {
+      if (!heard) continue;
+      const v = out ? needle : x;           // a node stepped out shows its needle; the others simulate its unit
+      if (model.x[u] !== v) moved = true;
+      if ((q - model.q[u] + POS) % POS === 1) stepped.push(u);   // a uniselector stepped on the ring
+      model.x[u] = v; model.q[u] = q;
+    }
+    model.t = ringView.t;
+    model.pulses = Math.floor(model.t / model.period + 1e-6);   // the timer's pulses so far, on the nodes' clock
+    if (stepped.length) {                   // the timer card, as when this page runs the units itself
+      model.steps += stepped.length;
+      model.lastCol = mix(stepped.map(u => COLORS[u]));
+      model.events.push(`t=${model.t.toFixed(1).padStart(6)}  pulse  stepped ${stepped.map(u => NAMES[u]).join(", ")}  → pos ${model.q.map(p => p + 1).join("/")}  (on the ring)`);
+    }
+    if (moved) pathAdd(model.path, model.x, model.lastCol);
+  } else if (running) {
+    acc = Math.min(acc + dt * SPEEDS[$("speed").value], 0.6);
+    while (acc >= 0.03) { frame(model); acc -= 0.03; }
+  }
+  uniselectorSounds();
+  if ($("spin").checked) view.xw += 0.003;
+  NAMES.forEach((_, i) => drawDial(i));
+  drawPlot();
+  $("periodOut").textContent = (+$("period").value).toFixed(1) + " s";
+  $("speedOut").textContent = nodeLink.on && nodeLink.speed != null ? "×" + nodeLink.speed + " (set on the nodes)" : "×" + SPEEDS[$("speed").value];
+  $("tOut").textContent = model.t.toFixed(1); $("pulsesOut").textContent = model.pulses; $("stepsOut").textContent = model.steps;
+  $("log").textContent = model.events.slice(-6).join("\n");
+  requestAnimationFrame(tick);
+}
+
+/* ---------------- Disturb, and the uniselector's clack ---------------- */
+function randomThrow() { const d = 20 + Math.random() * 28; return Math.random() < 0.5 ? -d : d; }
+$("disturb").onclick = () => {
+  if (ringView.live) return ringCmd("@a kick");                // each node throws its own unit
+  for (let i = 0; i < 4; i++) {
+    if (nodeOf(i)) nodeCmd(`${i}:kick`);                        // linked: the node throws its unit
+    else { model.x[i] = randomThrow(); model.v[i] = 0; }       // this page's units
+  }
+};
+// A stepping-switch clack, made here: the solenoid's thump, the armature's sharp click, and the
+// wiper landing on the next contact a moment later. Loud on purpose. Browsers start sound only after
+// a click on the page, so the first click anywhere (or ticking Sound) wakes it.
+let audio = null;
+function wakeAudio() {
+  if (!audio) { try { audio = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; } }
+  if (audio.state === "suspended") audio.resume();
+}
+document.addEventListener("pointerdown", wakeAudio);
+function noiseHit(t, len, freq, q, level) {
+  const n = Math.floor(audio.sampleRate * len), buf = audio.createBuffer(1, n, audio.sampleRate), d = buf.getChannelData(0);
+  for (let k = 0; k < n; k++) d[k] = (Math.random() * 2 - 1) * Math.pow(1 - k / n, 5);
+  const src = audio.createBufferSource(), bp = audio.createBiquadFilter(), g = audio.createGain();
+  src.buffer = buf; bp.type = "bandpass"; bp.frequency.value = freq; bp.Q.value = q; g.gain.value = level;
+  src.connect(bp).connect(g).connect(audio.destination); src.start(t);
+}
+function thump(t, f0, level) {
+  const o = audio.createOscillator(), g = audio.createGain();
+  o.type = "triangle"; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f0 * 0.35, t + 0.06);
+  g.gain.setValueAtTime(level, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.08);
+  o.connect(g).connect(audio.destination); o.start(t); o.stop(t + 0.09);
+}
+function clack(delay) {
+  if (!audio || audio.state !== "running" || !$("sound").checked) return;
+  const t = audio.currentTime + delay, pitch = 0.9 + Math.random() * 0.2;
+  thump(t, 150 * pitch, 0.9);                       // the solenoid pulls in
+  noiseHit(t, 0.025, 3200 * pitch, 1.2, 2.5);       // the armature strikes its stop
+  noiseHit(t + 0.045, 0.02, 4200 * pitch, 2, 1.6);  // the wiper drops onto the next contact
+  noiseHit(t + 0.05, 0.05, 900 * pitch, 0.8, 0.8);  // the frame rings
+}
+const lastQ = [null, null, null, null];
+function uniselectorSounds() {                      // a clack for every uniselector that stepped on one position
+  let n = 0;
+  for (let i = 0; i < 4; i++) {
+    const q = model.q[i];
+    if (lastQ[i] != null && (q - lastQ[i] + POS) % POS === 1) clack(0.06 * n++);   // not a restart or a new source
+    lastQ[i] = q;
+  }
+}
+$("sound").onchange = () => { if ($("sound").checked) { wakeAudio(); setTimeout(() => clack(0), 50); } };
+
+const served = location.protocol.startsWith("http") && location.pathname.replace(/\/$/, "").endsWith("/sim");
+/* ---------------- Pot nodes: units run on ESP32s on USB, through the editor's /api/node ----------------
+   Each node runs one unit and says which. The lowest-numbered linked node keeps the clock; the others
+   step only up to the time this page passes on from it. 20 times a second this page sends every node
+   all four needles at that time, and hears back each node's unit, uniselector, hand and time; tick()
+   steps the units with no node up to the slowest node's time. One page drives the nodes at a time. */
+const NAMES_U = ["TL", "TR", "BR", "BL"];
+const nodeLink = { on: false, busy: false, live: false, t: 0, speed: null, units: [], master: null, nodes: {},
+                   heard: [], cmds: [], claim: false, pending: false, starting: false, firstVersion: {},
+                   id: Math.random().toString(36).slice(2, 10) };
+function nodeOf(i) { return nodeLink.on && nodeLink.units.includes(i) ? nodeLink.nodes[i] : null; }
+function nodeCmd(c) { if (nodeLink.on) nodeLink.cmds.push(c); }
+function nodeLinkStart() {                  // the next tick links every node it can hear, with this page's machine
+  restart();
+  nodeLink.live = false; nodeLink.t = 0; nodeLink.units = []; nodeLink.nodes = {};
+  nodeLink.cmds = []; nodeLink.pending = true; nodeLink.claim = true;
+}
+function linkCmds(heard) {                  // heard: the nodes the editor has, with a known unit
+  const p = PRESETS[$("preset").value], seed = +$("seed").value || p.seed;
+  const units = [...new Set(heard.map(n => n.u))].sort();
+  nodeLink.units = units; nodeLink.master = units[0];
+  nodeLink.nodes = Object.fromEntries(units.map(u => [u, { x: model.x[u], q: 0, held: false, needle: null, t: 0 }]));
+  nodeLink.cmds = units.map(u => `${u}:link ${$("preset").value} ${seed} ${$("signed").checked ? 1 : 0} ${(+$("period").value).toFixed(1)} ${u === units[0] ? 1 : 0}`);
+  nodeLink.starting = true;                 // until every node's clock reads ~0
+}
+function nodeOff(why) {
+  nodeLink.units.forEach(u => { model.held[u] = false; });
+  nodeLink.on = false; nodeLink.live = false; nodeLink.units = []; $("nodeOn").checked = false;
+  if (why) $("nodeStatus").textContent = why;
+}
+$("nodeOn").onchange = () => {
+  if (!$("nodeOn").checked) { nodeCmd("stop"); nodeTick(); return nodeOff(""); }
+  nodeLink.on = true; nodeLinkStart();
+  if (!served) $("nodeStatus").textContent = "Open this page from the layout editor (…:8792/sim) to reach the nodes.";
+};
+// restarts and settings that the nodes need to hear about
+["reset", "preset", "signed"].forEach(id => $(id).addEventListener(id === "reset" ? "click" : "change", () => { if (nodeLink.on) nodeLinkStart(); }));
+$("speed").addEventListener("input", () => nodeCmd("speed " + SPEEDS[$("speed").value]));
+$("period").addEventListener("input", () => nodeCmd("period " + (+$("period").value).toFixed(1)));
+$("speed").addEventListener("change", () => { if (ringView.live) ringCmd("@a speed " + SPEEDS[$("speed").value]); });
+$("period").addEventListener("change", () => { if (ringView.live) ringCmd("@a period " + (+$("period").value).toFixed(1)); });
+
+/* ---------------- The ring (node v1.20): the nodes run the homeostat; this page watches ----------------
+   Any node on USB prints the whole ring 10 times a second ({"ring": per unit [u, heard, t, x, q, held,
+   needle, raw, mode, out, on]}). Commands go to one node as '!…'; '@U cmd' travels the ring to unit U. */
+const MODES = ["coast", "brake", "jog", "hold", "follow", "held", "fault"];
+const ringView = { live: false, data: [], t: 0, via: null, calU: null, rows: [] };
+async function ringCmd(c) {
+  try { await fetch("/api/node?id=" + nodeLink.id + "&claim=1&cmd=" + encodeURIComponent("!" + c)); }
+  catch (e) { $("ringState").textContent = "Couldn't reach the editor"; }
+}
+(function buildRingTable() {
+  const tb = $("ringTable");
+  tb.innerHTML = "<tr><th>unit</th><th>needle</th><th>unit at</th><th>pos</th><th>state</th><th>in the run</th><th></th></tr>";
+  NAMES_U.forEach((name, u) => {
+    const tr = tb.insertRow(), c = [0, 1, 2, 3, 4, 5, 6].map(() => tr.insertCell());
+    c[0].textContent = name; c[0].style.color = COLORS[u];
+    const box = document.createElement("input"); box.type = "checkbox";
+    box.title = "Untick: this node leaves the run (the others simulate its unit). Tick: it rejoins";
+    box.onchange = () => ringCmd(`@${u} ${box.checked ? "in" : "out"}`);
+    c[5].appendChild(box);
+    const cal = document.createElement("button"); cal.textContent = "Calibrate";
+    cal.onclick = () => { ringView.calU = u; ringCmd(`@${u} out`); $("calPanel").hidden = false;
+                          $("calTitle").textContent = `Calibrating ${name}`; };
+    c[6].appendChild(cal);
+    ringView.rows[u] = { c, box };
+  });
+})();
+document.querySelectorAll("#calPanel button[data-c]").forEach(b => b.onclick = () => {
+  const u = ringView.calU; if (u == null) return;
+  if (b.dataset.ask && !confirm(`${NAMES_U[u]}: ${b.dataset.ask}`)) return;
+  ringCmd(`@${u} ${b.dataset.c}`);
+});
+$("calDone").onclick = () => { if (ringView.calU != null) ringCmd(`@${ringView.calU} in`); ringView.calU = null; $("calPanel").hidden = true; };
+$("ringStart").onclick = () => ringCmd("ring");
+$("ringStop").onclick = () => ringCmd("ringstop");
+function showRing(list) {
+  const src = list.find(n => n.connected && n.ring && n.age != null && n.age < 1.5);
+  const tb = $("ringTable");
+  if (!src) { ringView.live = false; tb.hidden = true; $("ringState").textContent = "no ring heard (node firmware v1.20 on USB?)"; return; }
+  tb.hidden = false; ringView.data = src.ring; ringView.via = src.port;
+  const on = src.ring.filter(r => r[1] && r[10]);
+  ringView.t = on.length ? Math.max(...on.map(r => r[2])) : 0;
+  ringView.live = !nodeLink.on && src.on;
+  const usb = Object.fromEntries(list.filter(n => n.connected && n.u != null).map(n => [n.u, n.port]));
+  $("ringState").textContent = (src.on ? `running, t ${ringView.t.toFixed(1)} s` : "not running") +
+    (src.whole ? "" : "  ·  ring open (a wire?)") + `  ·  watching through ${src.port}`;
+  for (const [u, heard, , x, q, held, needle, raw, md, out, unitOn] of src.ring) {
+    const { c, box } = ringView.rows[u];
+    c[1].textContent = heard ? fmt(needle) + "°" : "  –";
+    c[2].textContent = heard && unitOn ? fmt(x) + "°" : "  –";
+    c[3].textContent = heard && unitOn ? q + 1 : "–";
+    c[4].textContent = !heard ? "not heard" : out ? "out" : MODES[md] === "fault" ? "fault" : held ? "held by a hand" : unitOn ? "running" : "idle";
+    c[4].textContent += usb[u] ? `  (USB ${usb[u]})` : "";
+    if (document.activeElement !== box) box.checked = heard && !out;
+    box.disabled = !heard;
+    if (u === ringView.calU) $("calRead").textContent = `needle ${fmt(needle)}°   raw ${raw}   ${out ? "out of the run" : "in the run"}   ${MODES[md]}`;
+  }
+}
+unitEls.forEach((el, i) => el.slider.addEventListener("input", () => { if (nodeOf(i)) nodeCmd(`${i}:d0 ${(+el.slider.value).toFixed(2)}`); }));
+
+const fmt = v => v == null ? "   –  " : (v >= 0 ? "+" : "") + v.toFixed(1).padStart(5);
+function showNodes(list) {
+  $("nodeList").textContent = list.length ? list.map(n =>
+    `${(n.unit || "?").padEnd(3)}${n.master ? "*" : " "} ${n.port.padEnd(6)} ` +
+    (n.connected && !n.error && n.x != null ? `${fmt(n.x)}°  needle ${fmt(n.needle)}°  ${n.held ? "held by a hand" : ({ follow: "following", fault: "stopped (fault)" }[n.mode] || n.mode || "")}` : (n.error || "not connected")) +
+    `\n      ${n.version || "version not heard yet"}` +
+    (nodeLink.firstVersion[n.port] && n.version !== nodeLink.firstVersion[n.port] ? "  (reflashed since this page opened)" : "") +
+    (n.note ? `\n      last said: ${n.note}` : "")).join("\n") + (list.some(n => n.master) ? "\n* keeps the clock" : "")
+    : "no nodes heard: plug one in";
+}
+
+async function nodeTick() {
+  if (!served) return;
+  if (nodeLink.busy) return;
+  nodeLink.busy = true;
+  try {
+    let q = "";
+    if (nodeLink.on) {
+      q = "?id=" + nodeLink.id + (nodeLink.claim ? "&claim=1" : "");
+      if (nodeLink.cmds.length) q += "&cmd=" + encodeURIComponent(nodeLink.cmds.shift());
+      else if (running && nodeLink.live) {
+        const x = [0, 1, 2, 3].map(i => nodeOf(i) ? nodeLink.nodes[i].x : model.x[i]);
+        q += "&n=" + [nodeLink.nodes[nodeLink.master].t, ...x].map(v => v.toFixed(3)).join(",");
+      }
+    }
+    const s = await (await fetch("/api/node" + q)).json();
+    const list = s.nodes || [];
+    list.forEach(n => { if (n.version && !(n.port in nodeLink.firstVersion)) nodeLink.firstVersion[n.port] = n.version; });
+    showNodes(list);
+    showRing(list);
+    $("nodeList").hidden = !nodeLink.on && ringView.data.length > 0;   // the table says it, while watching the ring
+    if (!nodeLink.on) return;
+    nodeLink.claim = false;
+    if (s.driving === false) { nodeOff("Another open sim page has the nodes now (each page runs its own homeostat). Tick the box again to take them back."); return; }
+    const heard = list.filter(n => n.connected && n.u != null && n.version);
+    if (nodeLink.pending) {
+      if (!heard.length) { $("nodeStatus").textContent = s.error || "Waiting to hear a node…"; return; }
+      nodeLink.pending = false; linkCmds(heard); return;
+    }
+    const byU = Object.fromEntries(list.filter(n => n.connected && !n.error && n.t != null).map(n => [n.u, n]));
+    const all = nodeLink.units.every(u => byU[u]);
+    if (nodeLink.starting) {               // ignore the nodes' old clocks until the new link has started
+      if (all && !nodeLink.cmds.length && nodeLink.units.every(u => byU[u].t < 1)) nodeLink.starting = false;
+      else { nodeLink.live = false; return; }
+    }
+    if (!all) {
+      const gone = nodeLink.units.filter(u => !byU[u]).map(u => NAMES_U[u]).join(", ");
+      nodeLink.live = false; $("nodeStatus").textContent = `Not hearing ${gone}: waiting (unplugged, or being flashed?).`; return;
+    }
+    for (const u of nodeLink.units) {
+      const n = byU[u];
+      if (n.t + 0.5 < nodeLink.nodes[u].t) { nodeOff(`${NAMES_U[u]}'s node restarted (reflashed or reset). Tick the box to link again.`); return; }
+      Object.assign(nodeLink.nodes[u], { x: n.x, q: n.q, held: !!n.held, needle: n.needle, t: n.t, mode: n.mode });
+    }
+    nodeLink.t = Math.min(...nodeLink.units.map(u => byU[u].t));
+    nodeLink.speed = byU[nodeLink.master].speed;
+    nodeLink.live = !nodeLink.cmds.length;
+    const waiting = nodeLink.units.some(u => byU[u].link === "waiting");
+    $("nodeStatus").textContent = `Linked: ${nodeLink.units.map(u => NAMES_U[u]).join(", ")} on nodes, ` +
+      `${[0, 1, 2, 3].filter(i => !nodeLink.units.includes(i)).map(i => NAMES_U[i]).join(", ") || "none"} here. ` +
+      `${NAMES_U[nodeLink.master]} keeps the clock.` + (waiting ? " Waiting for this page." : "");
+  } catch (e) {
+    $("nodeStatus").textContent = "Couldn't reach the editor: " + (e && e.message ? e.message : e);
+  } finally { nodeLink.busy = false; }
+}
+setInterval(nodeTick, 50);
+
+$("preset").value = 0; $("seed").value = PRESETS[0].seed;
+restart();
+requestAnimationFrame(tick);
+</script>
+
+<div id="verTag" style="position:fixed;right:8px;bottom:6px;font:11px system-ui;color:#8a887f;z-index:50"></div>
+<div id="verNew" hidden style="position:fixed;left:50%;top:8px;transform:translateX(-50%);z-index:60;background:#8a5a00;color:#fff;padding:10px 16px;border-radius:6px;font:15px system-ui;cursor:pointer">
+  The software on armster has been updated. <b><u>Reload this page</u></b> to use it.</div>
+<script>
+// which version is running on armster, and a nudge when it changes under an open page
+(() => {
+  let seen = null;
+  const tag = document.getElementById("verTag"), nw = document.getElementById("verNew");
+  nw.onclick = () => location.reload();
+  const fmt = v => v.label || v.commit;
+  async function check() {
+    try {
+      const v = await (await fetch("/api/version")).json(), key = v.commit + "/" + (v.deployed || "") + "/" + (v.changes || 0);
+      if (seen === null) { seen = key; tag.textContent = "version " + fmt(v); tag.title = v.deployed ? "deployed " + v.deployed : ""; }
+      else if (key !== seen) { nw.hidden = false; tag.textContent = "version " + fmt(v) + " on armster (this page is older)"; }
+    } catch (e) { /* not served by the editor, or it is restarting */ }
+  }
+  check(); setInterval(check, 15000);
+})();
+</script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-"""Prof. Thomas Fischer's essential homeostat model (same maths and RNG order as homeostat.html / headless.py)
+"""Prof. Thomas Fischer's essential homeostat model (same maths and RNG order as volkshomeostat.html / headless.py)
 and the page's 4-D -> 3-D step, giving the path the arm extrudes, in mm."""
 import math, random
 import numpy as np

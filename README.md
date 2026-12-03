@@ -27,8 +27,11 @@ on the bench. Build log: [A unit you can hold](https://sui001.github.io/homeosta
 
 Two things share this folder. A layout editor and planner for extruding the 3-D path of the 4-D model
 as a free-standing strand with a Kinova Gen3 arm (runs as a service on the arm's Pi), and the TL fader,
-a motorised slide fader that plays unit TL of the browser sim. It also holds the sim page,
-**Der Volkshomöostat** (`arm/homeostat.html`), which the pot nodes and the fader link to over USB.
+a motorised slide fader that plays unit TL of the browser sim. It also holds
+**[Der Volkshomöostat](https://sui001.github.io/homeostat/homeostat-arm/arm/volkshomeostat.html)**
+(`arm/volkshomeostat.html`), one page that holds three things: the recreation of Ashby's homeostat
+(Prof. Fischer's model, four dials), the arm experiments (send the path to the strand editor, play TL on
+the fader) and the Der Volkshomöostat 4-D view. The pot nodes link to it over USB.
 Fader build log: [TL's needle](https://sui001.github.io/homeostat/visualiser/homeostat_tl_fader_build.html).
 
 ### [Cheap Yellow Display](https://github.com/sui001/homeostat/tree/main/cyd) · `cyd/` · 1 Dec 2026
