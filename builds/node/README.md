@@ -214,18 +214,69 @@ collisions, no bus arbitration: just UART2 at 115200 and the resistors already i
 **GPIO17 → GPIO16, not the board's pins marked TX/RX** (those are GPIO1/3, the USB serial). The
 order round the ring doesn't matter.
 
-What runs on it (v1.20/v1.21), one line each, `~~<type> <from> <hops> ...*HH` at 8N2:
+#### The protocol
 
-- `X`: a unit's state every step; `R`: its needle report every 250 ms (raw, needle, mode, in/out).
-- `G`: the run's start, resent every 5 s by the clock keeper (time and speed), so a node joining late
-  picks up the run's time. `S`: stop. `P` / `V`: ping and versions.
-- `C <to> <cmd>`: a command for unit `to` (9: all). On a node's USB, `@U cmd` sends one round the
-  ring (`@a cmd` to all), which is how the sim page reaches all four through one cable.
-- Every node prints `{"ring":[...]}` ten times a second with all four units, for the page.
-- A node passes on every line it hears from another, unchanged; its own coming back is dropped, and
-  is the sign the ring is whole.
-- A ring break loses some nodes for some others; each node falls back to simulating whoever it can't
-  hear. Nothing stops.
+**A line.** Everything is one line of text, at 115200 8N2:
+
+```
+~~X 1 0 4821 106512.240 -12.40 19 0*5C
+```
+
+- `~~` is padding. If the motor's electrical spike lands just before a line, it ruins these two
+  characters instead of the message.
+- `X` is the type, `1` is who sent it (unit TR), `0` is the hop count.
+- Then the content, and `*5C`, a checksum. A line whose checksum doesn't match is thrown away.
+
+**Passing it on.** A node passes on every line from another node, adding 1 to the hop count. With
+four nodes a line visits the other three and comes back to the one that sent it, which drops it: its
+own line coming back is how a node knows the ring is unbroken. A line passed on 4 times is dropped
+anyway, so one from a node that has vanished can't circle forever. Because every line reaches every
+node, the order round the ring doesn't matter.
+
+**What goes round:**
+
+| Line | From | How often | Carries |
+|---|---|---|---|
+| `X` | each node | every 40 ms | its unit's model time, deflection x, uniselector position, whether a hand has it |
+| `R` | each node | every 250 ms | its real needle: raw reading, angle, mode, whether it's stepped out of the run |
+| `G` | the clock keeper | at a run's start, then every 5 s | the run: its number, preset, seed, signed or not, timer period, current time, speed |
+| `S` | anyone | once | stop run number N |
+| `P` | each node | every 500 ms | a ping, to time the trip round the ring |
+| `V` | each node | every 5 s | its firmware version |
+| `C` | whoever was told over USB | when needed | a command for one unit, or for all (`@2 out`, `@a speed 0.25`) |
+
+That's roughly 4 KB/s on each wire, well under half of what 115200 baud can carry.
+
+#### How they know about each other
+
+**Nothing announces itself.** A node's identity is just its unit number (0 TL, 1 TR, 2 BR, 3 BL),
+saved in its flash with `id N`. A node knows another exists by hearing lines with that unit number on
+them.
+
+**Every node runs the whole homeostat.** Each one holds all four units of Prof. Fischer's model, and
+they all build the same uniselector tables from the same seed, so they are the same machine. Every
+40 ms each node asks, for each other unit, whether it has heard an `X` from it in the last 600 ms:
+
+- **Yes:** that unit's own node is running it. Copy its x and uniselector position; don't calculate
+  it here.
+- **No:** calculate it here. This is why one node alone on the bench is still a whole homeostat, and
+  why a broken ring keeps running: each node simulates whoever it can't hear, and nothing stops.
+
+**One clock.** The lowest-numbered unit heard keeps the clock, usually TL. The others step their
+model up to the time in its `X` lines and no further. From v1.23 a follower more than 1 s behind jumps
+to the keeper's time (2 Dec: BR sat 20 s behind, and the ring swung slow and wide), and a node whose
+wiper faults keeps its unit, and so the clock, running with the motor off.
+
+**Starting.** Six seconds after power-up, a node that hasn't heard a run or a lower-numbered unit
+starts one by sending a `G`. The others join it. The keeper repeats the `G` every 5 s with its time and
+speed, so a node that resets, is reflashed, or steps out and back in joins at the run's current time.
+
+**The page.** Every node prints `{"ring":[...]}` with all four units to its USB ten times a second, and
+passes `@U cmd` from USB on as a `C` line (`@a cmd` for all). So the sim page sees and drives the
+whole ring through any one cable.
+
+#### Longer runs
+
 - Bare 3.3 V UART is fine across a table, a metre or two. For room-scale runs: RS-485 (MAX485 /
   SP3485) on the same pins, or CAN (the ESP32's TWAI + SN65HVD230), or ESP-NOW, which the
   `distributed/` nodes already speak.
