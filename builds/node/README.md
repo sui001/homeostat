@@ -5,7 +5,7 @@ One unit of the four-unit homeostat as an object you can hold. An ESP32 runs the
 gets in: the motor turns the knob to follow the unit's state, and when a hand takes the knob the motor
 lets go and the hand becomes the needle. Let go and the unit carries on from where the hand left it.
 
-It follows on from the [TL fader](../homeostat-arm/fader/HANDOVER.md) (a slide fader played by the
+It follows on from the [TL fader](../fader/README.md) (a slide fader played by the
 browser sim over USB). The difference: **the model now runs on the node**, so four nodes wired
 together are a homeostat with no laptop at all. The [distributed homeostat](../distributed/README.md)
 does the same over ESP-NOW with LEDs for needles; this one starts wired, and with a needle you can

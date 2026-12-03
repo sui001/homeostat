@@ -166,7 +166,7 @@
  *   POS_LOW / POS_ZERO / POS_HIGH   counts at the -50 / 0 / +50 deg marks ('lo' / 'zero' / 'hi')
  *   motorReversed        flip with 'r' if + jog makes the counts go DOWN
  *
- * WIRING, ESP32-DevKitC-32E (see node/img/node_wiring.svg):
+ * WIRING, ESP32-DevKitC-32E (see builds/node/img/node_wiring.svg):
  *   pot track ends -> 3V3 / GND (own GND pin), wiper -> GPIO34 + 100 nF to pot GND
  *   DRV8833 AIN1 -> GPIO25, AIN2 -> GPIO26, SLP -> GPIO27, FLT -> GPIO35 (+10k to 3V3)
  *   DRV8833 AOUT1/AOUT2 -> pot motor, VM/GND -> motor supply, GND common with ESP32
@@ -186,7 +186,7 @@
  *   7    -> DRV8833 SLP (optional: unwired, the breakout holds it high)
  *   6    <- coil D knob wiper (ADC1_CH5) + 100 nF to GND; knob ends on 3V3 / GND (v1.24)
  *   5    -> relay board IN; relay VCC on 5 V, GND to GND (v1.24)
- *   (see node/img/node_supermini_d_relay.svg)
+ *   (see builds/node/img/node_supermini_d_relay.svg)
  *
  * v1.24 on a DevKitC: coil D knob wiper -> GPIO32 (ADC1_CH4), relay IN -> GPIO33.
  *
@@ -233,7 +233,7 @@
 #include "unit.h"
 #include <Preferences.h>         // the node's unit and calibration, kept in flash (v1.11)
 #if __has_include("version.h")
-#include "version.h"            // written by node/flash.ps1 from git
+#include "version.h"            // written by builds/node/flash.ps1 from git
 #endif
 #ifndef FW_VERSION
 #define FW_VERSION "unversioned build"

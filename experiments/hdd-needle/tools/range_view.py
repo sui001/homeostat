@@ -1,6 +1,6 @@
 """Live ToF range page for lining up the sensor and the flag on the arm.
 
-    python wired/tools/range_view.py COM68 [--log readings.csv]
+    python experiments/hdd-needle/tools/range_view.py COM68 [--log readings.csv]
     then open http://localhost:8765
 
 Reads the R,<mm>[,<drive%>] lines from tof_range_stream or sweep_and_sense and

@@ -103,7 +103,7 @@ body { margin: 0 } img { max-width: 100% }</style>
 <body>
 <main>
 <header>
-  <p class="back"><a href="homeostat_tl_fader_build.html">Back to the TL fader</a> · <a href="https://github.com/sui001/homeostat/tree/main/node">node/ on GitHub</a></p>
+  <p class="back"><a href="homeostat_tl_fader_build.html">Back to the TL fader</a> · <a href="https://github.com/sui001/homeostat/tree/main/builds/node">builds/node/ on GitHub</a></p>
   <h1>A unit you can hold: the pot node</h1>
   <p class="lede">The next step on from the TL fader: one unit of the homeostat built to run on its own, with a motorised rotary pot as its needle and its hand control. An ESP32 will run the unit's equation itself, so four of these wired together are a homeostat with no laptop. Built on 26 November 2026 from an ESP32-DevKitC-32E, an Adafruit DRV8833 and an Alps 16 mm motorised pot. This page records the first day: one node, from blank board to a needle that goes where it is told and lands on the marks.</p>
   <div class="key">
@@ -116,7 +116,7 @@ body { margin: 0 } img { max-width: 100% }</style>
 <section>
   <h2>What we did</h2>
   <ol class="steps">
-    <li><span><b>Wrote the plan first.</b> A <a href="https://github.com/sui001/homeostat/tree/main/node">README with a wiring diagram</a>: the pot on its own three wires and its own ground (the fader's lesson), the DRV8833 at 20 kHz so it should be silent, and four nodes on a wired ring: each node's TX to the next one's RX, one shared ground, no transceivers. The needle uses 100° of the pot's 300°: Ashby's ±45° and 5° of margin each side.</span></li>
+    <li><span><b>Wrote the plan first.</b> A <a href="https://github.com/sui001/homeostat/tree/main/builds/node">README with a wiring diagram</a>: the pot on its own three wires and its own ground (the fader's lesson), the DRV8833 at 20 kHz so it should be silent, and four nodes on a wired ring: each node's TX to the next one's RX, one shared ground, no transceivers. The needle uses 100° of the pot's 300°: Ashby's ±45° and 5° of margin each side.</span></li>
     <li><span><b>The board wouldn't take its first upload.</b> It went into download mode and talked to the laptop, but never heard back (<code>serial TX path seems to be down</code>). On USB alone, out of the breadboard, it flashed first time: something in the breadboard was sitting on the RX pin. On the DevKitC, RX and TX are only a few pins from 16 and 17, which the wired link uses.</span></li>
     <li><span><b>A flat 4095.</b> The pot read full scale whatever the knob did. The meter said pins 2 and 3 are the steady pair and 2 ↔ 4 sweeps, so the wiper is pin 4, not pin 3. The pot had been wired with 3V3 on its wiper, which at one end of its travel would have shorted 3V3 to ground.</span></li>
     <li><span><b>The motor was on the board's 5 V.</b> It crawled, and wouldn't start below about half power. The part is an RK16812MG0AF, whose datasheet gives a 4.5 V motor (4–6 V) at 300° in 12 s. On its own 5 V supply it doubled in speed.</span></li>
@@ -252,15 +252,15 @@ body { margin: 0 } img { max-width: 100% }</style>
 
 <section>
   <h2>Firmware</h2>
-  <p>All in <a href="https://github.com/sui001/homeostat/tree/main/node">node/</a> in this repository, for an ESP32-DevKitC-32E (esp32 core 3.x, board "ESP32 Dev Module").</p>
+  <p>All in <a href="https://github.com/sui001/homeostat/tree/main/builds/node">builds/node/</a> in this repository, for an ESP32-DevKitC-32E (esp32 core 3.x, board "ESP32 Dev Module").</p>
   <div class="tw"><table>
     <tr><th>File</th><th>What it does</th></tr>
-    <tr><td><a href="https://github.com/sui001/homeostat/tree/main/node/bench"><code>bench/node_v1_0</code> … <code>v1_7</code></a></td><td>Bring-up. Reads the pot, jogs and holds the motor on command, a speed test, live calibration (<code>lo</code> / <code>zero</code> / <code>hi</code>) and tuning (<code>kp</code> <code>min</code> <code>max</code> <code>db</code>). v1.7: follow with hand takeover (<code>f D</code>; <code>he</code> <code>hg</code> <code>hm</code> <code>still</code>) and the wiper filter. Each version kept</td></tr>
-    <tr><td><a href="https://github.com/sui001/homeostat/tree/main/node/bench"><code>bench/node_v1_8</code> … <code>v1_10</code></a></td><td>The unit: Prof. Thomas Fischer's model in <code>unit.h</code> (<code>run</code>, <code>check</code>), then linked to the sim page through the layout editor (<code>link</code>, <code>N</code>; <code>homeostat-arm/arm/node.py</code> is the bridge). v1.10 smooths the needle</td></tr>
-    <tr><td><a href="https://github.com/sui001/homeostat/tree/main/node/bench/node_v1_11"><code>bench/node_v1_11</code></a></td><td>Any unit: <code>id N</code>, with the unit, calibration and minimum push kept in flash (<code>cal</code> shows them). Linked, one node keeps the clock and the others follow it</td></tr>
-    <tr><td><a href="https://github.com/sui001/homeostat/tree/main/node/bench/node_v1_12"><code>bench/node_v1_12</code></a></td><td>The push fitted to each motor: <code>ff0</code> and <code>kv</code> kept in flash per node; the minimum push applies whenever a needle falls behind</td></tr>
-    <tr><td><a href="https://github.com/sui001/homeostat/blob/main/node/flash.ps1"><code>flash.ps1</code></a></td><td>Writes the version from git, compiles, uploads, shows the boot line</td></tr>
-    <tr><td><a href="https://github.com/sui001/homeostat/tree/main/node/print"><code>print/needle_v1_0.py</code></a></td><td>Builds the needle STL and checks it; the STL's header carries the git version</td></tr>
+    <tr><td><a href="https://github.com/sui001/homeostat/tree/main/builds/node/bench"><code>bench/node_v1_0</code> … <code>v1_7</code></a></td><td>Bring-up. Reads the pot, jogs and holds the motor on command, a speed test, live calibration (<code>lo</code> / <code>zero</code> / <code>hi</code>) and tuning (<code>kp</code> <code>min</code> <code>max</code> <code>db</code>). v1.7: follow with hand takeover (<code>f D</code>; <code>he</code> <code>hg</code> <code>hm</code> <code>still</code>) and the wiper filter. Each version kept</td></tr>
+    <tr><td><a href="https://github.com/sui001/homeostat/tree/main/builds/node/bench"><code>bench/node_v1_8</code> … <code>v1_10</code></a></td><td>The unit: Prof. Thomas Fischer's model in <code>unit.h</code> (<code>run</code>, <code>check</code>), then linked to the sim page through the layout editor (<code>link</code>, <code>N</code>; <code>sim/node.py</code> is the bridge). v1.10 smooths the needle</td></tr>
+    <tr><td><a href="https://github.com/sui001/homeostat/tree/main/builds/node/bench/node_v1_11"><code>bench/node_v1_11</code></a></td><td>Any unit: <code>id N</code>, with the unit, calibration and minimum push kept in flash (<code>cal</code> shows them). Linked, one node keeps the clock and the others follow it</td></tr>
+    <tr><td><a href="https://github.com/sui001/homeostat/tree/main/builds/node/bench/node_v1_12"><code>bench/node_v1_12</code></a></td><td>The push fitted to each motor: <code>ff0</code> and <code>kv</code> kept in flash per node; the minimum push applies whenever a needle falls behind</td></tr>
+    <tr><td><a href="https://github.com/sui001/homeostat/blob/main/builds/node/flash.ps1"><code>flash.ps1</code></a></td><td>Writes the version from git, compiles, uploads, shows the boot line</td></tr>
+    <tr><td><a href="https://github.com/sui001/homeostat/tree/main/builds/node/print"><code>print/needle_v1_0.py</code></a></td><td>Builds the needle STL and checks it; the STL's header carries the git version</td></tr>
   </table></div>
 </section>
 

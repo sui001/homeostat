@@ -180,8 +180,8 @@ void loop() {
  *   Board: ESP32S3 Dev Module (esp32:esp32:esp32s3), USB CDC On Boot: Enabled
  *   Library: Adafruit Motor Shield V2 Library (pulls in Adafruit BusIO)
  *
- *   arduino-cli compile --fqbn esp32:esp32:esp32s3:CDCOnBoot=cdc wired/coil_sweep_test_v1_0
- *   arduino-cli upload  --fqbn esp32:esp32:esp32s3:CDCOnBoot=cdc -p COMxx wired/coil_sweep_test_v1_0
+ *   arduino-cli compile --fqbn esp32:esp32:esp32s3:CDCOnBoot=cdc experiments/hdd-needle/coil_sweep_test_v1_0
+ *   arduino-cli upload  --fqbn esp32:esp32:esp32s3:CDCOnBoot=cdc -p COMxx experiments/hdd-needle/coil_sweep_test_v1_0
  *
  *   If the port does not appear, hold BOOT, tap RESET, release BOOT, then upload.
  *   After uploading, tap RESET to leave boot mode and start the sketch.

@@ -1,5 +1,5 @@
 /*
- * PROJECT: homeostat-arm: motorised fader as unit TL
+ * PROJECT: homeostat: motorised fader as unit TL (builds/fader)
  * DEVICE:  ESP32-S3 SuperMini + L293D + dual B10K motorised fader (track 1-4)
  *
  * The fader is TL's needle made physical. The sim (through editor.py, over USB

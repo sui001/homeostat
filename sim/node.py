@@ -1,6 +1,6 @@
 """The pot nodes on USB: a serial bridge for the editor, as fader.py is for the fader.
 
-Each node (an ESP32-DevKitC with a motorised pot, homeostat/node/) runs one unit of Prof. Thomas Fischer's model and
+Each node (an ESP32-DevKitC with a motorised pot, homeostat/builds/node/) runs one unit of Prof. Thomas Fischer's model and
 says which: 0 TL, 1 TR, 2 BR, 3 BL (firmware v1.11 keeps it in flash; older firmware is TL). One
 linked node keeps the clock; the sim page runs whatever units have no node and steps them to that
 clock, and passes every node all four needles. Any number of nodes may be plugged in at once: a

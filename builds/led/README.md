@@ -1,6 +1,6 @@
 # Homeostat i: the LED homeostat (May 2026)
 
-*This was the repo's front page until December 2026. The front page is now [the landing page](README.md), which lists everything in the repo. Homeostat ii is [the distributed units](distributed/README.md).*
+*This was the repo's front page until December 2026. The front page is now [the landing page](../../README.md), which lists everything in the repo. Homeostat ii is [the distributed units](../distributed/README.md).*
 
 A physical recreation of W. Ross Ashby's homeostat (1947), running on an ESP32-S3 Supermini with four WS2812 LED strips.
 
@@ -11,7 +11,7 @@ Built by Sui and Thomas for educational and illustrative purposes - to make Ashb
 
 ## Live Demo - Visualiser
 
-[![Homeostat II -- Distributed Units](distributed/visualiser.png)](https://sui001.github.io/homeostat/visualiser/homeostat_final.html)
+[![Homeostat II -- Distributed Units](../distributed/visualiser.png)](https://sui001.github.io/homeostat/visualiser/homeostat_final.html)
 
 [Homeostat unit, redrawn](https://sui001.github.io/homeostat/visualiser/homeostat_unit_redrawn.html) - a modern schematic of Ashby's unit, plus the wiring for four units.
 
@@ -19,9 +19,9 @@ Built by Sui and Thomas for educational and illustrative purposes - to make Ashb
 
 [TL's needle, a motorised fader](https://sui001.github.io/homeostat/visualiser/homeostat_tl_fader_build.html) - a $4 ESP32, an L293D and the cheapest motorised fader play unit TL of the simulator: it follows TL's needle, and a hand on it becomes the needle. The build, what went wrong on the way, and how well it follows.
 
-[A unit you can hold: the pot node](https://sui001.github.io/homeostat/visualiser/homeostat_pot_node_build.html) - one unit on an ESP32 with a motorised rotary pot for its needle and its hand control; four wired together make a homeostat with no laptop. Day one: from a blank board to a needle that lands on its marks, and the printable needle. [Code and wiring](node/README.md).
+[A unit you can hold: the pot node](https://sui001.github.io/homeostat/visualiser/homeostat_pot_node_build.html) - one unit on an ESP32 with a motorised rotary pot for its needle and its hand control; four wired together make a homeostat with no laptop. Day one: from a blank board to a needle that lands on its marks, and the printable needle. [Code and wiring](../node/README.md).
 
-[Homeostat on the Kinova arm](homeostat-arm/README.md) - extruding the 4-D path of Prof. Thomas Fischer's model as a free-standing strand with a Kinova Gen3, and a motorised fader that plays unit TL: it follows TL's needle, and a hand on it holds TL.
+[Homeostat on the Kinova arm](../../kinova/README.md) - extruding the 4-D path of Prof. Thomas Fischer's model as a free-standing strand with a Kinova Gen3, and a motorised fader that plays unit TL: it follows TL's needle, and a hand on it holds TL.
 
 ---
 
@@ -115,7 +115,7 @@ Open Serial Plotter at 115200 to watch all four x variables as live scrolling li
 
 | File | Description |
 |---|---|
-| `homeostat_v3_final_1.ino` | The one in the repo (root). The table once listed `homeostat_v3_final.ino` (tuned and confirmed working) and `homeostat_v3_1.ino` (no reset on reconfig, variable diagonal damping); only this file was committed. |
+| `homeostat_v3_final_1.ino` | The one in the repo (this folder). The table once listed `homeostat_v3_final.ino` (tuned and confirmed working) and `homeostat_v3_1.ino` (no reset on reconfig, variable diagonal damping); only this file was committed. |
 
 ---
 

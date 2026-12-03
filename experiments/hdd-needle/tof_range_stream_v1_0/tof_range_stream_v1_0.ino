@@ -4,7 +4,7 @@
  *
  * Prints every reading the ToF makes, unsmoothed, about 50 a second, so the
  * sensor and the flag on the arm can be lined up by eye on the live range page
- * (wired/tools/range_view.py). The motor is never touched.
+ * (experiments/hdd-needle/tools/range_view.py). The motor is never touched.
  *
  * OUTPUT, one line per reading:
  *   R,<mm>      a reading
@@ -49,7 +49,7 @@ void loop() {
 
 /*
  * FLASHING
- *   arduino-cli compile --fqbn esp32:esp32:esp32s3:CDCOnBoot=cdc wired/tof_range_stream_v1_0
- *   arduino-cli upload  --fqbn esp32:esp32:esp32s3:CDCOnBoot=cdc -p COMxx wired/tof_range_stream_v1_0
- *   Then: python wired/tools/range_view.py COMxx, and open http://localhost:8765
+ *   arduino-cli compile --fqbn esp32:esp32:esp32s3:CDCOnBoot=cdc experiments/hdd-needle/tof_range_stream_v1_0
+ *   arduino-cli upload  --fqbn esp32:esp32:esp32s3:CDCOnBoot=cdc -p COMxx experiments/hdd-needle/tof_range_stream_v1_0
+ *   Then: python experiments/hdd-needle/tools/range_view.py COMxx, and open http://localhost:8765
  */

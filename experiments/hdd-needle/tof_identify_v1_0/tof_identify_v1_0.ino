@@ -79,7 +79,7 @@ void loop() {
 
 /*
  * FLASHING
- *   arduino-cli compile --fqbn esp32:esp32:esp32s3:CDCOnBoot=cdc wired/tof_identify_v1_0
- *   arduino-cli upload  --fqbn esp32:esp32:esp32s3:CDCOnBoot=cdc -p COMxx wired/tof_identify_v1_0
+ *   arduino-cli compile --fqbn esp32:esp32:esp32s3:CDCOnBoot=cdc experiments/hdd-needle/tof_identify_v1_0
+ *   arduino-cli upload  --fqbn esp32:esp32:esp32s3:CDCOnBoot=cdc -p COMxx experiments/hdd-needle/tof_identify_v1_0
  *   Reflash coil_sweep_test afterwards to get the arm moving again.
  */

@@ -4,8 +4,8 @@ A round hub on the shaft, a low arm, and a raised tab at the far end that is bot
 (its tip reads against the -50 / 0 / +50 marks) and the place a hand takes hold. Prints flat on
 its back, no supports: hub, arm and tab all sit on z = 0.
 
-    python node/print/needle_v1_0.py                    -> node/print/needle_v1_0.stl
-    python node/print/needle_v1_0.py --bore-d 6.2       loosen the fit after a test print
+    python builds/node/print/needle_v1_0.py                    -> builds/node/print/needle_v1_0.stl
+    python builds/node/print/needle_v1_0.py --bore-d 6.2       loosen the fit after a test print
 
 Coordinates: shaft axis at the origin, Z up, needle along +X. The STL's 80-byte header and
 claims.json carry the git version it was built from.

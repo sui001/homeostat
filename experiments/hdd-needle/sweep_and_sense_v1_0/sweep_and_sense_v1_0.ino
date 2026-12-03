@@ -114,6 +114,6 @@ void loop() {
 
 /*
  * FLASHING
- *   arduino-cli upload --fqbn esp32:esp32:esp32s3:CDCOnBoot=cdc -p COMxx wired/sweep_and_sense_v1_0
- *   Then: python wired/tools/range_view.py COMxx --log sweep.csv, open http://localhost:8765
+ *   arduino-cli upload --fqbn esp32:esp32:esp32s3:CDCOnBoot=cdc -p COMxx experiments/hdd-needle/sweep_and_sense_v1_0
+ *   Then: python experiments/hdd-needle/tools/range_view.py COMxx --log sweep.csv, open http://localhost:8765
  */

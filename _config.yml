@@ -1,0 +1,6 @@
+# GitHub Pages (legacy Jekyll build from main, /). The theme is the one Pages used before this file existed.
+theme: jekyll-theme-primer
+# _redirects/: small pages that forward old URLs (before the 3 Dec 2026 reorganisation) to where things live now.
+collections:
+  redirects:
+    output: true

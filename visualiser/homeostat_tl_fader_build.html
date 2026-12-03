@@ -104,7 +104,7 @@ body { margin: 0 } img { max-width: 100% }</style>
 <body>
 <main>
 <header>
-  <p class="back"><a href="homeostat_bench_build.html">Back to the first needle</a> · <a href="https://github.com/sui001/homeostat/tree/main/homeostat-arm">homeostat-arm on GitHub</a></p>
+  <p class="back"><a href="homeostat_bench_build.html">Back to the first needle</a> · <a href="https://github.com/sui001/homeostat/tree/main/builds/fader">builds/fader/ on GitHub</a></p>
   <h1>TL's needle: a motorised fader</h1>
   <p class="lede">Unit TL of the simulated homeostat, given a body. A motorised slide fader, the cheapest one on offer, follows TL's red needle as the model runs; take hold of it and it lets go of its motor and becomes the needle, holding TL wherever the hand puts it. Built on 23 November 2026 from that fader, an L293D from the parts drawer and an ESP32-S3 SuperMini. This page records what was built, what went wrong on the way, and what it does now.</p>
   <div class="key">
@@ -297,14 +297,14 @@ body { margin: 0 } img { max-width: 100% }</style>
 
 <section>
   <h2>Firmware</h2>
-  <p>All in <a href="https://github.com/sui001/homeostat/tree/main/homeostat-arm">homeostat-arm/</a> in this repository, for an ESP32-S3 SuperMini with USB CDC on boot (esp32 core 3.x).</p>
+  <p>All in <a href="https://github.com/sui001/homeostat/tree/main/builds/fader">builds/fader/</a> (firmware) and <a href="https://github.com/sui001/homeostat/tree/main/sim">sim/</a> (the bridge and pages) in this repository, for an ESP32-S3 SuperMini with USB CDC on boot (esp32 core 3.x).</p>
   <div class="tw"><table>
     <tr><th>File</th><th>What it does</th></tr>
-    <tr><td><a href="https://github.com/sui001/homeostat/tree/main/homeostat-arm/fader/homeostat_fader"><code>fader/homeostat_fader</code></a></td><td>The fader as TL: follows a streamed angle, detects a hand, guards against bad wiring. Version from git on its first serial line</td></tr>
-    <tr><td><a href="https://github.com/sui001/homeostat/blob/main/homeostat-arm/fader/flash.ps1"><code>fader/flash.ps1</code></a></td><td>Writes the version from git, compiles, uploads, shows the boot line</td></tr>
-    <tr><td><a href="https://github.com/sui001/homeostat/blob/main/homeostat-arm/arm/fader.py"><code>arm/fader.py</code></a></td><td>USB-serial bridge in the layout editor; one page drives at a time</td></tr>
-    <tr><td><a href="https://github.com/sui001/homeostat/blob/main/homeostat-arm/arm/fader.html"><code>arm/fader.html</code></a></td><td>The fader on its own page: dial, a slider to drive it, a 20 s trace</td></tr>
-    <tr><td><a href="https://github.com/sui001/homeostat/tree/main/homeostat-arm/fader/bench"><code>fader/bench</code></a> v1.0–1.9</td><td>Bring-up: wiring checks, jog and hold commands for metering, live tuning of gains, power floor and PWM frequency</td></tr>
+    <tr><td><a href="https://github.com/sui001/homeostat/tree/main/builds/fader/homeostat_fader"><code>fader/homeostat_fader</code></a></td><td>The fader as TL: follows a streamed angle, detects a hand, guards against bad wiring. Version from git on its first serial line</td></tr>
+    <tr><td><a href="https://github.com/sui001/homeostat/blob/main/builds/fader/flash.ps1"><code>fader/flash.ps1</code></a></td><td>Writes the version from git, compiles, uploads, shows the boot line</td></tr>
+    <tr><td><a href="https://github.com/sui001/homeostat/blob/main/sim/fader.py"><code>sim/fader.py</code></a></td><td>USB-serial bridge in the layout editor; one page drives at a time</td></tr>
+    <tr><td><a href="https://github.com/sui001/homeostat/blob/main/sim/fader.html"><code>sim/fader.html</code></a></td><td>The fader on its own page: dial, a slider to drive it, a 20 s trace</td></tr>
+    <tr><td><a href="https://github.com/sui001/homeostat/tree/main/builds/fader/bench"><code>fader/bench</code></a> v1.0–1.9</td><td>Bring-up: wiring checks, jog and hold commands for metering, live tuning of gains, power floor and PWM frequency</td></tr>
   </table></div>
 </section>
 

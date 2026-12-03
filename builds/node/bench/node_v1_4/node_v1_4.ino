@@ -10,7 +10,7 @@
  *   POS_LOW / POS_ZERO / POS_HIGH   counts at the -50 / 0 / +50 deg marks ('lo' / 'zero' / 'hi')
  *   motorReversed        flip with 'r' if + jog makes the counts go DOWN
  *
- * WIRING (see node/img/node_wiring.svg):
+ * WIRING (see builds/node/img/node_wiring.svg):
  *   pot track ends -> 3V3 / GND (own GND pin), wiper -> GPIO34 + 100 nF to pot GND
  *   DRV8833 AIN1 -> GPIO25, AIN2 -> GPIO26, SLP -> GPIO27, FLT -> GPIO35 (+10k to 3V3)
  *   DRV8833 AOUT1/AOUT2 -> pot motor, VM/GND -> motor supply, GND common with ESP32
@@ -31,7 +31,7 @@
 
 #define VERSION "1.4"
 #if __has_include("version.h")
-#include "version.h"            // written by node/flash.ps1 from git
+#include "version.h"            // written by builds/node/flash.ps1 from git
 #endif
 #ifndef FW_VERSION
 #define FW_VERSION "unversioned build"

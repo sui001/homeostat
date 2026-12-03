@@ -1,5 +1,5 @@
 // unit.h: Prof. Thomas Fischer's minimal Homeostat model (essential_Homeostat_EN_physically_realistic), ported line
-// for line from the browser sim (homeostat-arm/arm/volkshomeostat.html), which ported it from Prof. Thomas Fischer's Python.
+// for line from the browser sim (sim/volkshomeostat.html), which ported it from Prof. Thomas Fischer's Python.
 // Four units of magnet and trough, coupled all to all, 25-position uniselectors, a shared timer.
 // This node is TL (unit 0) and carries the physical needle; TR, BR, BL are simulated here until
 // real nodes join on the ring.

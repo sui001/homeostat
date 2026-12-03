@@ -28,16 +28,15 @@
 
   <h2>Sims</h2>
   <ul>
-    <li><a href="../homeostat-arm/arm/volkshomeostat.html">Der Volkshomöostat</a> <span class="when">Dec 2026</span>
-      <span class="desc">The current sim, one page that holds three things: the recreation of Ashby's homeostat (Prof.
-        Thomas Fischer's four-unit model, dials, uniselector clack, Disturb), the arm experiments (send the path to the
-        Kinova strand editor, play TL on the motorised fader) and the Der Volkshomöostat view, the 4-D path in a
-        spinning tesseract. Runs on its own here; linking to the pot nodes, the fader or the arm needs the layout editor
-        running locally (<code>localhost:8792/sim</code>). Was <code>homeostat.html</code> until 3 Dec 2026.</span></li>
+    <li><a href="../sim/volkshomeostat.html">Der Volkshomöostat</a> <span class="when">Dec 2026</span>
+      <span class="desc">The current sim. One page holds three things: the recreation of Ashby's homeostat (Prof.
+        Thomas Fischer's four-unit model, dials, uniselector clack, Disturb, coil D), the link to the hardware (pot
+        nodes and the TL fader over USB, an export for the Kinova strand editor) and the Der Volkshomöostat view, the
+        4-D path in a spinning tesseract. Runs on its own here; to reach the nodes and the fader, run
+        <code>python sim/serve.py</code> and open <code>localhost:8792/sim</code>.</span></li>
     <li><a href="homeostat_final.html">The LED sim</a> <span class="when">May 2026</span>
       <span class="desc">The first browser homeostat: four units as 16 LED cells, the coupling matrix and the
-        uniselector hunting after a knock. Mirrors the Homeostat i firmware. Was the page at
-        <code>/visualiser/</code> until Dec 2026.</span></li>
+        uniselector hunting after a knock. Mirrors the Homeostat i firmware.</span></li>
     <li><a href="homeostat_glade_visualiser_v1_1.html">The Glade</a> <span class="when">Aug 2026</span>
       <span class="desc">The homeostat as a dappled, breathing glade of light, with sound. Its display was later ported to
         the distributed nodes (v1.2).</span></li>
@@ -53,7 +52,7 @@
     <li><a href="homeostat_tl_fader_build.html">TL's needle: a motorised fader</a> <span class="when">23 Nov 2026</span>
       <span class="desc">A $4 ESP32, an L293D and a motorised slide fader play unit TL of the sim; a hand on it becomes
         the needle. What went wrong and how well it follows.</span></li>
-    <li><a href="homeostat_bench_build.html">The first needle: a bench build</a> <span class="when">5 Nov 2026</span>
+    <li><a href="homeostat_bench_build.html">The first needle: a salvaged hard drive</a> <span class="when">5 Nov 2026</span>
       <span class="desc">One unit's needle from a salvaged hard-drive arm, a motor shield and a ToF sensor: schematic,
         results and firmware.</span></li>
     <li><a href="homeostat_unit_redrawn.html">Homeostat unit, redrawn</a> <span class="when">3 Nov 2026</span>
@@ -62,32 +61,33 @@
 
   <h2>Kinova strand: saved arm sims</h2>
   <ul>
-    <li><a href="../homeostat-arm/arm/print_sim.html">Strand print sim (latest plan)</a> <span class="when">Nov 2026</span>
+    <li><a href="../kinova/arm/print_sim.html">Strand print sim (latest plan)</a> <span class="when">Nov 2026</span>
       <span class="desc">3-D view of the Kinova Gen3 extruding the homeostat's path as a strand; drag to turn. Written by
-        <code>make_viewer.py</code> from a plan.</span></li>
-    <li><a href="../homeostat-arm/arm/spiral_sim.html">Spiral test sim</a>,
-      <a href="../homeostat-arm/arm/spiral_desk_sim.html">spiral on the desk</a>,
-      <a href="../homeostat-arm/arm/spiral_n230_sim.html">spiral, 230 points</a> <span class="when">Nov 2026</span>
+        <code>kinova/arm/make_viewer.py</code> from a plan.</span></li>
+    <li><a href="../kinova/arm/spiral_sim.html">Spiral test sim</a>,
+      <a href="../kinova/arm/spiral_desk_sim.html">spiral on the desk</a>,
+      <a href="../kinova/arm/spiral_n230_sim.html">spiral, 230 points</a> <span class="when">Nov 2026</span>
       <span class="desc">The same viewer for the spiral test paths used to tune the planner.</span></li>
   </ul>
 
   <h2>Tools that need a local server</h2>
   <ul>
-    <li><a href="../homeostat-arm/arm/editor.html">Layout editor</a><span class="note">needs editor.py</span>
-      <span class="desc">Place, turn and scale the strand in the arm's reach, plan it, check it on the arm. Served by
-        <code>homeostat-arm/arm/editor.py</code> (on armster, or <code>localhost:8792</code>).</span></li>
-    <li><a href="../homeostat-arm/arm/fader.html">TL fader</a><span class="note">needs editor.py</span>
-      <span class="desc">Drive and watch the motorised fader. Served by the same editor.</span></li>
-    <li><a href="../wired/tools/range_view.html">ToF range page</a><span class="note">needs range_view.py</span>
+    <li><a href="../sim/fader.html">TL fader</a><span class="note">needs sim/serve.py</span>
+      <span class="desc">Drive and watch the motorised fader. Served by <code>sim/serve.py</code> at
+        <code>/fader</code>.</span></li>
+    <li><a href="../kinova/arm/editor.html">Kinova layout editor</a><span class="note">needs kinova/arm/editor.py</span>
+      <span class="desc">Place, turn and scale the strand in the arm's reach, plan it, check it on the arm. Runs on
+        armster, or <code>localhost:8792</code>.</span></li>
+    <li><a href="../experiments/hdd-needle/tools/range_view.html">ToF range page</a><span class="note">needs range_view.py</span>
       <span class="desc">Live plot of the hard-drive arm's ToF reading and coil drive, two-point calibration, CSV log.
-        Fed by <code>wired/tools/range_view.py</code> from the serial port.</span></li>
+        Fed by <code>experiments/hdd-needle/tools/range_view.py</code> from the serial port.</span></li>
   </ul>
 
   <h2>Archive</h2>
   <ul>
-    <li><a href="https://github.com/sui001/homeostat/tree/main/working/old/to%20be%20sorted%20-%20hoarding">Old visualiser drafts</a> <span class="when">May – Jul 2026</span>
-      <span class="desc">Earlier versions of the LED sim and the Glade in <code>working/</code>, kept as they were. The
-        pages above are their later forms.</span></li>
+    <li><a href="https://github.com/sui001/homeostat/tree/main/archive/visualiser-drafts">Old visualiser drafts</a> <span class="when">May – Jul 2026</span>
+      <span class="desc">Earlier versions of the LED sim and the Glade, kept as they were. The pages above are their
+        later forms.</span></li>
   </ul>
 
   <script src="../version.js"></script>

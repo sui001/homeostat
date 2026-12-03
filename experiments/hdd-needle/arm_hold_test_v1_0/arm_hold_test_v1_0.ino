@@ -241,8 +241,8 @@ void loop() {
 /*
  * FLASHING
  *   Libraries: Adafruit Motor Shield V2 Library, VL53L0X (Pololu)
- *   arduino-cli compile --fqbn esp32:esp32:esp32s3:CDCOnBoot=cdc wired/arm_hold_test_v1_0
- *   arduino-cli upload  --fqbn esp32:esp32:esp32s3:CDCOnBoot=cdc -p COMxx wired/arm_hold_test_v1_0
+ *   arduino-cli compile --fqbn esp32:esp32:esp32s3:CDCOnBoot=cdc experiments/hdd-needle/arm_hold_test_v1_0
+ *   arduino-cli upload  --fqbn esp32:esp32:esp32s3:CDCOnBoot=cdc -p COMxx experiments/hdd-needle/arm_hold_test_v1_0
  *
  * FIRST RUN
  *   1. w, then push the arm by hand end to end: the mm should change smoothly.
