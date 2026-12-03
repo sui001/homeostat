@@ -635,7 +635,7 @@ function nodeOff(why) {
 $("nodeOn").onchange = () => {
   if (!$("nodeOn").checked) { nodeCmd("stop"); nodeTick(); return nodeOff(""); }
   nodeLink.on = true; nodeLinkStart();
-  if (!served) $("nodeStatus").textContent = "Open this page from the layout editor (…:8792/sim) to reach the nodes.";
+  if (!served) $("nodeStatus").textContent = "Open this page from python sim/serve.py (localhost:8792/sim), or the layout editor, to reach the nodes.";
 };
 // restarts and settings that the nodes need to hear about
 ["reset", "preset", "signed"].forEach(id => $(id).addEventListener(id === "reset" ? "click" : "change", () => { if (nodeLink.on) nodeLinkStart(); }));

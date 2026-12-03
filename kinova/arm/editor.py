@@ -19,6 +19,11 @@ import json, math, os, re, signal, subprocess, sys, threading, time, traceback
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from urllib.parse import urlparse, parse_qs
 import numpy as np
+# The sim page and its USB bridges (node.py, fader.py) live in homeostat/sim/. deploy.sh copies them next to this
+# file on armster; in the repo they are two folders up.
+_here = os.path.dirname(os.path.abspath(__file__))
+SIM = _here if os.path.exists(os.path.join(_here, "node.py")) else os.path.normpath(os.path.join(_here, "..", "..", "sim"))
+sys.path.insert(0, SIM)
 import gen3, plan, editor_core as ec, attractors, armstream, version, fader, node
 
 VERSION = version.get()       # what this editor is running: the pages show it, and reload when it changes
@@ -470,9 +475,9 @@ class H(BaseHTTPRequestHandler):
             if u.path in ("/", "/editor.html"):
                 return self.send(200, open(os.path.join(HERE, "editor.html"), "rb").read(), "text/html; charset=utf-8")
             if u.path in ("/sim", "/sim/", "/volkshomeostat.html", "/homeostat.html"):   # homeostat.html: its old name
-                return self.send(200, open(os.path.join(HERE, "volkshomeostat.html"), "rb").read(), "text/html; charset=utf-8")
+                return self.send(200, open(os.path.join(SIM, "volkshomeostat.html"), "rb").read(), "text/html; charset=utf-8")
             if u.path in ("/fader", "/fader/"):
-                return self.send(200, open(os.path.join(HERE, "fader.html"), "rb").read(), "text/html; charset=utf-8")
+                return self.send(200, open(os.path.join(SIM, "fader.html"), "rb").read(), "text/html; charset=utf-8")
             if u.path == "/api/fader":       # ?tl=<deg>&id=<page>[&claim=1]: where that page's TL is now
                 s = dict(driving=None)        # (the fader follows one page at a time, unless a hand holds it)
                 if "id" in q:
@@ -651,7 +656,7 @@ if __name__ == "__main__":
         pass
     threading.Thread(target=load_sweep, daemon=True).start()
     fader.start()                    # the TL fader on USB, if there is one (or pyserial)
-    node.start()                     # the TL pot node on USB (homeostat/node), likewise
+    node.start()                     # the pot nodes on USB (homeostat/builds/node), likewise
     def warm():      # the measured table height (else the default), for printing and for light
         z = json.load(open(TABLE))["z"] if os.path.exists(TABLE) else 0.16
         reach(z); reach(z, True)

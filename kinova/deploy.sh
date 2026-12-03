@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Copy arm/ to armster and (re)start the layout editor service there.
+# Copy arm/ (and the sim page and USB bridges from ../sim) to armster and (re)start the layout editor service there.
 #
 #   ./deploy.sh                    then open http://armster:8792 (over Tailscale)
 #
@@ -18,9 +18,10 @@ fi
 ssh "$HOST" 'mkdir -p ~/homeostat-arm/arm/plans'
 # which version this is (armster has no git): shown on the pages, stored in plans, printed in run logs
 printf '{"commit": "%s", "date": "%s", "changes": %d, "deployed": "%s"}
-'   "$(git rev-parse --short HEAD)" "$(git log -1 --format=%cI)" "$(git status --porcelain arm deploy.sh | wc -l)"   "$(date -Iseconds)" > arm/VERSION
+'   "$(git rev-parse --short HEAD)" "$(git log -1 --format=%cI)" "$(git status --porcelain arm deploy.sh ../sim | wc -l)"   "$(date -Iseconds)" > arm/VERSION
 echo "deploying $(cat arm/VERSION)"
-scp -q arm/VERSION arm/*.py arm/editor.html arm/volkshomeostat.html arm/fader.html arm/viewer_template.html "$HOST:homeostat-arm/arm/"
+# armster keeps its old flat layout: the sim files land next to editor.py, which looks there first
+scp -q arm/VERSION arm/*.py arm/editor.html arm/viewer_template.html ../sim/node.py ../sim/fader.py ../sim/volkshomeostat.html ../sim/fader.html "$HOST:homeostat-arm/arm/"
 scp -q deploy/homeostat-editor.service "$HOST:/tmp/homeostat-editor.service"
 ssh "$HOST" 'sudo install -m 644 /tmp/homeostat-editor.service /etc/systemd/system/homeostat-editor.service \
   && rm /tmp/homeostat-editor.service \
