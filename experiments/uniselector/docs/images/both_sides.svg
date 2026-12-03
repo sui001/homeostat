@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" font-family="Segoe UI, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="30" y="44" font-size="28" text-anchor="start" font-weight="bold" fill="#000">Both sides at once: what flips the switch, and what the switch switches</text>
+<text x="30" y="74" font-size="17" text-anchor="start" font-weight="normal" fill="#000">Right now the wiper is on 2. Blue = current in the control circuit. Red = current in the switched circuit. Black = no current.</text>
+<rect x="20" y="100" width="790" height="760" rx="12" fill="#eef4ff" stroke="#0050ff" stroke-width="2"/>
+<rect x="810" y="100" width="770" height="760" rx="12" fill="#eefbee" stroke="#008a00" stroke-width="2"/>
+<text x="40" y="132" font-size="19" text-anchor="start" font-weight="bold" fill="#0050ff">CONTROL SIDE: decides which magnet pulls</text>
+<text x="40" y="154" font-size="14" text-anchor="start" font-weight="normal" fill="#000">ESP + ULN2003 + relay coils, 12 V. In a real uniselector this is the coil and ratchet.</text>
+<text x="830" y="132" font-size="19" text-anchor="start" font-weight="bold" fill="#008a00">SWITCHED SIDE: the uniselector&#x27;s output</text>
+<text x="830" y="154" font-size="14" text-anchor="start" font-weight="normal" fill="#000">Wiper + contacts + whatever you hang on them. In a real one: the wiper arm and studs.</text>
+<polyline points="70.0,300.0 120.0,300.0" fill="none" stroke="#ff6a00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="70.0" cy="300.0" r="4" fill="#000" stroke="#000" stroke-width="2.5"/>
+<circle cx="40.0" cy="300.0" r="4" fill="#000" stroke="#000" stroke-width="2.5"/>
+<polyline points="40.0,300.0 70.0,284.0" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="30" y="270" font-size="13" text-anchor="start" font-weight="bold" fill="#000">COIL IN</text>
+<polyline points="40.0,300.0 40.0,322.0" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="28.0,322.0 52.0,322.0" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="33.0,327.0 47.0,327.0" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="120" y="190" width="160" height="540" rx="8" fill="#cfe6ff" stroke="#000" stroke-width="2.5"/>
+<text x="200" y="220" font-size="16" text-anchor="middle" font-weight="bold" fill="#000">ESP32-S3</text>
+<text x="200" y="240" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">decides</text>
+<text x="128" y="305" font-size="13" text-anchor="start" font-weight="bold" fill="#000">GP1</text>
+<rect x="390" y="190" width="150" height="540" rx="8" fill="#ffe2b8" stroke="#000" stroke-width="2.5"/>
+<text x="465" y="215" font-size="16" text-anchor="middle" font-weight="bold" fill="#000">ULN2003</text>
+<text x="465" y="235" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">muscle</text>
+<text x="272" y="235" font-size="13" text-anchor="end" font-weight="bold" fill="#000000">GP3</text>
+<polyline points="280.0,230.0 390.0,230.0" fill="none" stroke="#000000" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="398" y="235" font-size="12" text-anchor="start" font-weight="bold" fill="#000">IN1</text>
+<text x="532" y="235" font-size="12" text-anchor="end" font-weight="bold" fill="#000">OUT1</text>
+<polyline points="540.0,230.0 650.0,230.0" fill="none" stroke="#000000" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="650" y="214" width="70" height="32" rx="6" fill="#ffffff" stroke="#000000" stroke-width="3"/>
+<polyline points="660.0,220.0 666.0,240.0" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="672.0,220.0 678.0,240.0" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="684.0,220.0 690.0,240.0" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="696.0,220.0 702.0,240.0" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="708.0,220.0 714.0,240.0" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="685" y="264" font-size="13" text-anchor="middle" font-weight="bold" fill="#000000">STEP coil</text>
+<polyline points="720.0,230.0 750.0,230.0" fill="none" stroke="#000000" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="750.0,230.0 750.0,216.0" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="724" y="196" width="52" height="20" rx="4" fill="#ffffff" stroke="#000000" stroke-width="2.5"/>
+<text x="750" y="211" font-size="12" text-anchor="middle" font-weight="bold" fill="#000000">+12V</text>
+<text x="272" y="385" font-size="13" text-anchor="end" font-weight="bold" fill="#000000">GP4</text>
+<polyline points="280.0,380.0 390.0,380.0" fill="none" stroke="#000000" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="398" y="385" font-size="12" text-anchor="start" font-weight="bold" fill="#000">IN2</text>
+<text x="532" y="385" font-size="12" text-anchor="end" font-weight="bold" fill="#000">OUT2</text>
+<polyline points="540.0,380.0 650.0,380.0" fill="none" stroke="#000000" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="650" y="364" width="70" height="32" rx="6" fill="#ffffff" stroke="#000000" stroke-width="3"/>
+<polyline points="660.0,370.0 666.0,390.0" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="672.0,370.0 678.0,390.0" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="684.0,370.0 690.0,390.0" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="696.0,370.0 702.0,390.0" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="708.0,370.0 714.0,390.0" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="685" y="414" font-size="13" text-anchor="middle" font-weight="bold" fill="#000000">coil P1</text>
+<polyline points="720.0,380.0 750.0,380.0" fill="none" stroke="#000000" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="750.0,380.0 750.0,366.0" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="724" y="346" width="52" height="20" rx="4" fill="#ffffff" stroke="#000000" stroke-width="2.5"/>
+<text x="750" y="361" font-size="12" text-anchor="middle" font-weight="bold" fill="#000000">+12V</text>
+<text x="272" y="525" font-size="13" text-anchor="end" font-weight="bold" fill="#ff6a00">GP5 HIGH</text>
+<polyline points="280.0,520.0 390.0,520.0" fill="none" stroke="#ff6a00" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="398" y="525" font-size="12" text-anchor="start" font-weight="bold" fill="#000">IN3</text>
+<text x="532" y="525" font-size="12" text-anchor="end" font-weight="bold" fill="#000">OUT3</text>
+<polyline points="540.0,520.0 650.0,520.0" fill="none" stroke="#0050ff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="650" y="504" width="70" height="32" rx="6" fill="#cfdcff" stroke="#0050ff" stroke-width="3"/>
+<polyline points="660.0,510.0 666.0,530.0" fill="none" stroke="#0050ff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="672.0,510.0 678.0,530.0" fill="none" stroke="#0050ff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="684.0,510.0 690.0,530.0" fill="none" stroke="#0050ff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="696.0,510.0 702.0,530.0" fill="none" stroke="#0050ff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="708.0,510.0 714.0,530.0" fill="none" stroke="#0050ff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="685" y="554" font-size="13" text-anchor="middle" font-weight="bold" fill="#0050ff">coil P2</text>
+<polyline points="720.0,520.0 750.0,520.0" fill="none" stroke="#0050ff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="750.0,520.0 750.0,506.0" fill="none" stroke="#0050ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="724" y="486" width="52" height="20" rx="4" fill="#ffffff" stroke="#0050ff" stroke-width="2.5"/>
+<text x="750" y="501" font-size="12" text-anchor="middle" font-weight="bold" fill="#0050ff">+12V</text>
+<text x="272" y="665" font-size="13" text-anchor="end" font-weight="bold" fill="#000000">GP6</text>
+<polyline points="280.0,660.0 390.0,660.0" fill="none" stroke="#000000" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="398" y="665" font-size="12" text-anchor="start" font-weight="bold" fill="#000">IN4</text>
+<text x="532" y="665" font-size="12" text-anchor="end" font-weight="bold" fill="#000">OUT4</text>
+<polyline points="540.0,660.0 650.0,660.0" fill="none" stroke="#000000" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="650" y="644" width="70" height="32" rx="6" fill="#ffffff" stroke="#000000" stroke-width="3"/>
+<polyline points="660.0,650.0 666.0,670.0" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="672.0,650.0 678.0,670.0" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="684.0,650.0 690.0,670.0" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="696.0,650.0 702.0,670.0" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="708.0,650.0 714.0,670.0" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="685" y="694" font-size="13" text-anchor="middle" font-weight="bold" fill="#000000">coil P3</text>
+<polyline points="720.0,660.0 750.0,660.0" fill="none" stroke="#000000" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="750.0,660.0 750.0,646.0" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="724" y="626" width="52" height="20" rx="4" fill="#ffffff" stroke="#000000" stroke-width="2.5"/>
+<text x="750" y="641" font-size="12" text-anchor="middle" font-weight="bold" fill="#000000">+12V</text>
+<text x="470" y="790" font-size="14" text-anchor="middle" font-weight="bold" fill="#0050ff">Current in the blue loop: 12 V → coil P2 → ULN OUT3 → ground.</text>
+<text x="470" y="812" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">The ULN only connects a coil to ground when the ESP says so.</text>
+<text x="685" y="284" font-size="13" text-anchor="middle" font-weight="normal" fill="#000000">noise only: has no contact</text>
+<rect x="630" y="330" width="360" height="100" rx="10" fill="none" stroke="#000" stroke-width="2.5" stroke-dasharray="9 5"/>
+<text x="640" y="322" font-size="13" text-anchor="start" font-weight="bold" fill="#000">relay P1: one part</text>
+<rect x="630" y="470" width="360" height="100" rx="10" fill="none" stroke="#000" stroke-width="2.5" stroke-dasharray="9 5"/>
+<text x="640" y="462" font-size="13" text-anchor="start" font-weight="bold" fill="#000">relay P2: one part</text>
+<rect x="630" y="610" width="360" height="100" rx="10" fill="none" stroke="#000" stroke-width="2.5" stroke-dasharray="9 5"/>
+<text x="640" y="602" font-size="13" text-anchor="start" font-weight="bold" fill="#000">relay P3: one part</text>
+<polyline points="810.0,170.0 810.0,850.0" fill="none" stroke="#000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 6"/>
+<text x="800" y="885" font-size="15" text-anchor="middle" font-weight="bold" fill="#000">No wire crosses this line. The coil&#x27;s magnetism closes the contact.</text>
+<circle cx="850.0" cy="380.0" r="5" fill="#e00000" stroke="#000" stroke-width="2.5"/>
+<polyline points="850.0,380.0 880.0,380.0" fill="none" stroke="#e00000" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="880.0" cy="380.0" r="5" fill="#000" stroke="#000" stroke-width="2.5"/>
+<polyline points="880.0,380.0 942.0,354.0" fill="none" stroke="#000000" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="950.0" cy="380.0" r="5" fill="#000" stroke="#000" stroke-width="2.5"/>
+<text x="915" y="410" font-size="13" text-anchor="middle" font-weight="bold" fill="#000000">contact 1 open</text>
+<polyline points="950.0,380.0 1160.0,380.0" fill="none" stroke="#000000" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1180.0" cy="380.0" r="18" fill="#ffffff" stroke="#000000" stroke-width="3"/>
+<polyline points="1168.0,368.0 1192.0,392.0" fill="none" stroke="#000000" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1168.0,392.0 1192.0,368.0" fill="none" stroke="#000000" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1180" y="338" font-size="13" text-anchor="middle" font-weight="bold" fill="#000000">lamp 1</text>
+<polyline points="1198.0,380.0 1300.0,380.0" fill="none" stroke="#000000" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1300.0" cy="380.0" r="5" fill="#000000" stroke="#000" stroke-width="2.5"/>
+<circle cx="850.0" cy="520.0" r="5" fill="#e00000" stroke="#000" stroke-width="2.5"/>
+<polyline points="850.0,520.0 880.0,520.0" fill="none" stroke="#e00000" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="880.0" cy="520.0" r="5" fill="#000" stroke="#000" stroke-width="2.5"/>
+<polyline points="880.0,520.0 950.0,520.0" fill="none" stroke="#e00000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="782.0,498.0 905.0,498.0" fill="none" stroke="#0050ff" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
+<text x="912" y="502" font-size="12" text-anchor="start" font-weight="bold" fill="#0050ff">magnet pulls</text>
+<circle cx="950.0" cy="520.0" r="5" fill="#000" stroke="#000" stroke-width="2.5"/>
+<text x="915" y="550" font-size="13" text-anchor="middle" font-weight="bold" fill="#e00000">contact 2 CLOSED</text>
+<polyline points="950.0,520.0 1160.0,520.0" fill="none" stroke="#e00000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1204.0,520.0 1214.0,520.0" fill="none" stroke="#c98a00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1197.0,537.0 1204.0,544.0" fill="none" stroke="#c98a00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1180.0,544.0 1180.0,554.0" fill="none" stroke="#c98a00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1163.0,537.0 1156.0,544.0" fill="none" stroke="#c98a00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1156.0,520.0 1146.0,520.0" fill="none" stroke="#c98a00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1163.0,503.0 1156.0,496.0" fill="none" stroke="#c98a00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1180.0,496.0 1180.0,486.0" fill="none" stroke="#c98a00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1197.0,503.0 1204.0,496.0" fill="none" stroke="#c98a00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1180.0" cy="520.0" r="18" fill="#ffd400" stroke="#e00000" stroke-width="3"/>
+<polyline points="1168.0,508.0 1192.0,532.0" fill="none" stroke="#e00000" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1168.0,532.0 1192.0,508.0" fill="none" stroke="#e00000" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1180" y="478" font-size="13" text-anchor="middle" font-weight="bold" fill="#e00000">lamp 2</text>
+<polyline points="1198.0,520.0 1300.0,520.0" fill="none" stroke="#e00000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1300.0" cy="520.0" r="5" fill="#e00000" stroke="#000" stroke-width="2.5"/>
+<circle cx="850.0" cy="660.0" r="5" fill="#e00000" stroke="#000" stroke-width="2.5"/>
+<polyline points="850.0,660.0 880.0,660.0" fill="none" stroke="#e00000" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="880.0" cy="660.0" r="5" fill="#000" stroke="#000" stroke-width="2.5"/>
+<polyline points="880.0,660.0 942.0,634.0" fill="none" stroke="#000000" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="950.0" cy="660.0" r="5" fill="#000" stroke="#000" stroke-width="2.5"/>
+<text x="915" y="690" font-size="13" text-anchor="middle" font-weight="bold" fill="#000000">contact 3 open</text>
+<polyline points="950.0,660.0 1160.0,660.0" fill="none" stroke="#000000" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1180.0" cy="660.0" r="18" fill="#ffffff" stroke="#000000" stroke-width="3"/>
+<polyline points="1168.0,648.0 1192.0,672.0" fill="none" stroke="#000000" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1168.0,672.0 1192.0,648.0" fill="none" stroke="#000000" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1180" y="618" font-size="13" text-anchor="middle" font-weight="bold" fill="#000000">lamp 3</text>
+<polyline points="1198.0,660.0 1300.0,660.0" fill="none" stroke="#000000" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1300.0" cy="660.0" r="5" fill="#000000" stroke="#000" stroke-width="2.5"/>
+<polyline points="850.0,380.0 850.0,520.0" fill="none" stroke="#000000" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="850.0,520.0 850.0,780.0 1460.0,780.0 1460.0,570.0" fill="none" stroke="#e00000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="850.0,660.0 850.0,660.0" fill="none" stroke="#e00000" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="842" y="350" font-size="15" text-anchor="start" font-weight="bold" fill="#e00000">WIPER</text>
+<polyline points="1300.0,380.0 1300.0,300.0" fill="none" stroke="#000000" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1300.0,520.0 1300.0,380.0" fill="none" stroke="#e00000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1300.0,520.0 1300.0,660.0" fill="none" stroke="#000000" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1460.0,530.0 1460.0,300.0 1300.0,300.0" fill="none" stroke="#e00000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1448.0,538.0 1472.0,538.0" fill="none" stroke="#000000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1436.0,556.0 1484.0,556.0" fill="none" stroke="#000000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1460.0,530.0 1460.0,538.0" fill="none" stroke="#e00000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1460.0,556.0 1460.0,570.0" fill="none" stroke="#e00000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1492" y="543" font-size="18" text-anchor="start" font-weight="bold" fill="#000">−</text>
+<text x="1492" y="564" font-size="18" text-anchor="start" font-weight="bold" fill="#000">+</text>
+<text x="1426" y="552" font-size="14" text-anchor="end" font-weight="normal" fill="#000">battery</text>
+<text x="1426" y="574" font-size="12" text-anchor="end" font-weight="normal" fill="#000">(any supply,</text>
+<text x="1426" y="590" font-size="12" text-anchor="end" font-weight="normal" fill="#000">not the 12 V)</text>
+<polyline points="1300.0,380.0 1300.0,300.0" fill="none" stroke="#e00000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1200" y="820" font-size="14" text-anchor="middle" font-weight="bold" fill="#e00000">Current in the red loop: battery + → wiper → contact 2 → lamp 2 → battery −.</text>
+<text x="30" y="925" font-size="15" text-anchor="start" font-weight="normal" fill="#000">Next pulse on COIL IN: the ESP sets GP5 LOW (coil P2 lets go, contact 2 springs open, lamp 2 off), waits 15 ms, then sets GP6 HIGH</text>
+<text x="30" y="949" font-size="15" text-anchor="start" font-weight="normal" fill="#000">(coil P3 pulls, contact 3 closes, lamp 3 on). The STEP coil fires at the same time just to make the chunk.</text>
+</svg>

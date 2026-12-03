@@ -1,0 +1,213 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="1080" viewBox="0 0 1560 1080" font-family="Segoe UI, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="30" y="44" font-size="28" text-anchor="start" font-weight="bold" fill="#000">How a uniselector outputs anything</text>
+<text x="30" y="74" font-size="18" text-anchor="start" font-weight="normal" fill="#000">It makes no power of its own. It is a switch that picks ONE path for current to take.</text>
+<text x="30" y="98" font-size="16" text-anchor="start" font-weight="normal" fill="#000">Red = current flowing. Battery + goes into the wiper, out through whichever stud it touches, through that lamp, and home to battery −.</text>
+<text x="260" y="154" font-size="20" text-anchor="middle" font-weight="bold" fill="#000">Wiper on 1</text>
+<polyline points="90.0,200.0 376.6,200.0" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="90.0,200.0 203.4,200.0" fill="none" stroke="#e00000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="90.0,340.0 90.0,368.0" fill="none" stroke="#e00000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="80.0,368.0 100.0,368.0" fill="none" stroke="#000000" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="70.0,382.0 110.0,382.0" fill="none" stroke="#000000" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="90.0,382.0 90.0,420.0" fill="none" stroke="#e00000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="116" y="374" font-size="18" text-anchor="start" font-weight="bold" fill="#000">−</text>
+<text x="116" y="392" font-size="18" text-anchor="start" font-weight="bold" fill="#000">+</text>
+<text x="62" y="386" font-size="13" text-anchor="end" font-weight="normal" fill="#000">battery</text>
+<polyline points="90.0,340.0 90.0,200.0" fill="none" stroke="#e00000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="90.0,420.0 90.0,480.0 290.0,480.0 290.0,410.0" fill="none" stroke="#e00000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="203.4,360.0 203.4,278.0" fill="none" stroke="#e00000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="203.4,242.0 203.4,200.0" fill="none" stroke="#e00000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="227.4,260.0 237.4,260.0" fill="none" stroke="#c98a00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="220.4,277.0 227.4,284.0" fill="none" stroke="#c98a00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="203.4,284.0 203.4,294.0" fill="none" stroke="#c98a00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="186.4,277.0 179.4,284.0" fill="none" stroke="#c98a00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="179.4,260.0 169.4,260.0" fill="none" stroke="#c98a00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="186.4,243.0 179.4,236.0" fill="none" stroke="#c98a00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="203.4,236.0 203.4,226.0" fill="none" stroke="#c98a00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="220.4,243.0 227.4,236.0" fill="none" stroke="#c98a00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="203.4" cy="260.0" r="18" fill="#ffd400" stroke="#e00000" stroke-width="3"/>
+<polyline points="191.4,248.0 215.4,272.0" fill="none" stroke="#e00000" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="191.4,272.0 215.4,248.0" fill="none" stroke="#e00000" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="203.4" cy="360.0" r="11" fill="#c98a00" stroke="#000" stroke-width="3"/>
+<text x="185.39745962155612" y="382.0" font-size="16" text-anchor="middle" font-weight="bold" fill="#c98a00">1</text>
+<polyline points="290.0,310.0 290.0,278.0" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="290.0,242.0 290.0,200.0" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="290.0" cy="260.0" r="18" fill="#ffffff" stroke="#000000" stroke-width="3"/>
+<polyline points="278.0,248.0 302.0,272.0" fill="none" stroke="#000000" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="278.0,272.0 302.0,248.0" fill="none" stroke="#000000" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="290.0" cy="310.0" r="11" fill="#c98a00" stroke="#000" stroke-width="3"/>
+<text x="272.0" y="332.0" font-size="16" text-anchor="middle" font-weight="bold" fill="#c98a00">2</text>
+<polyline points="376.6,360.0 376.6,278.0" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="376.6,242.0 376.6,200.0" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="376.6" cy="260.0" r="18" fill="#ffffff" stroke="#000000" stroke-width="3"/>
+<polyline points="364.6,248.0 388.6,272.0" fill="none" stroke="#000000" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="364.6,272.0 388.6,248.0" fill="none" stroke="#000000" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="376.6" cy="360.0" r="11" fill="#c98a00" stroke="#000" stroke-width="3"/>
+<text x="394.6025403784439" y="382.0" font-size="16" text-anchor="middle" font-weight="bold" fill="#c98a00">3</text>
+<polyline points="290.0,410.0 213.8,366.0" fill="none" stroke="#e00000" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="290.0" cy="410.0" r="12" fill="#ffffff" stroke="#000" stroke-width="4"/>
+<text x="310" y="436" font-size="14" text-anchor="start" font-weight="bold" fill="#e00000">wiper</text>
+<text x="770" y="154" font-size="20" text-anchor="middle" font-weight="bold" fill="#000">Wiper on 2</text>
+<polyline points="600.0,200.0 886.6,200.0" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="600.0,200.0 800.0,200.0" fill="none" stroke="#e00000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="600.0,340.0 600.0,368.0" fill="none" stroke="#e00000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="590.0,368.0 610.0,368.0" fill="none" stroke="#000000" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="580.0,382.0 620.0,382.0" fill="none" stroke="#000000" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="600.0,382.0 600.0,420.0" fill="none" stroke="#e00000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="626" y="374" font-size="18" text-anchor="start" font-weight="bold" fill="#000">−</text>
+<text x="626" y="392" font-size="18" text-anchor="start" font-weight="bold" fill="#000">+</text>
+<text x="572" y="386" font-size="13" text-anchor="end" font-weight="normal" fill="#000">battery</text>
+<polyline points="600.0,340.0 600.0,200.0" fill="none" stroke="#e00000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="600.0,420.0 600.0,480.0 800.0,480.0 800.0,410.0" fill="none" stroke="#e00000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="713.4,360.0 713.4,278.0" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="713.4,242.0 713.4,200.0" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="713.4" cy="260.0" r="18" fill="#ffffff" stroke="#000000" stroke-width="3"/>
+<polyline points="701.4,248.0 725.4,272.0" fill="none" stroke="#000000" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="701.4,272.0 725.4,248.0" fill="none" stroke="#000000" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="713.4" cy="360.0" r="11" fill="#c98a00" stroke="#000" stroke-width="3"/>
+<text x="695.3974596215561" y="382.0" font-size="16" text-anchor="middle" font-weight="bold" fill="#c98a00">1</text>
+<polyline points="800.0,310.0 800.0,278.0" fill="none" stroke="#e00000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="800.0,242.0 800.0,200.0" fill="none" stroke="#e00000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="824.0,260.0 834.0,260.0" fill="none" stroke="#c98a00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="817.0,277.0 824.0,284.0" fill="none" stroke="#c98a00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="800.0,284.0 800.0,294.0" fill="none" stroke="#c98a00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="783.0,277.0 776.0,284.0" fill="none" stroke="#c98a00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="776.0,260.0 766.0,260.0" fill="none" stroke="#c98a00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="783.0,243.0 776.0,236.0" fill="none" stroke="#c98a00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="800.0,236.0 800.0,226.0" fill="none" stroke="#c98a00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="817.0,243.0 824.0,236.0" fill="none" stroke="#c98a00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="800.0" cy="260.0" r="18" fill="#ffd400" stroke="#e00000" stroke-width="3"/>
+<polyline points="788.0,248.0 812.0,272.0" fill="none" stroke="#e00000" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="788.0,272.0 812.0,248.0" fill="none" stroke="#e00000" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="800.0" cy="310.0" r="11" fill="#c98a00" stroke="#000" stroke-width="3"/>
+<text x="782.0" y="332.0" font-size="16" text-anchor="middle" font-weight="bold" fill="#c98a00">2</text>
+<polyline points="886.6,360.0 886.6,278.0" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="886.6,242.0 886.6,200.0" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="886.6" cy="260.0" r="18" fill="#ffffff" stroke="#000000" stroke-width="3"/>
+<polyline points="874.6,248.0 898.6,272.0" fill="none" stroke="#000000" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="874.6,272.0 898.6,248.0" fill="none" stroke="#000000" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="886.6" cy="360.0" r="11" fill="#c98a00" stroke="#000" stroke-width="3"/>
+<text x="904.6025403784439" y="382.0" font-size="16" text-anchor="middle" font-weight="bold" fill="#c98a00">3</text>
+<polyline points="800.0,410.0 800.0,322.0" fill="none" stroke="#e00000" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="800.0" cy="410.0" r="12" fill="#ffffff" stroke="#000" stroke-width="4"/>
+<text x="820" y="436" font-size="14" text-anchor="start" font-weight="bold" fill="#e00000">wiper</text>
+<text x="1280" y="154" font-size="20" text-anchor="middle" font-weight="bold" fill="#000">Wiper on 3</text>
+<polyline points="1110.0,200.0 1396.6,200.0" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1110.0,200.0 1396.6,200.0" fill="none" stroke="#e00000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1110.0,340.0 1110.0,368.0" fill="none" stroke="#e00000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1100.0,368.0 1120.0,368.0" fill="none" stroke="#000000" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1090.0,382.0 1130.0,382.0" fill="none" stroke="#000000" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1110.0,382.0 1110.0,420.0" fill="none" stroke="#e00000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1136" y="374" font-size="18" text-anchor="start" font-weight="bold" fill="#000">−</text>
+<text x="1136" y="392" font-size="18" text-anchor="start" font-weight="bold" fill="#000">+</text>
+<text x="1082" y="386" font-size="13" text-anchor="end" font-weight="normal" fill="#000">battery</text>
+<polyline points="1110.0,340.0 1110.0,200.0" fill="none" stroke="#e00000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1110.0,420.0 1110.0,480.0 1310.0,480.0 1310.0,410.0" fill="none" stroke="#e00000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1223.4,360.0 1223.4,278.0" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1223.4,242.0 1223.4,200.0" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1223.4" cy="260.0" r="18" fill="#ffffff" stroke="#000000" stroke-width="3"/>
+<polyline points="1211.4,248.0 1235.4,272.0" fill="none" stroke="#000000" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1211.4,272.0 1235.4,248.0" fill="none" stroke="#000000" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1223.4" cy="360.0" r="11" fill="#c98a00" stroke="#000" stroke-width="3"/>
+<text x="1205.3974596215562" y="382.0" font-size="16" text-anchor="middle" font-weight="bold" fill="#c98a00">1</text>
+<polyline points="1310.0,310.0 1310.0,278.0" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1310.0,242.0 1310.0,200.0" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1310.0" cy="260.0" r="18" fill="#ffffff" stroke="#000000" stroke-width="3"/>
+<polyline points="1298.0,248.0 1322.0,272.0" fill="none" stroke="#000000" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1298.0,272.0 1322.0,248.0" fill="none" stroke="#000000" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1310.0" cy="310.0" r="11" fill="#c98a00" stroke="#000" stroke-width="3"/>
+<text x="1292.0" y="332.0" font-size="16" text-anchor="middle" font-weight="bold" fill="#c98a00">2</text>
+<polyline points="1396.6,360.0 1396.6,278.0" fill="none" stroke="#e00000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1396.6,242.0 1396.6,200.0" fill="none" stroke="#e00000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1420.6,260.0 1430.6,260.0" fill="none" stroke="#c98a00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1413.6,277.0 1420.6,284.0" fill="none" stroke="#c98a00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1396.6,284.0 1396.6,294.0" fill="none" stroke="#c98a00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1379.6,277.0 1372.6,284.0" fill="none" stroke="#c98a00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1372.6,260.0 1362.6,260.0" fill="none" stroke="#c98a00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1379.6,243.0 1372.6,236.0" fill="none" stroke="#c98a00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1396.6,236.0 1396.6,226.0" fill="none" stroke="#c98a00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1413.6,243.0 1420.6,236.0" fill="none" stroke="#c98a00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1396.6" cy="260.0" r="18" fill="#ffd400" stroke="#e00000" stroke-width="3"/>
+<polyline points="1384.6,248.0 1408.6,272.0" fill="none" stroke="#e00000" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1384.6,272.0 1408.6,248.0" fill="none" stroke="#e00000" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1396.6" cy="360.0" r="11" fill="#c98a00" stroke="#000" stroke-width="3"/>
+<text x="1414.6025403784438" y="382.0" font-size="16" text-anchor="middle" font-weight="bold" fill="#c98a00">3</text>
+<polyline points="1310.0,410.0 1386.2,366.0" fill="none" stroke="#e00000" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1310.0" cy="410.0" r="12" fill="#ffffff" stroke="#000" stroke-width="4"/>
+<text x="1330" y="436" font-size="14" text-anchor="start" font-weight="bold" fill="#e00000">wiper</text>
+<text x="30" y="530" font-size="17" text-anchor="start" font-weight="bold" fill="#000">Step 1 → 2: the wiper leaves stud 1 (lamp 1 goes OFF) and lands on stud 2 (lamp 2 goes ON). One move does both.</text>
+<text x="30" y="600" font-size="20" text-anchor="start" font-weight="bold" fill="#000">The same thing with relays (what we are building)</text>
+<text x="30" y="624" font-size="15" text-anchor="start" font-weight="normal" fill="#000">Each relay contact is one brass stud. The ESP closes exactly one at a time.</text>
+<polyline points="110.0,790.0 110.0,818.0" fill="none" stroke="#e00000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="100.0,818.0 120.0,818.0" fill="none" stroke="#000000" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="90.0,832.0 130.0,832.0" fill="none" stroke="#000000" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="110.0,832.0 110.0,870.0" fill="none" stroke="#e00000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="136" y="824" font-size="18" text-anchor="start" font-weight="bold" fill="#000">−</text>
+<text x="136" y="842" font-size="18" text-anchor="start" font-weight="bold" fill="#000">+</text>
+<text x="82" y="836" font-size="13" text-anchor="end" font-weight="normal" fill="#000">battery</text>
+<polyline points="110.0,790.0 110.0,670.0 550.0,670.0" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="110.0,790.0 110.0,670.0 440.0,670.0" fill="none" stroke="#e00000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="110.0,870.0 110.0,980.0 190.0,980.0 190.0,750.0" fill="none" stroke="#e00000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="180" y="740" font-size="14" text-anchor="end" font-weight="bold" fill="#e00000">WIPER</text>
+<circle cx="190.0" cy="770.0" r="5" fill="#e00000" stroke="#000" stroke-width="3"/>
+<polyline points="190.0,770.0 230.0,770.0" fill="none" stroke="#e00000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="230.0" cy="770.0" r="4" fill="#000" stroke="#000" stroke-width="3"/>
+<polyline points="230.0,770.0 282.0,748.0" fill="none" stroke="#000000" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="290.0" cy="770.0" r="4" fill="#000" stroke="#000" stroke-width="3"/>
+<polyline points="290.0,770.0 330.0,770.0 330.0,808.0" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="330.0" cy="790.0" r="18" fill="#ffffff" stroke="#000000" stroke-width="3"/>
+<polyline points="318.0,778.0 342.0,802.0" fill="none" stroke="#000000" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="318.0,802.0 342.0,778.0" fill="none" stroke="#000000" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="354" y="795" font-size="14" text-anchor="start" font-weight="bold" fill="#000">L1</text>
+<polyline points="330.0,772.0 330.0,670.0" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="260" y="796" font-size="13" text-anchor="middle" font-weight="bold" fill="#000000">relay P1 off</text>
+<circle cx="190.0" cy="850.0" r="5" fill="#e00000" stroke="#000" stroke-width="3"/>
+<polyline points="190.0,850.0 230.0,850.0" fill="none" stroke="#e00000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="230.0" cy="850.0" r="4" fill="#000" stroke="#000" stroke-width="3"/>
+<polyline points="230.0,850.0 290.0,850.0" fill="none" stroke="#e00000" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="290.0" cy="850.0" r="4" fill="#000" stroke="#000" stroke-width="3"/>
+<polyline points="290.0,850.0 440.0,850.0 440.0,808.0" fill="none" stroke="#e00000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="464.0,790.0 474.0,790.0" fill="none" stroke="#c98a00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="457.0,807.0 464.0,814.0" fill="none" stroke="#c98a00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="440.0,814.0 440.0,824.0" fill="none" stroke="#c98a00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="423.0,807.0 416.0,814.0" fill="none" stroke="#c98a00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="416.0,790.0 406.0,790.0" fill="none" stroke="#c98a00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="423.0,773.0 416.0,766.0" fill="none" stroke="#c98a00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="440.0,766.0 440.0,756.0" fill="none" stroke="#c98a00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="457.0,773.0 464.0,766.0" fill="none" stroke="#c98a00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="440.0" cy="790.0" r="18" fill="#ffd400" stroke="#e00000" stroke-width="3"/>
+<polyline points="428.0,778.0 452.0,802.0" fill="none" stroke="#e00000" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="428.0,802.0 452.0,778.0" fill="none" stroke="#e00000" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="480" y="795" font-size="14" text-anchor="start" font-weight="bold" fill="#000">L2</text>
+<polyline points="440.0,772.0 440.0,670.0" fill="none" stroke="#e00000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="260" y="876" font-size="13" text-anchor="middle" font-weight="bold" fill="#e00000">relay P2 ON</text>
+<circle cx="190.0" cy="930.0" r="5" fill="#e00000" stroke="#000" stroke-width="3"/>
+<polyline points="190.0,930.0 230.0,930.0" fill="none" stroke="#e00000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="230.0" cy="930.0" r="4" fill="#000" stroke="#000" stroke-width="3"/>
+<polyline points="230.0,930.0 282.0,908.0" fill="none" stroke="#000000" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="290.0" cy="930.0" r="4" fill="#000" stroke="#000" stroke-width="3"/>
+<polyline points="290.0,930.0 550.0,930.0 550.0,808.0" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="550.0" cy="790.0" r="18" fill="#ffffff" stroke="#000000" stroke-width="3"/>
+<polyline points="538.0,778.0 562.0,802.0" fill="none" stroke="#000000" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="538.0,802.0 562.0,778.0" fill="none" stroke="#000000" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="574" y="795" font-size="14" text-anchor="start" font-weight="bold" fill="#000">L3</text>
+<polyline points="550.0,772.0 550.0,670.0" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="260" y="956" font-size="13" text-anchor="middle" font-weight="bold" fill="#000000">relay P3 off</text>
+<polyline points="190.0,750.0 190.0,930.0" fill="none" stroke="#e00000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="860" y="600" font-size="20" text-anchor="start" font-weight="bold" fill="#000">So is it switching on/off, or closing a circuit?</text>
+<text x="860" y="640" font-size="16" text-anchor="start" font-weight="normal" fill="#000">Same thing. Closing a circuit IS switching something on.</text>
+<text x="860" y="666" font-size="16" text-anchor="start" font-weight="normal" fill="#000">Every step closes one circuit and opens the last one.</text>
+<text x="860" y="692" font-size="16" text-anchor="start" font-weight="normal" fill="#000"></text>
+<text x="860" y="718" font-size="16" text-anchor="start" font-weight="normal" fill="#000">What comes out of a stud is whatever you feed the wiper:</text>
+<text x="860" y="744" font-size="16" text-anchor="start" font-weight="normal" fill="#000">  • 12 V in → 12 V on the chosen stud → lamp, motor, buzzer</text>
+<text x="860" y="770" font-size="16" text-anchor="start" font-weight="normal" fill="#000">  • ground in → a &quot;press&quot; on another machine&#x27;s input</text>
+<text x="860" y="796" font-size="16" text-anchor="start" font-weight="normal" fill="#000">  • audio in → that sound goes to the chosen speaker</text>
+<text x="860" y="822" font-size="16" text-anchor="start" font-weight="normal" fill="#000">  • nothing in → nothing out</text>
+<text x="860" y="848" font-size="16" text-anchor="start" font-weight="normal" fill="#000"></text>
+<text x="860" y="874" font-size="16" text-anchor="start" font-weight="normal" fill="#000">Old telephone exchange: your phone line went into the wiper,</text>
+<text x="860" y="900" font-size="16" text-anchor="start" font-weight="normal" fill="#000">and the 25 studs were 25 other lines. Stepping picked who</text>
+<text x="860" y="926" font-size="16" text-anchor="start" font-weight="normal" fill="#000">you were connected to. Voice went both ways through it.</text>
+<text x="860" y="952" font-size="16" text-anchor="start" font-weight="normal" fill="#000"></text>
+<text x="860" y="978" font-size="16" text-anchor="start" font-weight="normal" fill="#000">Several levels = several wipers on one shaft, so one step</text>
+<text x="860" y="1004" font-size="16" text-anchor="start" font-weight="normal" fill="#000">switches several separate circuits at once.</text>
+</svg>

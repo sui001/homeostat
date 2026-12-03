@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1180" viewBox="0 0 1600 1180" font-family="Segoe UI, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="30" y="44" font-size="26" text-anchor="start" font-weight="bold" fill="#000">Ashby box, 144 hidden states, no microcontroller</text>
+<text x="30" y="72" font-size="16" text-anchor="start" font-weight="normal" fill="#000">Each switch fires a 4-step and a 3-step relay together. They only line up again every 12 flicks, so 12 × 12 = 144 hidden states.</text>
+<rect x="40" y="150" width="150" height="120" rx="10" fill="#f3ecff" stroke="#7a1fd6" stroke-width="3"/>
+<text x="115" y="192" font-size="18" text-anchor="middle" font-weight="bold" fill="#7a1fd6">12 V AC</text>
+<text x="115" y="214" font-size="13" text-anchor="middle" font-weight="normal" fill="#7a1fd6">plug pack, 2 A</text>
+<circle cx="190" cy="180" r="5" fill="#7a1fd6" stroke="#7a1fd6" stroke-width="2.5"/>
+<circle cx="190" cy="250" r="5" fill="#7a1fd6" stroke="#7a1fd6" stroke-width="2.5"/>
+<text x="115" y="292" font-size="12" text-anchor="middle" font-weight="bold" fill="#7a1fd6">lower terminal = AC return</text>
+<rect x="560" y="130" width="230" height="170" rx="12" fill="#f3ecff" stroke="#7a1fd6" stroke-width="3"/>
+<text x="680" y="164" font-size="20" text-anchor="middle" font-weight="bold" fill="#7a1fd6">X4</text>
+<text x="680" y="186" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">Finder 26.08.8.012 (4 steps)</text>
+<circle cx="560" cy="175" r="6" fill="#ffffff" stroke="#7a1fd6" stroke-width="2.5"/>
+<text x="574" y="180" font-size="14" text-anchor="start" font-weight="bold" fill="#7a1fd6">A1</text>
+<circle cx="560" cy="255" r="6" fill="#ffffff" stroke="#7a1fd6" stroke-width="2.5"/>
+<text x="574" y="260" font-size="14" text-anchor="start" font-weight="bold" fill="#7a1fd6">A2</text>
+<circle cx="790" cy="205" r="6" fill="#ffffff" stroke="#008a00" stroke-width="2.5"/>
+<text x="776" y="210" font-size="14" text-anchor="end" font-weight="bold" fill="#008a00">1–2</text>
+<circle cx="790" cy="255" r="6" fill="#ffffff" stroke="#008a00" stroke-width="2.5"/>
+<text x="776" y="260" font-size="14" text-anchor="end" font-weight="bold" fill="#008a00">3–4</text>
+<rect x="560" y="330" width="230" height="170" rx="12" fill="#f3ecff" stroke="#7a1fd6" stroke-width="3"/>
+<text x="680" y="364" font-size="20" text-anchor="middle" font-weight="bold" fill="#7a1fd6">X3</text>
+<text x="680" y="386" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">Finder 26.06.8.012 (3 steps)</text>
+<circle cx="560" cy="375" r="6" fill="#ffffff" stroke="#7a1fd6" stroke-width="2.5"/>
+<text x="574" y="380" font-size="14" text-anchor="start" font-weight="bold" fill="#7a1fd6">A1</text>
+<circle cx="560" cy="455" r="6" fill="#ffffff" stroke="#7a1fd6" stroke-width="2.5"/>
+<text x="574" y="460" font-size="14" text-anchor="start" font-weight="bold" fill="#7a1fd6">A2</text>
+<circle cx="790" cy="405" r="6" fill="#ffffff" stroke="#008a00" stroke-width="2.5"/>
+<text x="776" y="410" font-size="14" text-anchor="end" font-weight="bold" fill="#008a00">1–2</text>
+<circle cx="790" cy="455" r="6" fill="#ffffff" stroke="#008a00" stroke-width="2.5"/>
+<text x="776" y="460" font-size="14" text-anchor="end" font-weight="bold" fill="#008a00">3–4</text>
+<rect x="560" y="590" width="230" height="170" rx="12" fill="#f3ecff" stroke="#7a1fd6" stroke-width="3"/>
+<text x="680" y="624" font-size="20" text-anchor="middle" font-weight="bold" fill="#7a1fd6">Y4</text>
+<text x="680" y="646" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">Finder 26.08.8.012 (4 steps)</text>
+<circle cx="560" cy="635" r="6" fill="#ffffff" stroke="#7a1fd6" stroke-width="2.5"/>
+<text x="574" y="640" font-size="14" text-anchor="start" font-weight="bold" fill="#7a1fd6">A1</text>
+<circle cx="560" cy="715" r="6" fill="#ffffff" stroke="#7a1fd6" stroke-width="2.5"/>
+<text x="574" y="720" font-size="14" text-anchor="start" font-weight="bold" fill="#7a1fd6">A2</text>
+<circle cx="790" cy="665" r="6" fill="#ffffff" stroke="#008a00" stroke-width="2.5"/>
+<text x="776" y="670" font-size="14" text-anchor="end" font-weight="bold" fill="#008a00">1–2</text>
+<circle cx="790" cy="715" r="6" fill="#ffffff" stroke="#008a00" stroke-width="2.5"/>
+<text x="776" y="720" font-size="14" text-anchor="end" font-weight="bold" fill="#008a00">3–4</text>
+<rect x="560" y="790" width="230" height="170" rx="12" fill="#f3ecff" stroke="#7a1fd6" stroke-width="3"/>
+<text x="680" y="824" font-size="20" text-anchor="middle" font-weight="bold" fill="#7a1fd6">Y3</text>
+<text x="680" y="846" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">Finder 26.06.8.012 (3 steps)</text>
+<circle cx="560" cy="835" r="6" fill="#ffffff" stroke="#7a1fd6" stroke-width="2.5"/>
+<text x="574" y="840" font-size="14" text-anchor="start" font-weight="bold" fill="#7a1fd6">A1</text>
+<circle cx="560" cy="915" r="6" fill="#ffffff" stroke="#7a1fd6" stroke-width="2.5"/>
+<text x="574" y="920" font-size="14" text-anchor="start" font-weight="bold" fill="#7a1fd6">A2</text>
+<circle cx="790" cy="865" r="6" fill="#ffffff" stroke="#008a00" stroke-width="2.5"/>
+<text x="776" y="870" font-size="14" text-anchor="end" font-weight="bold" fill="#008a00">1–2</text>
+<circle cx="790" cy="915" r="6" fill="#ffffff" stroke="#008a00" stroke-width="2.5"/>
+<text x="776" y="920" font-size="14" text-anchor="end" font-weight="bold" fill="#008a00">3–4</text>
+<polyline points="190,180 240,180 240,760" fill="none" stroke="#7a1fd6" stroke-width="3.5" stroke-linejoin="round"/>
+<polyline points="240,300 280,300" fill="none" stroke="#7a1fd6" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="240" cy="300" r="4" fill="#7a1fd6" stroke="#7a1fd6" stroke-width="2.5"/>
+<circle cx="280" cy="300" r="5" fill="#000" stroke="#000" stroke-width="2.5"/>
+<circle cx="350" cy="300" r="5" fill="#000" stroke="#000" stroke-width="2.5"/>
+<line x1="280" y1="300" x2="342" y2="278" stroke="#000" stroke-width="3.5"/>
+<text x="315" y="266" font-size="15" text-anchor="middle" font-weight="bold" fill="#000">switch 1</text>
+<text x="315" y="324" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">spring-return</text>
+<polyline points="350,300 410,300" fill="none" stroke="#7a1fd6" stroke-width="3.5" stroke-linejoin="round"/>
+<polyline points="410,175 410,375" fill="none" stroke="#7a1fd6" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="410" cy="300" r="4" fill="#7a1fd6" stroke="#7a1fd6" stroke-width="2.5"/>
+<polyline points="410,175 560,175" fill="none" stroke="#7a1fd6" stroke-width="3.5" stroke-linejoin="round"/>
+<polyline points="410,375 560,375" fill="none" stroke="#7a1fd6" stroke-width="3.5" stroke-linejoin="round"/>
+<polyline points="240,760 280,760" fill="none" stroke="#7a1fd6" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="280" cy="760" r="5" fill="#000" stroke="#000" stroke-width="2.5"/>
+<circle cx="350" cy="760" r="5" fill="#000" stroke="#000" stroke-width="2.5"/>
+<line x1="280" y1="760" x2="342" y2="738" stroke="#000" stroke-width="3.5"/>
+<text x="315" y="726" font-size="15" text-anchor="middle" font-weight="bold" fill="#000">switch 2</text>
+<text x="315" y="784" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">spring-return</text>
+<polyline points="350,760 410,760" fill="none" stroke="#7a1fd6" stroke-width="3.5" stroke-linejoin="round"/>
+<polyline points="410,635 410,835" fill="none" stroke="#7a1fd6" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="410" cy="760" r="4" fill="#7a1fd6" stroke="#7a1fd6" stroke-width="2.5"/>
+<polyline points="410,635 560,635" fill="none" stroke="#7a1fd6" stroke-width="3.5" stroke-linejoin="round"/>
+<polyline points="410,835 560,835" fill="none" stroke="#7a1fd6" stroke-width="3.5" stroke-linejoin="round"/>
+<polyline points="560,255 530,255" fill="none" stroke="#7a1fd6" stroke-width="3" stroke-linejoin="round"/>
+<rect x="432" y="243" width="98" height="24" rx="4" fill="#ffffff" stroke="#7a1fd6" stroke-width="2.5"/>
+<text x="481" y="260" font-size="12" text-anchor="middle" font-weight="bold" fill="#7a1fd6">AC return</text>
+<polyline points="560,455 530,455" fill="none" stroke="#7a1fd6" stroke-width="3" stroke-linejoin="round"/>
+<rect x="432" y="443" width="98" height="24" rx="4" fill="#ffffff" stroke="#7a1fd6" stroke-width="2.5"/>
+<text x="481" y="460" font-size="12" text-anchor="middle" font-weight="bold" fill="#7a1fd6">AC return</text>
+<polyline points="560,715 530,715" fill="none" stroke="#7a1fd6" stroke-width="3" stroke-linejoin="round"/>
+<rect x="432" y="703" width="98" height="24" rx="4" fill="#ffffff" stroke="#7a1fd6" stroke-width="2.5"/>
+<text x="481" y="720" font-size="12" text-anchor="middle" font-weight="bold" fill="#7a1fd6">AC return</text>
+<polyline points="560,915 530,915" fill="none" stroke="#7a1fd6" stroke-width="3" stroke-linejoin="round"/>
+<rect x="432" y="903" width="98" height="24" rx="4" fill="#ffffff" stroke="#7a1fd6" stroke-width="2.5"/>
+<text x="481" y="920" font-size="12" text-anchor="middle" font-weight="bold" fill="#7a1fd6">AC return</text>
+<text x="60" y="400" font-size="14" text-anchor="start" font-weight="bold" fill="#7a1fd6">Switch 1 fires X4 and X3</text>
+<text x="60" y="420" font-size="14" text-anchor="start" font-weight="normal" fill="#7a1fd6">at the same time.</text>
+<text x="60" y="860" font-size="14" text-anchor="start" font-weight="bold" fill="#7a1fd6">Switch 2 fires Y4 and Y3</text>
+<text x="60" y="880" font-size="14" text-anchor="start" font-weight="normal" fill="#7a1fd6">at the same time.</text>
+<rect x="880" y="120" width="690" height="720" rx="12" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+<text x="900" y="152" font-size="18" text-anchor="start" font-weight="bold" fill="#000">LED wiring, ladder style</text>
+<text x="900" y="174" font-size="13" text-anchor="start" font-weight="normal" fill="#000">Each green box is one relay contact: wire its two terminals in that spot.</text>
+<polyline points="930,210 930,640" fill="none" stroke="#e00000" stroke-width="4" stroke-linejoin="round"/>
+<rect x="904" y="190" width="52" height="22" rx="4" fill="#ffffff" stroke="#e00000" stroke-width="2.5"/>
+<text x="930" y="206" font-size="13" text-anchor="middle" font-weight="bold" fill="#e00000">5V</text>
+<text x="896" y="206" font-size="12" text-anchor="start" font-weight="bold" fill="#000"></text>
+<polyline points="930,260 970,260" fill="none" stroke="#e00000" stroke-width="3" stroke-linejoin="round"/>
+<rect x="970" y="243" width="80" height="34" rx="6" fill="#eafbe9" stroke="#008a00" stroke-width="2.5"/>
+<text x="1010" y="265" font-size="14" text-anchor="middle" font-weight="bold" fill="#008a00">X4 1–2</text>
+<polyline points="1050,260 1090,260" fill="none" stroke="#008a00" stroke-width="3" stroke-linejoin="round"/>
+<rect x="1090" y="243" width="80" height="34" rx="6" fill="#eafbe9" stroke="#008a00" stroke-width="2.5"/>
+<text x="1130" y="265" font-size="14" text-anchor="middle" font-weight="bold" fill="#008a00">Y4 1–2</text>
+<polyline points="1170,260 1210,260" fill="none" stroke="#008a00" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="930,340 970,340" fill="none" stroke="#e00000" stroke-width="3" stroke-linejoin="round"/>
+<rect x="970" y="323" width="80" height="34" rx="6" fill="#eafbe9" stroke="#008a00" stroke-width="2.5"/>
+<text x="1010" y="345" font-size="14" text-anchor="middle" font-weight="bold" fill="#008a00">X3 1–2</text>
+<polyline points="1050,340 1090,340" fill="none" stroke="#008a00" stroke-width="3" stroke-linejoin="round"/>
+<rect x="1090" y="323" width="80" height="34" rx="6" fill="#eafbe9" stroke="#008a00" stroke-width="2.5"/>
+<text x="1130" y="345" font-size="14" text-anchor="middle" font-weight="bold" fill="#008a00">X3 3–4</text>
+<polyline points="1170,340 1210,340" fill="none" stroke="#008a00" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="930" cy="260" r="4" fill="#e00000" stroke="#e00000" stroke-width="2.5"/>
+<circle cx="930" cy="340" r="4" fill="#e00000" stroke="#e00000" stroke-width="2.5"/>
+<polyline points="1210,260 1210,340" fill="none" stroke="#008a00" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="1210" cy="300" r="4" fill="#008a00" stroke="#008a00" stroke-width="2.5"/>
+<polyline points="1210,300 1250,300" fill="none" stroke="#008a00" stroke-width="3" stroke-linejoin="round"/>
+<rect x="1250" y="291" width="46" height="18" rx="2" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
+<text x="1273" y="284" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">220 Ω</text>
+<polyline points="1296,300 1330,300" fill="none" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="1330,286 1330,314 1352,300" fill="#ffd400" stroke="#000" stroke-width="2.5"/>
+<polyline points="1353,286 1353,314" fill="none" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1353,300 1380,300 1380,310" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1380,310 1380,320" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1368,320 1392,320" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1373,325 1387,325" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1377,330 1383,330" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
+<text x="1341" y="336" font-size="16" text-anchor="middle" font-weight="bold" fill="#000">LED 1</text>
+<text x="960" y="400" font-size="14" text-anchor="start" font-weight="bold" fill="#008a00">LED 1 = (X4 1–2 and Y4 1–2) or (X3 1–2 and X3 3–4)</text>
+<polyline points="930,480 970,480" fill="none" stroke="#e00000" stroke-width="3" stroke-linejoin="round"/>
+<rect x="970" y="463" width="80" height="34" rx="6" fill="#eafbe9" stroke="#008a00" stroke-width="2.5"/>
+<text x="1010" y="485" font-size="14" text-anchor="middle" font-weight="bold" fill="#008a00">X4 3–4</text>
+<polyline points="1050,480 1090,480" fill="none" stroke="#008a00" stroke-width="3" stroke-linejoin="round"/>
+<rect x="1090" y="463" width="80" height="34" rx="6" fill="#eafbe9" stroke="#008a00" stroke-width="2.5"/>
+<text x="1130" y="485" font-size="14" text-anchor="middle" font-weight="bold" fill="#008a00">Y4 3–4</text>
+<polyline points="1170,480 1210,480" fill="none" stroke="#008a00" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="930,560 970,560" fill="none" stroke="#e00000" stroke-width="3" stroke-linejoin="round"/>
+<rect x="970" y="543" width="80" height="34" rx="6" fill="#eafbe9" stroke="#008a00" stroke-width="2.5"/>
+<text x="1010" y="565" font-size="14" text-anchor="middle" font-weight="bold" fill="#008a00">Y3 1–2</text>
+<polyline points="1050,560 1090,560" fill="none" stroke="#008a00" stroke-width="3" stroke-linejoin="round"/>
+<rect x="1090" y="543" width="80" height="34" rx="6" fill="#eafbe9" stroke="#008a00" stroke-width="2.5"/>
+<text x="1130" y="565" font-size="14" text-anchor="middle" font-weight="bold" fill="#008a00">Y3 3–4</text>
+<polyline points="1170,560 1210,560" fill="none" stroke="#008a00" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="930" cy="480" r="4" fill="#e00000" stroke="#e00000" stroke-width="2.5"/>
+<circle cx="930" cy="560" r="4" fill="#e00000" stroke="#e00000" stroke-width="2.5"/>
+<polyline points="1210,480 1210,560" fill="none" stroke="#008a00" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="1210" cy="520" r="4" fill="#008a00" stroke="#008a00" stroke-width="2.5"/>
+<polyline points="1210,520 1250,520" fill="none" stroke="#008a00" stroke-width="3" stroke-linejoin="round"/>
+<rect x="1250" y="511" width="46" height="18" rx="2" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
+<text x="1273" y="504" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">220 Ω</text>
+<polyline points="1296,520 1330,520" fill="none" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="1330,506 1330,534 1352,520" fill="#ffd400" stroke="#000" stroke-width="2.5"/>
+<polyline points="1353,506 1353,534" fill="none" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1353,520 1380,520 1380,530" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1380,530 1380,540" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1368,540 1392,540" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1373,545 1387,545" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1377,550 1383,550" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
+<text x="1341" y="556" font-size="16" text-anchor="middle" font-weight="bold" fill="#000">LED 2</text>
+<text x="960" y="620" font-size="14" text-anchor="start" font-weight="bold" fill="#008a00">LED 2 = (X4 3–4 and Y4 3–4) or (Y3 1–2 and Y3 3–4)</text>
+<text x="900" y="670" font-size="13" text-anchor="start" font-weight="normal" fill="#000">Boxes in a row are in series: both must be closed.</text>
+<text x="900" y="690" font-size="13" text-anchor="start" font-weight="normal" fill="#000">The two rows of a rung are in parallel: either one lights it.</text>
+<text x="900" y="710" font-size="13" text-anchor="start" font-weight="normal" fill="#000">Top rows tie the two switches together; bottom rows close when that 3-step relay is on step 3.</text>
+<text x="900" y="750" font-size="14" text-anchor="start" font-weight="bold" fill="#000">Across all 144 states:</text>
+<text x="900" y="772" font-size="14" text-anchor="start" font-weight="normal" fill="#000">56 dark,  34 LED 1 only,  34 LED 2 only,  20 both.</text>
+<text x="900" y="804" font-size="13" text-anchor="start" font-weight="normal" fill="#000">Either switch on its own changes the lamps in 100 of the 144 states.</text>
+<text x="30" y="1080" font-size="14" text-anchor="start" font-weight="normal" fill="#000">Purple = 12 V AC coils. Every &quot;AC return&quot; goes back to the plug pack&#x27;s second terminal. Red and green = the 5 V USB charger side; all GND to its −.</text>
+<text x="30" y="1106" font-size="14" text-anchor="start" font-weight="normal" fill="#000">Sequences from the Finder datasheet: 26.08  1 none, 2 (1–2), 3 none, 4 (3–4).   26.06  1 none, 2 (3–4), 3 both.  Confirm on the test board.</text>
+<text x="30" y="1132" font-size="14" text-anchor="start" font-weight="normal" fill="#000">To reset: flick each switch until all four relays read step 1 (use the meter, or mark the relays). Re-scramble any time by swapping which contacts sit in which box.</text>
+</svg>

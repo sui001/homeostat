@@ -1,0 +1,281 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1080" viewBox="0 0 1600 1080" font-family="Segoe UI, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="30" y="44" font-size="28" text-anchor="start" font-weight="bold" fill="#000">Combining step relays: two ways to think about it</text>
+<text x="30" y="74" font-size="16" text-anchor="start" font-weight="normal" fill="#000">Each 26.08 is a little dial: a pulse turns it one step, 1 → 2 → 3 → 4 → 1, and it stays put with no power. Its two contacts open and close as it turns.</text>
+<text x="30" y="98" font-size="15" text-anchor="start" font-weight="normal" fill="#000">26.08 contacts per step (datasheet):  1 none,  2 c1,  3 none,  4 c2.   c1 = terminals 1–2,  c2 = 3–4.</text>
+<rect x="20" y="120" width="770" height="900" rx="14" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+<text x="40" y="158" font-size="22" text-anchor="start" font-weight="bold" fill="#000">1. Cascade: an odometer</text>
+<rect x="60" y="250" width="90" height="40" rx="8" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
+<text x="105" y="275" font-size="14" text-anchor="middle" font-weight="bold" fill="#000">input</text>
+<circle cx="300.0" cy="270.0" r="52" fill="#f3ecff" stroke="#7a1fd6" stroke-width="3"/>
+<circle cx="300.0" cy="234.0" r="10" fill="#ffffff" stroke="#000" stroke-width="2"/>
+<text x="300.0" y="238.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">1</text>
+<circle cx="336.0" cy="270.0" r="10" fill="#ffffff" stroke="#000" stroke-width="2"/>
+<text x="336.0" y="274.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">2</text>
+<circle cx="300.0" cy="306.0" r="10" fill="#ffffff" stroke="#000" stroke-width="2"/>
+<text x="300.0" y="310.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">3</text>
+<circle cx="264.0" cy="270.0" r="10" fill="#ffd400" stroke="#000" stroke-width="2"/>
+<text x="264.0" y="274.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">4</text>
+<polyline points="300.0,270.0 278.0,270.0" fill="none" stroke="#000" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="300.0" cy="270.0" r="5" fill="#000" stroke="#000" stroke-width="1"/>
+<text x="300" y="346" font-size="15" text-anchor="middle" font-weight="bold" fill="#7a1fd6">dial A</text>
+<circle cx="560.0" cy="270.0" r="52" fill="#f3ecff" stroke="#7a1fd6" stroke-width="3"/>
+<circle cx="560.0" cy="234.0" r="10" fill="#ffffff" stroke="#000" stroke-width="2"/>
+<text x="560.0" y="238.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">1</text>
+<circle cx="596.0" cy="270.0" r="10" fill="#ffd400" stroke="#000" stroke-width="2"/>
+<text x="596.0" y="274.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">2</text>
+<circle cx="560.0" cy="306.0" r="10" fill="#ffffff" stroke="#000" stroke-width="2"/>
+<text x="560.0" y="310.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">3</text>
+<circle cx="524.0" cy="270.0" r="10" fill="#ffffff" stroke="#000" stroke-width="2"/>
+<text x="524.0" y="274.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">4</text>
+<polyline points="560.0,270.0 582.0,270.0" fill="none" stroke="#000" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="560.0" cy="270.0" r="5" fill="#000" stroke="#000" stroke-width="1"/>
+<text x="560" y="346" font-size="15" text-anchor="middle" font-weight="bold" fill="#7a1fd6">dial B</text>
+<polyline points="150.0,270.0 240.0,270.0" fill="none" stroke="#7a1fd6" stroke-width="3.5" stroke-linejoin="round"/>
+<polygon points="240,270 227.1,275.5 227.1,264.5" fill="#7a1fd6"/>
+<text x="195" y="255" font-size="13" text-anchor="middle" font-weight="bold" fill="#7a1fd6">every</text>
+<text x="195" y="296" font-size="13" text-anchor="middle" font-weight="bold" fill="#7a1fd6">pulse</text>
+<polyline points="360.0,270.0 500.0,270.0" fill="none" stroke="#7a1fd6" stroke-width="3.5" stroke-linejoin="round" stroke-dasharray="9 6"/>
+<polygon points="500,270 487.1,275.5 487.1,264.5" fill="#7a1fd6"/>
+<text x="430" y="245" font-size="14" text-anchor="middle" font-weight="bold" fill="#7a1fd6">carry</text>
+<text x="430" y="300" font-size="12" text-anchor="middle" font-weight="normal" fill="#7a1fd6">only when A</text>
+<text x="430" y="316" font-size="12" text-anchor="middle" font-weight="normal" fill="#7a1fd6">is on step 4</text>
+<text x="300" y="375" font-size="12" text-anchor="middle" font-weight="bold" fill="#e00000">uses A&#x27;s c2 (closed only on step 4)</text>
+<text x="560" y="375" font-size="12" text-anchor="middle" font-weight="bold" fill="#008a00">B&#x27;s contacts → the LEDs</text>
+<text x="40" y="430" font-size="16" text-anchor="start" font-weight="bold" fill="#000">What happens, pulse by pulse:</text>
+<text x="40" y="470" font-size="13" text-anchor="start" font-weight="bold" fill="#000">pulse</text>
+<text x="40" y="505" font-size="13" text-anchor="start" font-weight="bold" fill="#7a1fd6">dial A</text>
+<text x="40" y="540" font-size="13" text-anchor="start" font-weight="bold" fill="#7a1fd6">dial B</text>
+<text x="40" y="580" font-size="13" text-anchor="start" font-weight="bold" fill="#000">LED 1</text>
+<text x="40" y="620" font-size="13" text-anchor="start" font-weight="bold" fill="#000">LED 2</text>
+<text x="150" y="470" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">1</text>
+<text x="150" y="505" font-size="15" text-anchor="middle" font-weight="bold" fill="#7a1fd6">1</text>
+<text x="150" y="540" font-size="15" text-anchor="middle" font-weight="bold" fill="#7a1fd6">1</text>
+<circle cx="150.0" cy="575.0" r="13" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
+<circle cx="150.0" cy="615.0" r="13" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
+<text x="188" y="470" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">2</text>
+<text x="188" y="505" font-size="15" text-anchor="middle" font-weight="bold" fill="#7a1fd6">2</text>
+<text x="188" y="540" font-size="15" text-anchor="middle" font-weight="bold" fill="#7a1fd6">1</text>
+<circle cx="188.0" cy="575.0" r="13" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
+<circle cx="188.0" cy="615.0" r="13" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
+<text x="226" y="470" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">3</text>
+<text x="226" y="505" font-size="15" text-anchor="middle" font-weight="bold" fill="#7a1fd6">3</text>
+<text x="226" y="540" font-size="15" text-anchor="middle" font-weight="bold" fill="#7a1fd6">1</text>
+<circle cx="226.0" cy="575.0" r="13" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
+<circle cx="226.0" cy="615.0" r="13" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
+<text x="264" y="470" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">4</text>
+<text x="264" y="505" font-size="15" text-anchor="middle" font-weight="bold" fill="#7a1fd6">4</text>
+<text x="264" y="540" font-size="15" text-anchor="middle" font-weight="bold" fill="#7a1fd6">1</text>
+<circle cx="264.0" cy="575.0" r="13" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
+<circle cx="264.0" cy="615.0" r="13" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
+<text x="302" y="470" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">5</text>
+<text x="302" y="505" font-size="15" text-anchor="middle" font-weight="bold" fill="#7a1fd6">1</text>
+<text x="302" y="540" font-size="15" text-anchor="middle" font-weight="bold" fill="#7a1fd6">2</text>
+<circle cx="302.0" cy="575.0" r="13" fill="#ffd400" stroke="#000" stroke-width="2.5"/>
+<circle cx="302.0" cy="615.0" r="13" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
+<text x="340" y="470" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">6</text>
+<text x="340" y="505" font-size="15" text-anchor="middle" font-weight="bold" fill="#7a1fd6">2</text>
+<text x="340" y="540" font-size="15" text-anchor="middle" font-weight="bold" fill="#7a1fd6">2</text>
+<circle cx="340.0" cy="575.0" r="13" fill="#ffd400" stroke="#000" stroke-width="2.5"/>
+<circle cx="340.0" cy="615.0" r="13" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
+<text x="378" y="470" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">7</text>
+<text x="378" y="505" font-size="15" text-anchor="middle" font-weight="bold" fill="#7a1fd6">3</text>
+<text x="378" y="540" font-size="15" text-anchor="middle" font-weight="bold" fill="#7a1fd6">2</text>
+<circle cx="378.0" cy="575.0" r="13" fill="#ffd400" stroke="#000" stroke-width="2.5"/>
+<circle cx="378.0" cy="615.0" r="13" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
+<text x="416" y="470" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">8</text>
+<text x="416" y="505" font-size="15" text-anchor="middle" font-weight="bold" fill="#7a1fd6">4</text>
+<text x="416" y="540" font-size="15" text-anchor="middle" font-weight="bold" fill="#7a1fd6">2</text>
+<circle cx="416.0" cy="575.0" r="13" fill="#ffd400" stroke="#000" stroke-width="2.5"/>
+<circle cx="416.0" cy="615.0" r="13" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
+<text x="454" y="470" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">9</text>
+<text x="454" y="505" font-size="15" text-anchor="middle" font-weight="bold" fill="#7a1fd6">1</text>
+<text x="454" y="540" font-size="15" text-anchor="middle" font-weight="bold" fill="#7a1fd6">3</text>
+<circle cx="454.0" cy="575.0" r="13" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
+<circle cx="454.0" cy="615.0" r="13" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
+<text x="492" y="470" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">10</text>
+<text x="492" y="505" font-size="15" text-anchor="middle" font-weight="bold" fill="#7a1fd6">2</text>
+<text x="492" y="540" font-size="15" text-anchor="middle" font-weight="bold" fill="#7a1fd6">3</text>
+<circle cx="492.0" cy="575.0" r="13" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
+<circle cx="492.0" cy="615.0" r="13" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
+<text x="530" y="470" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">11</text>
+<text x="530" y="505" font-size="15" text-anchor="middle" font-weight="bold" fill="#7a1fd6">3</text>
+<text x="530" y="540" font-size="15" text-anchor="middle" font-weight="bold" fill="#7a1fd6">3</text>
+<circle cx="530.0" cy="575.0" r="13" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
+<circle cx="530.0" cy="615.0" r="13" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
+<text x="568" y="470" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">12</text>
+<text x="568" y="505" font-size="15" text-anchor="middle" font-weight="bold" fill="#7a1fd6">4</text>
+<text x="568" y="540" font-size="15" text-anchor="middle" font-weight="bold" fill="#7a1fd6">3</text>
+<circle cx="568.0" cy="575.0" r="13" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
+<circle cx="568.0" cy="615.0" r="13" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
+<text x="606" y="470" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">13</text>
+<text x="606" y="505" font-size="15" text-anchor="middle" font-weight="bold" fill="#7a1fd6">1</text>
+<text x="606" y="540" font-size="15" text-anchor="middle" font-weight="bold" fill="#7a1fd6">4</text>
+<circle cx="606.0" cy="575.0" r="13" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
+<circle cx="606.0" cy="615.0" r="13" fill="#ffd400" stroke="#000" stroke-width="2.5"/>
+<text x="644" y="470" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">14</text>
+<text x="644" y="505" font-size="15" text-anchor="middle" font-weight="bold" fill="#7a1fd6">2</text>
+<text x="644" y="540" font-size="15" text-anchor="middle" font-weight="bold" fill="#7a1fd6">4</text>
+<circle cx="644.0" cy="575.0" r="13" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
+<circle cx="644.0" cy="615.0" r="13" fill="#ffd400" stroke="#000" stroke-width="2.5"/>
+<text x="682" y="470" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">15</text>
+<text x="682" y="505" font-size="15" text-anchor="middle" font-weight="bold" fill="#7a1fd6">3</text>
+<text x="682" y="540" font-size="15" text-anchor="middle" font-weight="bold" fill="#7a1fd6">4</text>
+<circle cx="682.0" cy="575.0" r="13" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
+<circle cx="682.0" cy="615.0" r="13" fill="#ffd400" stroke="#000" stroke-width="2.5"/>
+<text x="720" y="470" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">16</text>
+<text x="720" y="505" font-size="15" text-anchor="middle" font-weight="bold" fill="#7a1fd6">4</text>
+<text x="720" y="540" font-size="15" text-anchor="middle" font-weight="bold" fill="#7a1fd6">4</text>
+<circle cx="720.0" cy="575.0" r="13" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
+<circle cx="720.0" cy="615.0" r="13" fill="#ffd400" stroke="#000" stroke-width="2.5"/>
+<polyline points="283.0,455.0 283.0,632.0" fill="none" stroke="#000" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<polyline points="435.0,455.0 435.0,632.0" fill="none" stroke="#000" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<polyline points="587.0,455.0 587.0,632.0" fill="none" stroke="#000" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<text x="40" y="680" font-size="15" text-anchor="start" font-weight="bold" fill="#e00000">The LEDs only change every 4th flip, because only B drives them.</text>
+<text x="40" y="704" font-size="14" text-anchor="start" font-weight="normal" fill="#000">Three flips in a row with no visible change is a pattern people notice.</text>
+<text x="40" y="750" font-size="15" text-anchor="start" font-weight="bold" fill="#000">2 dials = 16 states, 3 dials = 64. Always the same order.</text>
+<text x="40" y="776" font-size="14" text-anchor="start" font-weight="normal" fill="#000">Both switches would just pulse dial A, so which switch you flip does not matter.</text>
+<text x="40" y="830" font-size="15" text-anchor="start" font-weight="bold" fill="#008a00">Good for: a long count before repeating.</text>
+<text x="40" y="856" font-size="15" text-anchor="start" font-weight="bold" fill="#e00000">Weak for: the 2-LED box, unless the relays had more contacts.</text>
+<rect x="810" y="120" width="770" height="900" rx="14" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+<text x="830" y="158" font-size="22" text-anchor="start" font-weight="bold" fill="#000">2. Side by side: one dial per switch</text>
+<rect x="850" y="210" width="90" height="40" rx="8" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
+<text x="895" y="235" font-size="14" text-anchor="middle" font-weight="bold" fill="#000">switch 1</text>
+<rect x="850" y="340" width="90" height="40" rx="8" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
+<text x="895" y="365" font-size="14" text-anchor="middle" font-weight="bold" fill="#000">switch 2</text>
+<circle cx="1060.0" cy="230.0" r="52" fill="#f3ecff" stroke="#7a1fd6" stroke-width="3"/>
+<circle cx="1060.0" cy="194.0" r="10" fill="#ffffff" stroke="#000" stroke-width="2"/>
+<text x="1060.0" y="198.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">1</text>
+<circle cx="1096.0" cy="230.0" r="10" fill="#ffd400" stroke="#000" stroke-width="2"/>
+<text x="1096.0" y="234.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">2</text>
+<circle cx="1060.0" cy="266.0" r="10" fill="#ffffff" stroke="#000" stroke-width="2"/>
+<text x="1060.0" y="270.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">3</text>
+<circle cx="1024.0" cy="230.0" r="10" fill="#ffffff" stroke="#000" stroke-width="2"/>
+<text x="1024.0" y="234.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">4</text>
+<polyline points="1060.0,230.0 1082.0,230.0" fill="none" stroke="#000" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="1060.0" cy="230.0" r="5" fill="#000" stroke="#000" stroke-width="1"/>
+<text x="1060" y="306" font-size="15" text-anchor="middle" font-weight="bold" fill="#7a1fd6">dial X</text>
+<circle cx="1060.0" cy="380.0" r="52" fill="#f3ecff" stroke="#7a1fd6" stroke-width="3"/>
+<circle cx="1060.0" cy="344.0" r="10" fill="#ffffff" stroke="#000" stroke-width="2"/>
+<text x="1060.0" y="348.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">1</text>
+<circle cx="1096.0" cy="380.0" r="10" fill="#ffffff" stroke="#000" stroke-width="2"/>
+<text x="1096.0" y="384.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">2</text>
+<circle cx="1060.0" cy="416.0" r="10" fill="#ffd400" stroke="#000" stroke-width="2"/>
+<text x="1060.0" y="420.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">3</text>
+<circle cx="1024.0" cy="380.0" r="10" fill="#ffffff" stroke="#000" stroke-width="2"/>
+<text x="1024.0" y="384.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">4</text>
+<polyline points="1060.0,380.0 1060.0,402.0" fill="none" stroke="#000" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="1060.0" cy="380.0" r="5" fill="#000" stroke="#000" stroke-width="1"/>
+<text x="1060" y="456" font-size="15" text-anchor="middle" font-weight="bold" fill="#7a1fd6">dial Y</text>
+<polyline points="940.0,230.0 1000.0,230.0" fill="none" stroke="#7a1fd6" stroke-width="3.5" stroke-linejoin="round"/>
+<polygon points="1000,230 987.1,235.5 987.1,224.5" fill="#7a1fd6"/>
+<polyline points="940.0,360.0 1003.0,372.0" fill="none" stroke="#7a1fd6" stroke-width="3.5" stroke-linejoin="round"/>
+<polygon points="1003,372 989.3,374.9 991.4,364.2" fill="#7a1fd6"/>
+<text x="1180" y="205" font-size="14" text-anchor="start" font-weight="bold" fill="#008a00">LED 1 = X c1 OR Y c1  (parallel)</text>
+<rect x="1180" y="224" width="70" height="32" rx="6" fill="#eafbe9" stroke="#008a00" stroke-width="2.5"/>
+<text x="1215" y="245" font-size="14" text-anchor="middle" font-weight="bold" fill="#008a00">X c1</text>
+<rect x="1180" y="274" width="70" height="32" rx="6" fill="#eafbe9" stroke="#008a00" stroke-width="2.5"/>
+<text x="1215" y="295" font-size="14" text-anchor="middle" font-weight="bold" fill="#008a00">Y c1</text>
+<polyline points="1160.0,240.0 1180.0,240.0" fill="none" stroke="#e00000" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1160.0,290.0 1180.0,290.0" fill="none" stroke="#e00000" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1160.0,240.0 1160.0,290.0" fill="none" stroke="#e00000" stroke-width="3" stroke-linejoin="round"/>
+<text x="1150" y="270" font-size="12" text-anchor="end" font-weight="bold" fill="#e00000">5V</text>
+<polyline points="1250.0,240.0 1280.0,240.0 1280.0,290.0 1250.0,290.0" fill="none" stroke="#008a00" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1280.0,265.0 1330.0,265.0" fill="none" stroke="#008a00" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="1330,265 1317.1,270.5 1317.1,259.5" fill="#008a00"/>
+<circle cx="1350.0" cy="265.0" r="13" fill="#ffd400" stroke="#000" stroke-width="2.5"/>
+<text x="1350" y="295" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">LED 1</text>
+<text x="1180" y="335" font-size="14" text-anchor="start" font-weight="bold" fill="#008a00">LED 2 = X c2 OR Y c2  (parallel)</text>
+<rect x="1180" y="354" width="70" height="32" rx="6" fill="#eafbe9" stroke="#008a00" stroke-width="2.5"/>
+<text x="1215" y="375" font-size="14" text-anchor="middle" font-weight="bold" fill="#008a00">X c2</text>
+<rect x="1180" y="404" width="70" height="32" rx="6" fill="#eafbe9" stroke="#008a00" stroke-width="2.5"/>
+<text x="1215" y="425" font-size="14" text-anchor="middle" font-weight="bold" fill="#008a00">Y c2</text>
+<polyline points="1160.0,370.0 1180.0,370.0" fill="none" stroke="#e00000" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1160.0,420.0 1180.0,420.0" fill="none" stroke="#e00000" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1160.0,370.0 1160.0,420.0" fill="none" stroke="#e00000" stroke-width="3" stroke-linejoin="round"/>
+<text x="1150" y="400" font-size="12" text-anchor="end" font-weight="bold" fill="#e00000">5V</text>
+<polyline points="1250.0,370.0 1280.0,370.0 1280.0,420.0 1250.0,420.0" fill="none" stroke="#008a00" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1280.0,395.0 1330.0,395.0" fill="none" stroke="#008a00" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="1330,395 1317.1,400.5 1317.1,389.5" fill="#008a00"/>
+<circle cx="1350.0" cy="395.0" r="13" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
+<text x="1350" y="425" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">LED 2</text>
+<text x="1180" y="462" font-size="13" text-anchor="start" font-weight="normal" fill="#000">Each contact used once. No diodes.</text>
+<text x="1180" y="480" font-size="13" text-anchor="start" font-weight="normal" fill="#000">Either switch changes the lamps in 12 of 16 states.</text>
+<text x="830" y="490" font-size="15" text-anchor="start" font-weight="bold" fill="#000">All 16 states. Switch 1 moves you right, switch 2 moves you down (wrapping).</text>
+<text x="1184" y="510" font-size="13" text-anchor="middle" font-weight="bold" fill="#7a1fd6">dial X step</text>
+<text x="950" y="729" font-size="13" text-anchor="end" font-weight="bold" fill="#7a1fd6">dial Y</text>
+<text x="950" y="747" font-size="13" text-anchor="end" font-weight="bold" fill="#7a1fd6">step</text>
+<text x="1046.0" y="544" font-size="12" text-anchor="start" font-weight="bold" fill="#000"></text>
+<text x="1046.0" y="542" font-size="12" text-anchor="start" font-weight="bold" fill="#000"></text>
+<text x="1138.0" y="544" font-size="12" text-anchor="start" font-weight="bold" fill="#000"></text>
+<text x="1138.0" y="542" font-size="12" text-anchor="start" font-weight="bold" fill="#000"></text>
+<text x="1230.0" y="544" font-size="12" text-anchor="start" font-weight="bold" fill="#000"></text>
+<text x="1230.0" y="542" font-size="12" text-anchor="start" font-weight="bold" fill="#000"></text>
+<text x="1322.0" y="544" font-size="12" text-anchor="start" font-weight="bold" fill="#000"></text>
+<text x="1322.0" y="542" font-size="12" text-anchor="start" font-weight="bold" fill="#000"></text>
+<text x="1046.0" y="532" font-size="14" text-anchor="middle" font-weight="bold" fill="#7a1fd6">1</text>
+<text x="1138.0" y="532" font-size="14" text-anchor="middle" font-weight="bold" fill="#7a1fd6">2</text>
+<text x="1230.0" y="532" font-size="14" text-anchor="middle" font-weight="bold" fill="#7a1fd6">3</text>
+<text x="1322.0" y="532" font-size="14" text-anchor="middle" font-weight="bold" fill="#7a1fd6">4</text>
+<text x="986" y="591.0" font-size="14" text-anchor="end" font-weight="bold" fill="#7a1fd6">1</text>
+<text x="986" y="683.0" font-size="14" text-anchor="end" font-weight="bold" fill="#7a1fd6">2</text>
+<text x="986" y="775.0" font-size="14" text-anchor="end" font-weight="bold" fill="#7a1fd6">3</text>
+<text x="986" y="867.0" font-size="14" text-anchor="end" font-weight="bold" fill="#7a1fd6">4</text>
+<rect x="1000" y="540" width="92" height="92" rx="0" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+<circle cx="1028.0" cy="586.0" r="13" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
+<circle cx="1064.0" cy="586.0" r="13" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
+<rect x="1092" y="540" width="92" height="92" rx="0" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+<circle cx="1120.0" cy="586.0" r="13" fill="#ffd400" stroke="#000" stroke-width="2.5"/>
+<circle cx="1156.0" cy="586.0" r="13" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
+<rect x="1184" y="540" width="92" height="92" rx="0" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+<circle cx="1212.0" cy="586.0" r="13" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
+<circle cx="1248.0" cy="586.0" r="13" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
+<rect x="1276" y="540" width="92" height="92" rx="0" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+<circle cx="1304.0" cy="586.0" r="13" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
+<circle cx="1340.0" cy="586.0" r="13" fill="#ffd400" stroke="#000" stroke-width="2.5"/>
+<rect x="1000" y="632" width="92" height="92" rx="0" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+<circle cx="1028.0" cy="678.0" r="13" fill="#ffd400" stroke="#000" stroke-width="2.5"/>
+<circle cx="1064.0" cy="678.0" r="13" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
+<rect x="1092" y="632" width="92" height="92" rx="0" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+<circle cx="1120.0" cy="678.0" r="13" fill="#ffd400" stroke="#000" stroke-width="2.5"/>
+<circle cx="1156.0" cy="678.0" r="13" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
+<rect x="1184" y="632" width="92" height="92" rx="0" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+<circle cx="1212.0" cy="678.0" r="13" fill="#ffd400" stroke="#000" stroke-width="2.5"/>
+<circle cx="1248.0" cy="678.0" r="13" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
+<rect x="1276" y="632" width="92" height="92" rx="0" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+<circle cx="1304.0" cy="678.0" r="13" fill="#ffd400" stroke="#000" stroke-width="2.5"/>
+<circle cx="1340.0" cy="678.0" r="13" fill="#ffd400" stroke="#000" stroke-width="2.5"/>
+<rect x="1000" y="724" width="92" height="92" rx="0" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+<circle cx="1028.0" cy="770.0" r="13" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
+<circle cx="1064.0" cy="770.0" r="13" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
+<rect x="1092" y="724" width="92" height="92" rx="0" fill="#fff3c4" stroke="#000" stroke-width="3"/>
+<circle cx="1120.0" cy="770.0" r="13" fill="#ffd400" stroke="#000" stroke-width="2.5"/>
+<circle cx="1156.0" cy="770.0" r="13" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
+<rect x="1184" y="724" width="92" height="92" rx="0" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+<circle cx="1212.0" cy="770.0" r="13" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
+<circle cx="1248.0" cy="770.0" r="13" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
+<rect x="1276" y="724" width="92" height="92" rx="0" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+<circle cx="1304.0" cy="770.0" r="13" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
+<circle cx="1340.0" cy="770.0" r="13" fill="#ffd400" stroke="#000" stroke-width="2.5"/>
+<rect x="1000" y="816" width="92" height="92" rx="0" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+<circle cx="1028.0" cy="862.0" r="13" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
+<circle cx="1064.0" cy="862.0" r="13" fill="#ffd400" stroke="#000" stroke-width="2.5"/>
+<rect x="1092" y="816" width="92" height="92" rx="0" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+<circle cx="1120.0" cy="862.0" r="13" fill="#ffd400" stroke="#000" stroke-width="2.5"/>
+<circle cx="1156.0" cy="862.0" r="13" fill="#ffd400" stroke="#000" stroke-width="2.5"/>
+<rect x="1184" y="816" width="92" height="92" rx="0" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+<circle cx="1212.0" cy="862.0" r="13" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
+<circle cx="1248.0" cy="862.0" r="13" fill="#ffd400" stroke="#000" stroke-width="2.5"/>
+<rect x="1276" y="816" width="92" height="92" rx="0" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+<circle cx="1304.0" cy="862.0" r="13" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
+<circle cx="1340.0" cy="862.0" r="13" fill="#ffd400" stroke="#000" stroke-width="2.5"/>
+<polyline points="1160.0,740.0 1208.0,740.0" fill="none" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="1208.0,740.0 1195.1,745.5 1195.1,734.5" fill="#000"/>
+<polyline points="1168.0,800.0 1168.0,832.0" fill="none" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="1168.0,832.0 1162.5,819.1 1173.5,819.1" fill="#000"/>
+<text x="1382" y="766.0" font-size="13" text-anchor="start" font-weight="bold" fill="#000">shaded = you</text>
+<text x="1382" y="784.0" font-size="13" text-anchor="start" font-weight="normal" fill="#000">are here (X 2, Y 3)</text>
+<text x="830" y="940" font-size="15" text-anchor="start" font-weight="bold" fill="#008a00">16 states, and where you go depends on which switch you flip.</text>
+<text x="830" y="966" font-size="14" text-anchor="start" font-weight="normal" fill="#000">Push buttons: no microcontroller at all. Toggles: the SuperMini makes the pulses.</text>
+<text x="830" y="992" font-size="14" text-anchor="start" font-weight="normal" fill="#000">Change the OR / AND choices to reshape the grid.</text>
+</svg>
