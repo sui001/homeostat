@@ -793,17 +793,38 @@ requestAnimationFrame(tick);
 <div id="verNew" hidden style="position:fixed;left:50%;top:8px;transform:translateX(-50%);z-index:60;background:#8a5a00;color:#fff;padding:10px 16px;border-radius:6px;font:15px system-ui;cursor:pointer">
   The software on armster has been updated. <b><u>Reload this page</u></b> to use it.</div>
 <script>
+/* The page's own version: bump the minor number with every commit that changes what this page does.
+   v1.0   676f7be  19 Nov  the homeostat simulator as it was on 16 Nov
+   v1.1   7876b03  19 Nov  simulator to the arm
+   v1.2   570fd1e  20 Nov  Send to the arm opens the print page with the path
+   v1.3   b7e31d9  21 Nov  shows the deployed version, says when armster has a newer one
+   v1.4   78f9c76  23 Nov  the TL fader plays unit TL
+   v1.5   37887ad  27 Nov  TL runs on a pot node
+   v1.6   2205c82  27 Nov  several pot nodes, any unit
+   v1.7   f24a5fa  27 Nov  export card off the page
+   v1.8   14c621f  1 Dec   watches the ring (node v1.20)
+   v1.9   4722d38  1 Dec   Der Volkshomöostat
+   v1.10  6bdca1d  1 Dec   Disturb, and the uniselector's clack
+   v1.11  7e999f0  1 Dec   the timer card follows the ring
+   v1.12  d63be21  3 Dec   wheel zoom and pan, full path detail on long runs, sharp on HiDPI
+          c8ccc6b  3 Dec   (renamed volkshomeostat.html; no change to the page)
+   v1.13  362f35f  3 Dec   the coil D slider follows a v1.24 node's knob
+   v1.14           3 Dec   this number, in the corner tag */
+const SIM_VERSION = "1.14";
+console.log("Der Volkshomöostat v" + SIM_VERSION);
 // which version is running on armster, and a nudge when it changes under an open page
 (() => {
   let seen = null;
   const tag = document.getElementById("verTag"), nw = document.getElementById("verNew");
   nw.onclick = () => location.reload();
   const fmt = v => v.label || v.commit;
+  tag.textContent = "v" + SIM_VERSION;                 // also when opened as a file, with no editor to ask
+  tag.title = "Der Volkshomöostat v" + SIM_VERSION;
   async function check() {
     try {
       const v = await (await fetch("/api/version")).json(), key = v.commit + "/" + (v.deployed || "") + "/" + (v.changes || 0);
-      if (seen === null) { seen = key; tag.textContent = "version " + fmt(v); tag.title = v.deployed ? "deployed " + v.deployed : ""; }
-      else if (key !== seen) { nw.hidden = false; tag.textContent = "version " + fmt(v) + " on armster (this page is older)"; }
+      if (seen === null) { seen = key; tag.textContent = "v" + SIM_VERSION + " · " + fmt(v); tag.title = "Der Volkshomöostat v" + SIM_VERSION + (v.deployed ? ", deployed " + v.deployed : ""); }
+      else if (key !== seen) { nw.hidden = false; tag.textContent = "v" + SIM_VERSION + " · " + fmt(v) + " on armster (this page is older)"; }
     } catch (e) { /* not served by the editor, or it is restarting */ }
   }
   check(); setInterval(check, 15000);
