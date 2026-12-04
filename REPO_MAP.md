@@ -2,6 +2,7 @@
 
 Where everything in this repo lives, for future Claude sessions (and anyone else). Rewritten 3 Dec 2026 after the
 reorganisation. Keep it current when you add a folder, a page or a firmware line.
+`CLAUDE.md` holds the working rules for Claude sessions (commit and push to `main`).
 
 **Rule of the repo:** everything homeostat lives here, including the experiments on the way (relays, step
 relays, salvaged hard drives, sound). A build goes in `builds/`. An experiment that taught something but isn't a
@@ -16,7 +17,7 @@ or a separate repo for homeostat work.
 | `sim/serve.py` | Serves the sim on the laptop with `/api/node`, `/api/fader`, `/api/version` (`python sim/serve.py`, port 8792) | 3 Dec 2026 |
 | `sim/node.py`, `sim/fader.py`, `sim/fader.html` | USB serial bridges to the pot nodes and the fader, and the fader's own page | |
 | `sim/model/` | Prof. Thomas Fischer's Python originals (the reference the sim and `unit.h` match) | Nov 2026 |
-| `builds/node/` | Pot nodes and the wired four-node ring; `bench/node_v1_N/` one folder per version, `flash.ps1`, `print/` needle and foil board (`foilboard_v1_N.py`), `boards/` interactive layouts (strip, grid, foil board), `img/` | 26 Nov – Dec 2026, current |
+| `builds/node/` | Pot nodes and the wired four-node ring; `bench/node_v1_N/` one folder per version (current `node_v1_26`; v1.25 removed, never flashed), `flash.ps1`, `print/` needle and foil board (`foilboard_v1_N.py`), `boards/` interactive layouts (strip, grid, foil board), `img/` | 26 Nov – Dec 2026, current |
 | `builds/display/` | Pi 3B+ plot display: taps the ring receive-only and draws the four needles on a 7" HDMI screen, `homeostat_display_v1_N.py` | 4 Dec 2026 |
 | `builds/fader/` | TL motorised fader: `homeostat_fader/`, `bench/` bring-up, `flash.ps1` | 22–23 Nov 2026 |
 | `builds/cyd/` | Der Volkshomöostat view on a Cheap Yellow Display, `flash.ps1` | 1 Dec 2026 |
@@ -27,7 +28,7 @@ or a separate repo for homeostat work.
 | `experiments/hdd-needle/` | Salvaged HDD voice-coil needle bench tests; `tools/range_view.{py,html}` | 4–5 Nov 2026 |
 | `experiments/sound/` | Buzzer, piezo and I2S sketches that make the homeostat audible | Jun – Jul 2026 |
 | `kinova/` | Kinova Gen3 strand printer: `arm/` editor, planner, arm sims; `deploy.sh`, `deploy/` service | 23 Nov – Dec 2026 |
-| `visualiser/` | Build-log pages (`homeostat_*_build.html`, `img/`), earlier sims, and `index.html`, the list of every page | May – Dec 2026 |
+| `visualiser/` | Build-log pages (`homeostat_*_build.html`, `img/`), the pot node's build guide and boards journey (`homeostat_pot_node_build_guide.html`, `homeostat_pot_node_boards.html`), earlier sims, and `index.html`, the list of every page | May – Dec 2026 |
 | `archive/visualiser-drafts/` | Early visualiser drafts, kept as they were | May – Jul 2026 |
 | `_redirects/`, `_config.yml` | Jekyll pages that forward pre-reorganisation URLs | 3 Dec 2026 |
 | `version.js`, `version.json` | Version corner tag for Pages | 3 Dec 2026 |

@@ -233,6 +233,7 @@ body { margin: 0 } img { max-width: 100% }</style>
 
 <section>
   <h2>Timeline</h2>
+  <p>Days one and two are written up above. After that the node got the ring, the SuperMini, a knob and a relay, and new boards: the boards are on <a href="homeostat_pot_node_boards.html">Breadboard to foil</a>, and how to build one is on <a href="homeostat_pot_node_build_guide.html">Build a pot node</a>.</p>
   <p>Times are AEDT, from the git commits (each one is the version the nodes report) and, for work not yet committed, from the session.</p>
   <div class="tw"><table>
     <tr><th>When</th><th>Commit</th><th>What</th></tr>
@@ -247,20 +248,32 @@ body { margin: 0 } img { max-width: 100% }</style>
     <tr><td style="white-space:nowrap">27 Nov 17:00</td><td><code>—</code></td><td>Node 3 flashed and set to BR</td></tr>
     <tr><td style="white-space:nowrap">27 Nov 17:00–17:30</td><td><code>—</code></td><td>Pot holding GPIO34 at ground, then the unsoldered motor joints</td></tr>
     <tr><td style="white-space:nowrap">27 Nov 17:30–18:05</td><td><code>—</code></td><td>BR's marks, speed tests, push fit and minimum push; linked through the sim page</td></tr>
+    <tr><td style="white-space:nowrap">28 Nov 15:38</td><td><code>9532ad0</code></td><td>The wired ring (v1.13), then v1.14 to v1.19 the same afternoon: checksummed lines, two stop bits, <code>~~</code> ahead of each line for the motor's spikes, RX pulled up</td></tr>
+    <tr><td style="white-space:nowrap">1 Dec 12:31</td><td><code>14c621f</code></td><td>All four nodes on the ring with no laptop (v1.20): it starts itself, and one USB cable shows all four. Node 4 is BL</td></tr>
+    <tr><td style="white-space:nowrap">1 Dec 12:55</td><td><code>6bdca1d</code></td><td><code>kick</code> disturbs a unit (v1.21)</td></tr>
+    <tr><td style="white-space:nowrap">2 Dec 18:36</td><td><code>0191bee</code></td><td>One sketch for the DevKitC and the ESP32-S3 SuperMini, wired from one side of the board (v1.22)</td></tr>
+    <tr><td style="white-space:nowrap">2 Dec 18:43</td><td><code>18791a7</code></td><td>A follower behind the clock jumps to it; a faulted node keeps its unit running (v1.23)</td></tr>
+    <tr><td style="white-space:nowrap">3 Dec 12:10</td><td><code>bca0ce7</code></td><td>Coil D knob and click relay on the SuperMini (v1.24)</td></tr>
+    <tr><td style="white-space:nowrap">5 Dec 07:41</td><td><code>bba3b25</code></td><td>Build guide, Breadboard to foil, and the printed foil board</td></tr>
+    <tr><td style="white-space:nowrap">5 Dec 07:57</td><td><code>1c13857</code></td><td>v1.26: the clock left at 240 MHz, radio never started (v1.25 at 80 MHz dropped before it was flashed)</td></tr>
   </table></div>
 </section>
 
 <section>
   <h2>Firmware</h2>
-  <p>All in <a href="https://github.com/sui001/homeostat/tree/main/builds/node">builds/node/</a> in this repository, for an ESP32-DevKitC-32E (esp32 core 3.x, board "ESP32 Dev Module").</p>
+  <p>All in <a href="https://github.com/sui001/homeostat/tree/main/builds/node">builds/node/</a> in this repository, for an ESP32-DevKitC-32E (esp32 core 3.x, board "ESP32 Dev Module") or, from v1.22, an ESP32-S3 SuperMini (<code>flash.ps1 -Board supermini</code>).</p>
   <div class="tw"><table>
     <tr><th>File</th><th>What it does</th></tr>
     <tr><td><a href="https://github.com/sui001/homeostat/tree/main/builds/node/bench"><code>bench/node_v1_0</code> … <code>v1_7</code></a></td><td>Bring-up. Reads the pot, jogs and holds the motor on command, a speed test, live calibration (<code>lo</code> / <code>zero</code> / <code>hi</code>) and tuning (<code>kp</code> <code>min</code> <code>max</code> <code>db</code>). v1.7: follow with hand takeover (<code>f D</code>; <code>he</code> <code>hg</code> <code>hm</code> <code>still</code>) and the wiper filter. Each version kept</td></tr>
     <tr><td><a href="https://github.com/sui001/homeostat/tree/main/builds/node/bench"><code>bench/node_v1_8</code> … <code>v1_10</code></a></td><td>The unit: Prof. Thomas Fischer's model in <code>unit.h</code> (<code>run</code>, <code>check</code>), then linked to the sim page through the layout editor (<code>link</code>, <code>N</code>; <code>sim/node.py</code> is the bridge). v1.10 smooths the needle</td></tr>
     <tr><td><a href="https://github.com/sui001/homeostat/tree/main/builds/node/bench/node_v1_11"><code>bench/node_v1_11</code></a></td><td>Any unit: <code>id N</code>, with the unit, calibration and minimum push kept in flash (<code>cal</code> shows them). Linked, one node keeps the clock and the others follow it</td></tr>
     <tr><td><a href="https://github.com/sui001/homeostat/tree/main/builds/node/bench/node_v1_12"><code>bench/node_v1_12</code></a></td><td>The push fitted to each motor: <code>ff0</code> and <code>kv</code> kept in flash per node; the minimum push applies whenever a needle falls behind</td></tr>
+    <tr><td><a href="https://github.com/sui001/homeostat/tree/main/builds/node/bench"><code>bench/node_v1_13</code> … <code>v1_21</code></a></td><td>The wired ring on UART2: lines passed on round the ring, checksummed, the clock from the lowest unit heard. v1.20 starts itself and shows all four over one USB cable; v1.21 adds <code>kick</code></td></tr>
+    <tr><td><a href="https://github.com/sui001/homeostat/tree/main/builds/node/bench"><code>bench/node_v1_22</code> … <code>v1_24</code></a></td><td>The SuperMini as well as the DevKitC (v1.22); followers catch up and a fault keeps the unit running (v1.23); the coil D knob and click relay (v1.24: <code>knob 1</code>, <code>relay high</code> / <code>low</code>)</td></tr>
+    <tr><td><a href="https://github.com/sui001/homeostat/tree/main/builds/node/bench/node_v1_26"><code>bench/node_v1_26</code></a></td><td>Current. v1.24 with a boot line saying <code>cpu 240 MHz, radio off</code>: no WiFi or Bluetooth is ever started. Not yet flashed on a node; shares a ring with v1.24</td></tr>
     <tr><td><a href="https://github.com/sui001/homeostat/blob/main/builds/node/flash.ps1"><code>flash.ps1</code></a></td><td>Writes the version from git, compiles, uploads, shows the boot line</td></tr>
     <tr><td><a href="https://github.com/sui001/homeostat/tree/main/builds/node/print"><code>print/needle_v1_0.py</code></a></td><td>Builds the needle STL and checks it; the STL's header carries the git version</td></tr>
+    <tr><td><a href="../builds/node/boards/foilboard.html"><code>print/foilboard_v1_2.py</code></a></td><td>The printed foil board: builds the STL and checks clearance, connectivity and the mesh</td></tr>
   </table></div>
 </section>
 
@@ -268,10 +281,11 @@ body { margin: 0 } img { max-width: 100% }</style>
   <h2>Parts</h2>
   <div class="tw"><table>
     <tr><th>Part</th><th>Note</th></tr>
-    <tr><td>ESP32-DevKitC-32E</td><td>Classic ESP32, CP2102 USB</td></tr>
+    <tr><td>ESP32-DevKitC-32E</td><td>Classic ESP32, CP2102 USB. From v1.22 an ESP32-S3 SuperMini does the same job</td></tr>
     <tr><td>Alps RK16812MG0AF</td><td>16 mm motorised pot, dual gang, 4.5 V motor, 6 mm D shaft</td></tr>
     <tr><td>Adafruit DRV8833</td><td>Two H-bridges, one used</td></tr>
     <tr><td>5 V supply, 10 µF, 0.1 µF ×2, 10 k, 220 Ω, jumper wire</td><td>On hand</td></tr>
+    <tr><td>10 kΩ linear pot, 1-channel 5 V relay board</td><td>From v1.24: the coil D knob, and a relay kept for its click</td></tr>
   </table></div>
 </section>
 
@@ -279,10 +293,12 @@ body { margin: 0 } img { max-width: 100% }</style>
   <h2>Next</h2>
   <ul>
     <li>The needle is printed (the yellow arm on node 3) but needs changing: redesign it, then re-read the three marks with it on.</li>
-    <li>Node 1's wiper, then node 4 as BL, and the wired ring.</li>
+    <li><s>Node 1's wiper, then node 4 as BL, and the wired ring.</s> Done by 1 Dec (v1.20).</li>
+    <li>Flash v1.26 on a node and check its boot line.</li>
+    <li>Print foil board v1.2 and build a node on it.</li>
     <li>A hub: another ESP32 serving the sim page over WiFi and showing every node's firmware version, so the laptop can go.</li>
   </ul>
-  <p class="ts" style="color:var(--muted);font-size:.85rem;margin-top:18px">Day one recorded with node 1 on firmware <code>node_v1.6 423d084 · 26 Nov 16:52</code>; day two on <code>node_v1.7</code> to <code>node_v1.12</code>, with node 2 as TR and node 3 as BR (<code>node_v1.12 f24a5fa · 27 Nov 13:29</code>).</p>
+  <p class="ts" style="color:var(--muted);font-size:.85rem;margin-top:18px">Day one recorded with node 1 on firmware <code>node_v1.6 423d084 · 26 Nov 16:52</code>; day two on <code>node_v1.7</code> to <code>node_v1.12</code>, with node 2 as TR and node 3 as BR (<code>node_v1.12 f24a5fa · 27 Nov 13:29</code>). The timeline and firmware table run on to <code>node_v1.26 1c13857 · 5 Dec 07:57</code>.</p>
 </section>
 </main>
 <script src="../version.js"></script>
