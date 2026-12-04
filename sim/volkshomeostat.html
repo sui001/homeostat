@@ -551,7 +551,8 @@ function tick(now) {
   NAMES.forEach((_, i) => drawDial(i));
   drawPlot();
   $("periodOut").textContent = (+$("period").value).toFixed(1) + " s";
-  $("speedOut").textContent = nodeLink.on && nodeLink.speed != null ? "×" + nodeLink.speed + " (set on the nodes)" : "×" + SPEEDS[$("speed").value];
+  $("speedOut").textContent = nodeLink.on && nodeLink.speed != null ? "×" + nodeLink.speed + " (set on the nodes)"
+    : ringView.live && ringView.speed != null ? "×" + ringView.speed + " (the ring's)" : "×" + SPEEDS[$("speed").value];
   $("tOut").textContent = model.t.toFixed(1); $("pulsesOut").textContent = model.pulses; $("stepsOut").textContent = model.steps;
   $("log").textContent = model.events.slice(-6).join("\n");
   requestAnimationFrame(tick);
@@ -779,7 +780,7 @@ $("period").addEventListener("change", () => { if (ringView.live) ringCmd("@a pe
    Any node on USB prints the whole ring 10 times a second ({"ring": per unit [u, heard, t, x, q, held,
    needle, raw, mode, out, on, D]}; D from v1.24, null from older nodes). Commands go to one node as '!…'; '@U cmd' travels the ring to unit U. */
 const MODES = ["coast", "brake", "jog", "hold", "follow", "held", "fault"];
-const ringView = { live: false, data: [], t: 0, via: null, calU: null, rows: [] };
+const ringView = { live: false, data: [], t: 0, via: null, calU: null, rows: [], speed: null };
 async function ringCmd(c) {
   try { await nodeApi("?id=" + nodeLink.id + "&claim=1&cmd=" + encodeURIComponent("!" + c)); }
   catch (e) { $("ringState").textContent = "Couldn't reach the nodes"; }
@@ -817,6 +818,13 @@ function showRing(list) {
   const on = src.ring.filter(r => r[1] && r[10]);
   ringView.t = on.length ? Math.max(...on.map(r => r[2])) : 0;
   ringView.live = !nodeLink.on && src.on;
+  // v1.17: the ring's own speed. Watching, the slider showed this page's ×1 while the nodes ran ×0.25 (4 Dec).
+  const spd = [src, ...list].map(n => n.speed).find(v => v != null && isFinite(v));
+  ringView.speed = spd ?? null;
+  if (ringView.live && ringView.speed != null && document.activeElement !== $("speed")) {
+    const i = SPEEDS.indexOf(ringView.speed);
+    if (i >= 0) $("speed").value = i;
+  }
   const usb = Object.fromEntries(list.filter(n => n.connected && n.u != null).map(n => [n.u, n.port]));
   $("ringState").textContent = (src.on ? `running, t ${ringView.t.toFixed(1)} s` : "not running") +
     (src.whole ? "" : "  ·  ring open (a wire?)") + `  ·  watching through ${src.port}`;
@@ -953,8 +961,9 @@ requestAnimationFrame(tick);
    v1.13  362f35f  3 Dec   the coil D slider follows a v1.24 node's knob
    v1.14  c0d5cbd  3 Dec   this number, in the corner tag
    v1.15  6bf8e4a  3 Dec   Web Serial: Chrome or Edge reach the nodes over USB with no server (GitHub Pages too)
-   v1.16           4 Dec   a unit's coil D from whichever node reports it, not only the one the ring is watched through */
-const SIM_VERSION = "1.16";
+   v1.16  d2c9268  4 Dec   a unit's coil D from whichever node reports it, not only the one the ring is watched through
+   v1.17           4 Dec   watching the ring, the run-speed slider shows (and sits at) the ring's own speed */
+const SIM_VERSION = "1.17";
 console.log("Der Volkshomöostat v" + SIM_VERSION);
 // which version is running on armster, and a nudge when it changes under an open page
 (() => {
