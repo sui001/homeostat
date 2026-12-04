@@ -44,12 +44,20 @@ of the run, calibrated from the page, and put back, and *Disturb* throws every u
 20-48° (`kick`). The sim's timer card counts the ring's pulses and uniselector steps, and can clack
 when one steps. Photo of BR's two dry joints against BL: `img/br_vs_bl_joints.jpg`.
 
-Setting up a new node: flash `bench/node_v1_21`, then over serial `id N` (0 TL, 1 TR, 2 BR, 3 BL),
+Status (5 Dec 2026): **current firmware `bench/node_v1_26`** (not yet flashed on a node). One sketch
+for the DevKitC and the ESP32-S3 SuperMini (v1.22+, `-Board supermini`); v1.24 added the coil D knob
+and the click relay; v1.26 runs at the default 240 MHz with WiFi and Bluetooth never started, and its
+boot line says so (`cpu 240 MHz, radio off`). v1.25 (80 MHz) was never flashed and is gone. v1.24 and
+v1.26 nodes share a ring. A SuperMini node is built on a 20 x 80 strip, and a printed foil board
+(`print/foilboard_v1_2.py`) is the next board to try: see the build guide and Breadboard to foil above.
+
+Setting up a new node: flash `bench/node_v1_26` (`-Board supermini` for an S3), then over serial `id N` (0 TL, 1 TR, 2 BR, 3 BL),
 `lo` / `zero` / `hi` at its three marks, and `min N` if the pot is stiff (node 2 needs 650). Then
 fit its push: `u 20` ... `u 50` print deg/s at each duty; `ff0` is the duty where it starts moving
 (x10.23 for counts) and `kv` the duty per count/s above that (node 1: 280 / 2.8, node 2: 190 / 4.1,
 node 3: 200 / 6.0). Run `u` from about ±25 as well as ±45: a stiff end makes one direction read slow.
-`cal` shows what it has saved.
+`cal` shows what it has saved. On a v1.24+ node with the knob and relay fitted: `knob 1`, then
+`relay high` or `relay low`, whichever level made it click on the bench.
 Start with one node; it simulates the other three until real ones join.
 
 ## Parts (one node)
