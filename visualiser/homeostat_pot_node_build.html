@@ -103,7 +103,7 @@ body { margin: 0 } img { max-width: 100% }</style>
 <body>
 <main>
 <header>
-  <p class="back"><a href="homeostat_tl_fader_build.html">Back to the TL fader</a> · <a href="https://github.com/sui001/homeostat/tree/main/builds/node">builds/node/ on GitHub</a></p>
+  <p class="back"><a href="homeostat_tl_fader_build.html">Back to the TL fader</a> · <a href="https://github.com/sui001/homeostat/tree/main/builds/node">builds/node/ on GitHub</a> · <a href="homeostat_pot_node_boards.html">Breadboard to foil: how the boards changed</a> · <a href="homeostat_pot_node_build_guide.html">Build a pot node</a></p>
   <h1>A unit you can hold: the pot node</h1>
   <p class="lede">The next step on from the TL fader: one unit of the homeostat built to run on its own, with a motorised rotary pot as its needle and its hand control. An ESP32 will run the unit's equation itself, so four of these wired together are a homeostat with no laptop. Built on 26 November 2026 from an ESP32-DevKitC-32E, an Adafruit DRV8833 and an Alps 16 mm motorised pot. This page records the first day: one node, from blank board to a needle that goes where it is told and lands on the marks.</p>
   <div class="key">
@@ -150,7 +150,7 @@ body { margin: 0 } img { max-width: 100% }</style>
 <section>
   <h2>Fig. 1: The wiring</h2>
   <p>One node. The pot has its own three wires and its own ground pin; the motor's 5 V touches only the driver's VM. The wired link is drawn but not yet used: one node on its own simulates the other three units.</p>
-  <figure><div class="scroll"><img src="../node/img/node_wiring.svg" width="1000" height="640" style="min-width:760px" alt="ESP32-DevKitC-32E wired to the pot (3V3, GND and GPIO34 for the wiper, 100 nF from wiper to ground), to the DRV8833 (GPIO25 and 26 to AIN1 and AIN2, GPIO27 to SLP, GPIO35 to FLT with a 10 k pull-up), the DRV8833's outputs to the pot motor and its VM to a separate motor supply with a capacitor across it, and GPIO17 and 16 through a 220 Ω resistor to the wired link."></div></figure>
+  <figure><div class="scroll"><img src="../builds/node/img/node_wiring.svg" width="1000" height="640" style="min-width:760px" alt="ESP32-DevKitC-32E wired to the pot (3V3, GND and GPIO34 for the wiper, 100 nF from wiper to ground), to the DRV8833 (GPIO25 and 26 to AIN1 and AIN2, GPIO27 to SLP, GPIO35 to FLT with a 10 k pull-up), the DRV8833's outputs to the pot motor and its VM to a separate motor supply with a capacitor across it, and GPIO17 and 16 through a 220 Ω resistor to the wired link."></div></figure>
   <div class="tw" style="margin-top:14px"><table>
     <tr><th>From</th><th>To</th><th>Note</th></tr>
     <tr><td>Pot 2 / 3 / 4</td><td>3V3 / GND / GPIO34</td><td>Pin 4 is the wiper; 2 reaches the track through ~88 k. 0.1 µF from wiper to GND</td></tr>
@@ -188,7 +188,7 @@ body { margin: 0 } img { max-width: 100% }</style>
 <section>
   <h2>Fig. 3: The needle</h2>
   <p>Drawn from a sketch on paper. A push-fit hub on the 6 mm D shaft (bore 6.15 across the round, 4.60 across the flat), a 6 × 5 mm arm, and a 10 mm tab with a V point exactly 90 mm from the shaft: the pointer, and the place a hand takes hold. It prints flat with no supports, about 5.5 g in PLA. The build script checks the part before it writes the STL: one closed body that survives being saved, the tip at 90.000 mm, the bore sizes measured from the saved file.</p>
-  <figure><img class="scan" src="../node/print/needle_v1_0_iso.svg" alt="Line drawing of the needle: a round hub with a D-shaped hole on the left, a long thin arm, and a taller block at the far end with a pointed tip." style="max-width:720px;margin:0 auto"></figure>
+  <figure><img class="scan" src="../builds/node/print/needle_v1_0_iso.svg" alt="Line drawing of the needle: a round hub with a D-shaped hole on the left, a long thin arm, and a taller block at the far end with a pointed tip." style="max-width:720px;margin:0 auto"></figure>
 </section>
 
 <section>

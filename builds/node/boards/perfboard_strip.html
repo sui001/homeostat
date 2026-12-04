@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pot node perfboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: bench sheet, plain and exact, the thing you prop next to the iron
+   IDEA: the perfboard itself, drawn hole for hole, flipped when you flip the board
+   PICTURE: the 18x16 grid with modules, parts, bare traces and insulated wires
+   COLOUR and TYPE: FR4 green, tinned pads, one colour per net; Hanken Grotesk
+   LAYOUT: board first, view switch on top, then wire list, checks, build order */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#151614);--ink:light-dark(#151614,#e9e9e4);--mute:light-dark(#5d5f58,#a3a59c);--line:light-dark(#dcdcd6,#34362f);--fr4:#1f5c3a;--fr4b:#174a2e;--pad:#c9c7bf;--acc:#ffe600}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,4vw,48px) max(5vw,16px);max-width:1240px;margin:auto}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0 0 6px;font-weight:700;text-wrap:balance}
+h2{font-size:22px;margin:32px 0 10px}
+.sub{color:var(--mute);margin:0 0 18px;max-width:70ch}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.bar button{font:inherit;font-size:16px;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:22px;background:transparent;color:var(--ink);cursor:pointer}
+.bar button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.board{background:var(--fr4b);border-radius:14px;padding:clamp(6px,2vw,18px)}
+.board svg{display:block;width:100%;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0 0;font-size:14px;color:var(--mute)}
+.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:18px;height:4px;border-radius:2px;display:inline-block}
+.warn{border-left:4px solid var(--acc);padding:10px 16px;margin:18px 0;background:light-dark(#fffbd6,#2a2814)}
+.warn>b:first-child{display:block}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:500;color:var(--mute)}
+td code,li code,p code{font-size:14px;background:light-dark(#f0f0ec,#24261f);padding:1px 5px;border-radius:4px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 40px}
+ol li{margin-bottom:6px}
+.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+<div class="band">
+<p style="font-size:.95rem;margin:0 0 14px"><a href="../../../visualiser/homeostat_pot_node_build_guide.html">Build a pot node</a> · <a href="../../../visualiser/homeostat_pot_node_boards.html">Breadboard to foil: how the boards changed</a></p>
+<h1>Pot node on the 20 × 80 strip</h1>
+<p class="sub">Laid out to match the first hand-wired build on a 20 × 80 strip board. The DRV8833 is at the row 1 end and fed through its screw terminal. The SuperMini is at the row 28 end, power-side pins on column F, the other row hanging past A with pins 5, 6 and 7 wired direct. Cables leave off both long edges. A script checked every net for shorts and continuity.</p>
+<div class="bar" role="group" aria-label="View">
+<button id="v-top" aria-pressed="true">Top (parts side)</button>
+<button id="v-bot" aria-pressed="false">Bottom (solder side, flipped)</button>
+</div>
+<div class="board"><svg id="pcb" role="img" aria-label="Perfboard layout"></svg></div>
+<div class="legend" id="legend"></div>
+<div class="warn"><b>One thing to check</b>
+The DRV8833 output row is drawn on column A with AOUT1/AOUT2 on rows 8 and 9 (the AIN1 end), because the board fits it across the width. If the AOUT pins land a row off, shift the two motor traces with them. Nothing else changes.</div>
+</div>
+<div class="band">
+<div class="cols">
+<div>
+<h2>Insulated wires (10, top side)</h2>
+<p class="sub">Like the yellow, blue and red wires on the original build. They cross between the modules on top, and each end drops through a spare hole beside its pin and is tacked to that pin's joint underneath. Everything else is bare tinned wire on the underside.</p>
+<table class="stack"><thead><tr><th>Net</th><th>From</th><th>To</th></tr></thead><tbody id="wl"></tbody></table>
+</div>
+<div>
+<h2>Cables</h2>
+<table class="stack"><thead><tr><th>Where</th><th>Pins</th><th>Goes to</th></tr></thead><tbody>
+<tr><td>DRV terminal</td><td>+, −</td><td>5 V supply. Not with USB in as well.</td></tr>
+<tr><td>J3, edge A, rows 11 to 15</td><td>M+, M−, pin 4, pin 2, pin 3</td><td>The whole pot cable in one 5-pin housing: motor, wiper, 3V3, GND</td></tr>
+<tr><td>J5, edge A, rows 16 to 17</td><td>GND, 3V3</td><td>D knob ends. Its wiper goes straight onto SuperMini pin 6.</td></tr>
+<tr><td>J6, edge F, rows 13 to 14</td><td>GND, VCC</td><td>Relay board power (5 V). Its IN goes straight onto pin 5.</td></tr>
+<tr><td>J2, edge F, rows 16 to 18</td><td>GND, OUT, IN</td><td>Ring: OUT to the next node's IN, IN from the previous node's OUT</td></tr>
+</tbody></table>
+</div>
+</div>
+<div class="cols">
+<div>
+<h2>Notes</h2>
+<ul>
+<li><b>Ground star.</b> The pot and D knob grounds run on their own trace (column B) to the SuperMini GND pin. The supply ground reaches that same pin by its own wire, as the README asks. The relay and ring grounds hang off the driver side (column E), never the pot's.</li>
+<li><b>Both 100 nF wiper caps move to the pots</b> (wiper to the pot's GND leg). The README wants C1 there anyway, and it frees the strip.</li>
+<li><b>The wiper (J3 row 13) sits next to M−</b> in the cable. Twist the two motor wires together, and if the reading gets noisy when the motor drives, add the optional 100 nF across the motor tabs.</li>
+<li><b>AIN1/AIN2 are the right way round here</b> (pin 9 to AIN1), unlike the first layout, because they're wires now.</li>
+<li><b>C3 lies flat</b> toward row 12. Standing up, it hits the DRV board's edge.</li>
+</ul>
+</div>
+<div>
+<h2>Build order</h2>
+<ol>
+<li>DRV8833 and SuperMini headers, soldered with the modules seated.</li>
+<li>Underside bare runs: the 5 V and GND lanes under the driver (columns D and E), then the pot lanes under the SuperMini (columns B, C, D).</li>
+<li>C3, C4, R1, then the edge headers.</li>
+<li>Insulated wires. Do the 5 V and GND power pair first, then power up and meter 5 V at SuperMini 5V and the relay header.</li>
+<li>Pins 5, 6 and 7 last, direct to the overhanging row.</li>
+<li>Buzz every net before fitting the pot.</li>
+</ol>
+</div>
+</div>
+<p class="sub">Drawn 4 Dec 2026 from <code>bench/node_v1_24</code> and photos of the 20 × 80 build. Rows and columns follow the board's own silkscreen.</p>
+</div>
+<script>{
+const L={"W": 6, "H": 28, "pins": [[5, 19, "AIN_B", "8", "U1"], [5, 20, "AIN_A", "9", "U1"], [5, 21, "WIPER", "10", "U1"], [5, 22, "FLT", "11", "U1"], [5, 23, "RING_OUT_PRE", "12", "U1"], [5, 24, "RING_IN", "13", "U1"], [5, 25, "3V3", "3V3", "U1"], [5, 26, "GND", "GND", "U1"], [5, 27, "5V", "5V", "U1"], [5, 1, "5V", "VM", "U2"], [5, 2, "GND", "GND", "U2"], [5, 3, "FLT", "FLT", "U2"], [5, 4, "nc", "BIN1", "U2"], [5, 5, "nc", "BIN2", "U2"], [5, 6, "SLP", "SLP", "U2"], [5, 7, "AIN_B", "AIN2", "U2"], [5, 8, "AIN_A", "AIN1", "U2"], [0, 3, "nc", "BS", "U2"], [0, 4, "nc", "AS", "U2"], [0, 5, "nc", "BOUT1", "U2"], [0, 6, "nc", "BOUT2", "U2"], [0, 7, "MB", "AOUT2", "U2"], [0, 8, "MA", "AOUT1", "U2"], [0, 10, "MA", "M+ (AOUT1)", "J3"], [0, 11, "MB", "M\u2212 (AOUT2)", "J3"], [0, 12, "WIPER", "pin 4", "J3"], [0, 13, "3V3", "pin 2", "J3"], [0, 14, "GND", "pin 3", "J3"], [0, 15, "GND", "GND", "J5"], [0, 16, "3V3", "3V3", "J5"], [5, 12, "GND", "GND", "J6"], [5, 13, "5V", "VCC", "J6"], [5, 15, "GND", "GND", "J2"], [5, 16, "RING_OUT", "OUT", "J2"], [5, 17, "RING_IN", "IN", "J2"], [3, 10, "5V", "", "C3"], [4, 10, "GND", "", "C3"], [3, 11, "5V", "", "C4"], [4, 11, "GND", "", "C4"], [4, 17, "RING_OUT_PRE", "", "R1"], [4, 16, "RING_OUT", "", "R1"]], "off": [[-1, 19, "SLP", "7"], [-1, 20, "DKNOB", "6"], [-1, 21, "RELAY", "5"], [-1, 22, "nc", "4"], [-1, 23, "nc", "3"], [-1, 24, "nc", "2"], [-1, 25, "nc", "1"], [-1, 26, "nc", "RX44"], [-1, 27, "nc", "TX43"]], "traces": [["MA", [[0, 8], [0, 10]]], ["MB", [[0, 7], [1, 7], [1, 11], [0, 11]]], ["WIPER", [[5, 21], [3, 21], [3, 12], [0, 12]]], ["3V3", [[5, 25], [2, 25], [2, 13], [0, 13]]], ["GND", [[5, 26], [1, 26], [1, 14], [0, 14]]], ["GND", [[1, 15], [0, 15]]], ["5V", [[5, 1], [3, 1], [3, 11]]], ["GND", [[5, 2], [4, 2], [4, 15], [5, 15]]], ["GND", [[4, 12], [5, 12]]], ["RING_OUT", [[4, 16], [5, 16]]]], "wires": [["AIN_A", [5, 20], [5, 8]], ["AIN_B", [5, 19], [5, 7]], ["FLT", [5, 22], [5, 3]], ["SLP", [-1, 19], [5, 6]], ["5V", [3, 10], [5, 27]], ["GND", [4, 10], [5, 26]], ["5V", [3, 11], [5, 13]], ["RING_IN", [5, 24], [5, 17]], ["RING_OUT_PRE", [5, 23], [4, 17]], ["3V3", [2, 16], [0, 16]]], "pas": [["C3", "10uF", [3, 10], [4, 10]], ["C4", "100nF", [3, 11], [4, 11]], ["R1", "220R", [4, 17], [4, 16]]]};
+const NC={"5V":"#e2412b","GND":"#d9d8d2","3V3":"#ff9a1f","WIPER":"#c58bff","DKNOB":"#c58bff","AIN_A":"#4fb3ff","AIN_B":"#4fb3ff","MA":"#4fb3ff","MB":"#4fb3ff","FLT":"#ffe600","SLP":"#ffe600","RELAY":"#ffe600","RING_IN":"#38d6b0","RING_OUT":"#38d6b0","RING_OUT_PRE":"#38d6b0","nc":"#55554f"};
+const NAME={"5V":"5 V","GND":"Ground","3V3":"3V3","WIPER":"Wiper / D knob","AIN_A":"Motor (AIN, AOUT)","FLT":"FLT / SLP / relay","RING_IN":"Ring"};
+const S=34,M=70,colL="ABCDEF";
+const svg=document.getElementById('pcb');let view='top';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const X=r=>M+r*S, Y=c=>M+(view==='top'?c:L.W-1-c)*S, top=view=>view==='top';
+function box(r0,c0,r1,c1,fill,label,sub){const x=X(r0),x2=X(r1),y=Math.min(Y(c0),Y(c1)),y2=Math.max(Y(c0),Y(c1));
+  return `<g opacity="${view==='top'?1:.25}"><rect x="${x}" y="${y}" width="${x2-x}" height="${y2-y}" rx="7" fill="${fill}" stroke="#000" stroke-opacity=".4"/><text x="${(x+x2)/2}" y="${(y+y2)/2-2}" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">${label}</text><text x="${(x+x2)/2}" y="${(y+y2)/2+16}" text-anchor="middle" font-size="12" fill="#fff" fill-opacity=".75">${sub}</text></g>`}
+function draw(){
+  const w=M*2+(L.H-1)*S+40,h=M*2+(L.W-1)*S+20;svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
+  let o=`<rect x="${X(0)-S*.9}" y="${Y(0)<Y(5)?Y(0)-S*.75:Y(5)-S*.75}" width="${(L.H-1)*S+S*1.8}" height="${5*S+S*1.5}" rx="8" fill="#1f5c3a"/>`;
+  for(let r=0;r<L.H;r++)o+=`<text x="${X(r)}" y="${view==='top'?Y(5)+S*.75+16:Y(0)+S*.75+16}" text-anchor="middle" font-size="11" fill="#9fc8ad">${r+1}</text>`;
+  for(let c=0;c<L.W;c++)o+=`<text x="${X(0)-S*.9-10}" y="${Y(c)+4}" text-anchor="end" font-size="11" fill="#9fc8ad">${colL[c]}</text>`;
+  for(let r=0;r<L.H;r++)for(let c=0;c<L.W;c++)o+=`<circle cx="${X(r)}" cy="${Y(c)}" r="7" fill="#c9c7bf" fill-opacity="${top(view)?.35:.55}"/><circle cx="${X(r)}" cy="${Y(c)}" r="3" fill="#123a24"/>`;
+  for(const[n,pts]of L.traces){const d=pts.map((p,i)=>(i?'L':'M')+X(p[1])+' '+Y(p[0])).join('');
+    o+=view==='bot'?`<path d="${d}" fill="none" stroke="${NC[n]}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`:`<path d="${d}" fill="none" stroke="${NC[n]}" stroke-width="2" stroke-dasharray="3 4" stroke-opacity=".6"/>`;}
+  o+=box(-.45,-.5,9.4,5.5,'#1b3f9c','U2','DRV8833');
+  o+=`<g opacity="${top(view)?1:.25}"><rect x="${X(-.45)}" y="${(Y(2)+Y(3))/2-16}" width="26" height="32" fill="#2f9a55" stroke="#000" stroke-opacity=".4"/><text x="${X(-.45)-6}" y="${(Y(2)+Y(3))/2+4}" text-anchor="end" font-size="11" fill="#fff" dy="-26">5 V in</text></g>`;
+  o+=box(18.5,-1.5,27.5,5.5,'#26262a','U1','ESP32-S3 SuperMini');
+  o+=`<g opacity="${top(view)?1:.25}"><rect x="${X(27.5)}" y="${(Y(-1)+Y(5))/2-20}" width="22" height="40" rx="4" fill="#9a9aa0"/></g>`;
+  for(const[p,v,a,b]of L.pas){const x1=X(a[1]),y1=Y(a[0]),x2=X(b[1]),y2=Y(b[0]),mx=(x1+x2)/2,my=(y1+y2)/2;
+    o+=`<g opacity="${top(view)?1:.35}"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#ddd" stroke-width="2.5"/>`+
+    (p==='R1'?`<rect x="${mx-8}" y="${my-17}" width="16" height="34" rx="6" fill="#d8b57a" stroke="#000" stroke-opacity=".4"/>`:
+     v==='10uF'?`<rect x="${mx+4}" y="${my-13}" width="44" height="26" rx="10" fill="#1d2b6b" stroke="#000" stroke-opacity=".4"/>`:
+     `<rect x="${mx-9}" y="${my-14}" width="18" height="28" rx="8" fill="#e0a43a" stroke="#000" stroke-opacity=".4"/>`)+
+    `<text x="${v==='10uF'?mx+26:mx+12}" y="${my+4}" text-anchor="${v==='10uF'?'middle':'start'}" font-size="11" font-weight="700" fill="${v==='10uF'?'#fff':'#111'}" paint-order="stroke" stroke="${v==='10uF'?'none':'#fff'}" stroke-width="3">${p}</text></g>`;}
+  const sq=(r,c,n,l,lab,dir)=>`<rect x="${X(r)-8}" y="${Y(c)-8}" width="16" height="16" rx="3" fill="${NC[n]||'#55554f'}" stroke="#000" stroke-opacity=".5"/>`+(lab?`<text transform="translate(${X(r)+4},${Y(c)+dir*14}) rotate(-90)" text-anchor="${dir>0?'end':'start'}" font-size="10.5" fill="#fff">${esc(l)}</text>`:'');
+  for(const[c,r,n,l,p]of L.pins){if(p[0]==='C'||p==='R1')continue;const mod=p==='U1'||p==='U2';const inward=(Y(c)<Y(2.5))?1:-1;o+=sq(r,c,n,l,mod,inward);}
+  for(const[c,r,n,l]of L.off){o+=`<g opacity="${top(view)?1:.4}">`+sq(r,c,n,l,true,(Y(c)<Y(2.5))?-1:1)+`</g>`;}
+  const J={};for(const[c,r,n,l,p]of L.pins)if(p[0]==='J')(J[p]=J[p]||[]).push([c,r,l]);
+  for(const[p,ps]of Object.entries(J)){const xs=ps.map(q=>X(q[1])),y=Y(ps[0][0]);const x0=Math.min(...xs),x1=Math.max(...xs);const out=y<Y(2.5)?-1:1;
+    o+=`<rect x="${x0-13}" y="${y-13}" width="${x1-x0+26}" height="26" rx="4" fill="none" stroke="#fff" stroke-width="1.5" stroke-opacity="${top(view)?.9:.4}"/>`;
+    if(top(view))for(const x of xs)o+=`<line x1="${x}" y1="${y+out*13}" x2="${x}" y2="${y+out*(S*.75+14)}" stroke="#bbb" stroke-width="3"/>`;
+    o+=`<text x="${(x0+x1)/2}" y="${y+out*(S*.75+30)+4}" text-anchor="middle" font-size="12" font-weight="700" fill="#e9e9e4">${p}</text>`;}
+  L.wires.forEach(([n,a,b],i)=>{const x1=X(a[1]),y1=Y(a[0]),x2=X(b[1]),y2=Y(b[0]);const long=Math.abs(x2-x1)>2*S;const lane=Y(1.2+(i%5)*0.55);
+    const d=long?`M${x1} ${y1}C${x1} ${lane} ${x1+(x2>x1?1:-1)*S} ${lane} ${(x1+x2)/2} ${lane}S${x2} ${lane} ${x2} ${y2}`:`M${x1} ${y1}Q${(x1+x2)/2} ${(y1+y2)/2-14} ${x2} ${y2}`;
+    o+=`<path d="${d}" fill="none" stroke="#0b0b0b" stroke-width="6.5" stroke-opacity="${top(view)?.5:.2}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${NC[n]}" stroke-width="4" stroke-opacity="${top(view)?1:.45}" stroke-dasharray="${top(view)?'none':'7 5'}" stroke-linecap="round"/>`;});
+  o+=`<text x="${w/2}" y="${h-6}" text-anchor="middle" font-size="12" fill="#9fc8ad">${top(view)?'Top: parts side. Dashed = bare runs underneath. Solid curves = insulated wires on top.':'Bottom: flipped over the long edge. Thick = bare tinned wire. Dashed curves = insulated wires on top.'}</text>`;
+  svg.innerHTML=o;}
+const set=v=>{view=v;document.getElementById('v-top').setAttribute('aria-pressed',v==='top');document.getElementById('v-bot').setAttribute('aria-pressed',v==='bot');draw()};
+document.getElementById('v-top').addEventListener('click',()=>set('top'));
+document.getElementById('v-bot').addEventListener('click',()=>set('bot'));
+document.getElementById('legend').innerHTML=Object.entries(NAME).map(([k,v])=>`<span><i style="background:${NC[k]}"></i>${v}</span>`).join('');
+const hn=([c,r])=>{if(c<0){const q=L.off.find(x=>x[1]===r);return 'U1 pin '+q[3]+' (overhang)'}const p=L.pins.find(q=>q[0]===c&&q[1]===r);return colL[c]+(r+1)+(p?' ('+p[4]+(p[3]?' '+p[3]:'')+')':'')};
+const NN={"AIN_A":"AIN1","AIN_B":"AIN2","FLT":"FLT","SLP":"SLP","5V":"5 V","GND":"Supply GND to the star","RING_IN":"Ring IN","RING_OUT_PRE":"Ring OUT (into R1)","3V3":"3V3 link"};
+document.getElementById('wl').innerHTML=L.wires.map(([n,a,b])=>`<tr><td>${esc(n==='5V'&&a[1]===11?'5 V to relay':NN[n]||n)}</td><td>${esc(hn(a))}</td><td>${esc(hn(b))}</td></tr>`).join('');
+draw();
+}
+</script><script src="../../../version.js"></script>
+</body></html>

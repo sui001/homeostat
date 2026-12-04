@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Breadboard to foil: how the pot node's boards changed</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600&display=swap">
+<style>
+/* Layout: a drawing set. Each figure gets the full sheet width, with notes in a plain column under it. */
+:root {
+  --bg: #eef2f3; --sheet: #fbfcfc; --fg: #17242b; --muted: #55666f; --rule: #c6d1d5;
+  --sig: #0b63a8; --ht: #c02f2a; --lv: #8a5a00; --grid: #18794e; --uni: #6b3fa0; --inf: #b45f06;
+  --l1: #0b63a8; --l2: #c02f2a; --l3: #18794e; --l4: #6b3fa0;
+  --sans: "IBM Plex Sans", system-ui, sans-serif;
+  --cond: "IBM Plex Sans Condensed", "IBM Plex Sans", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #10181c; --sheet: #172127; --fg: #e4ecef; --muted: #9aabb3; --rule: #33434b;
+  --sig: #62b4f0; --ht: #f2837d; --lv: #e0b050; --grid: #5fcf9c; --uni: #bd9bea; --inf: #f4a653;
+  --l1: #62b4f0; --l2: #f2837d; --l3: #5fcf9c; --l4: #bd9bea; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #10181c; --sheet: #172127; --fg: #e4ecef; --muted: #9aabb3; --rule: #33434b;
+  --sig: #62b4f0; --ht: #f2837d; --lv: #e0b050; --grid: #5fcf9c; --uni: #bd9bea; --inf: #f4a653;
+  --l1: #62b4f0; --l2: #f2837d; --l3: #5fcf9c; --l4: #bd9bea; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font: 16px/1.55 var(--sans); }
+main { max-width: 1120px; margin: 0 auto; padding-block: 40px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 44px; }
+main > * { min-width: 0; }
+h1 { font: 600 2.4rem/1.1 var(--cond); margin: 0 0 10px; text-wrap: balance; }
+h2 { font: 600 1.5rem/1.2 var(--cond); margin: 0 0 8px; text-wrap: balance; }
+h3 { font: 600 1rem/1.3 var(--sans); margin: 22px 0 6px; }
+p { margin: 0 0 12px; max-width: 70ch; }
+.lede { color: var(--muted); font-size: 1.08rem; }
+.key { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; margin-top: 22px; }
+.key > div { min-width: 0; }
+.key b { display: block; margin-bottom: 4px; }
+.key p { font-size: .95rem; margin: 0; }
+figure { margin: 14px 0 0; background: var(--sheet); border: 1px solid var(--rule); }
+.scroll { overflow-x: auto; }
+figure svg { display: block; width: 100%; height: auto; }
+figcaption { font: 12.5px/1.5 var(--mono); color: var(--muted); padding: 10px 14px; border-top: 1px solid var(--rule); display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.sw { display: inline-block; width: 18px; border-top: 3px solid; vertical-align: middle; margin-right: 6px; }
+.sw.d { border-top-style: dashed; }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 7px 12px 7px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-weight: 600; }
+td code, p code, li code { font: .9em var(--mono); }
+.tw { overflow-x: auto; }
+.src { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; align-items: start; }
+.src figure { margin: 0; min-width: 0; }
+.scan { display: block; width: 100%; height: auto; background: #fff; }
+ul { margin: 0 0 12px; padding-left: 20px; max-width: 70ch; }
+li { margin-bottom: 6px; }
+/* drawing styles */
+svg polyline, svg path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.w { stroke: var(--fg); stroke-width: 1.5; } .s { stroke: var(--sig); stroke-width: 1.8; }
+.h { stroke: var(--ht); stroke-width: 1.8; } .lv { stroke: var(--lv); stroke-width: 1.8; }
+.gr { stroke: var(--grid); stroke-width: 1.8; } .u { stroke: var(--uni); stroke-width: 1.8; }
+.inf { stroke: var(--inf); stroke-width: 1.8; stroke-dasharray: 6 4; }
+.mech { stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 3 4; }
+.thin { stroke-width: 1.2; } .thick { stroke-width: 3; } .dash { stroke-dasharray: 7 6; }
+.l1 { stroke: var(--l1); stroke-width: 2.4; } .l2 { stroke: var(--l2); stroke-width: 2.4; }
+.l3 { stroke: var(--l3); stroke-width: 2.4; } .l4 { stroke: var(--l4); stroke-width: 2.4; }
+svg path.arrow { stroke: none; fill: var(--fg); }
+circle.dot.w { fill: var(--fg); } circle.dot.s { fill: var(--sig); } circle.dot.gr { fill: var(--grid); }
+circle.dot { stroke: none; }
+circle.pin { fill: var(--sheet); stroke: var(--fg); stroke-width: 1.5; }
+rect.part, circle.part { fill: var(--sheet); stroke: var(--fg); stroke-width: 1.5; }
+rect.part.u { stroke: var(--sig); }
+rect.former { fill: none; stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 8 5; }
+rect.magnet { fill: var(--fg); } rect.trough { fill: var(--rule); stroke: var(--fg); stroke-width: 1.2; }
+rect.term { fill: var(--bg); stroke: var(--fg); stroke-width: 1.2; }
+rect.column { fill: var(--bg); stroke: var(--rule); stroke-width: 1; }
+rect.cell { fill: var(--sheet); stroke: var(--fg); stroke-width: 1.3; }
+rect.drive { fill: var(--sheet); stroke-width: 2.4; }
+rect.d1 { stroke: var(--l1); } rect.d2 { stroke: var(--l2); } rect.d3 { stroke: var(--l3); } rect.d4 { stroke: var(--l4); }
+svg text { fill: var(--fg); font-family: var(--mono); font-size: 13px; }
+svg .ts { font-size: 12px; fill: var(--muted); } svg .tx { font-size: 10px; fill: var(--muted); }
+svg .tb { font-family: var(--sans); font-weight: 600; font-size: 14px; }
+svg .tm { font-size: 12px; font-weight: 500; }
+svg .th { fill: var(--ht); font-weight: 500; } svg .tl { fill: var(--lv); font-weight: 500; } svg .ti { font-size: 12px; fill: var(--inf); }
+
+rect.chip { fill: var(--bg); stroke: var(--fg); stroke-width: 1.6; }
+.thick2 { stroke-width: 2.4; }
+.arm { stroke: var(--fg); stroke-width: 7; }
+rect.coilr { fill: var(--sheet); stroke: var(--uni); stroke-width: 2.4; }
+rect.flag { fill: var(--sheet); stroke: var(--fg); stroke-width: 1.4; }
+.grid0 { stroke: var(--rule); stroke-width: 1; }
+nav a, p a, li a, td a { color: var(--sig); }
+.back { font-size: .95rem; }
+.photos { display: grid; grid-template-columns: 3fr 2fr; gap: 20px; align-items: start; margin-top: 14px; }
+.photos .stack { display: grid; gap: 20px; }
+@media (max-width: 760px) { .photos { grid-template-columns: 1fr; } }
+.photos figure, .src figure { margin: 0; min-width: 0; }
+figure img { display: block; width: 100%; height: auto; }
+.steps { display: grid; gap: 14px; margin: 18px 0 0; padding: 0; list-style: none; counter-reset: s; max-width: 74ch; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 34px 1fr; gap: 8px; margin: 0; }
+.steps li::before { content: counter(s); font: 600 1rem/1.5 var(--cond); color: var(--sig); }
+
+body { margin: 0 } img { max-width: 100% }.card { background: var(--sheet); border: 1px solid var(--rule); display: grid; grid-template-rows: auto 1fr; }
+.card > a img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #1a4a35; }
+.card > div { padding: 12px 14px; } .card p { font-size: .95rem; } .card h3 { margin-top: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 14px; }
+.stage { font: 600 .85rem/1 var(--mono); color: var(--sig); letter-spacing: .04em; text-transform: uppercase; margin: 0 0 6px; }
+</style>
+<body>
+<main>
+<header>
+  <p class="back"><a href="homeostat_pot_node_build.html">The pot node build log</a> · <a href="homeostat_pot_node_build_guide.html">Build a pot node</a> · <a href="https://github.com/sui001/homeostat/tree/main/builds/node">builds/node/ on GitHub</a></p>
+  <h1>Breadboard to foil: how the pot node's boards changed</h1>
+  <p class="lede">The same node, built on five different boards between 26 November and 4 December 2026. Each new board came either from something the last one taught us or from something the node gained along the way: a ring, a smaller controller, a knob and a relay. This page follows the hardware. The firmware and the homeostat itself are in the <a href="homeostat_pot_node_build.html">build log</a>.</p>
+  <div class="key">
+    <div><b>One sketch the whole way</b><p>Every board ran the same firmware line. From v1.22 it builds for the ESP32-DevKitC and the ESP32-S3 SuperMini, and nodes on different boards share one ring.</p></div>
+    <div><b>The node kept growing</b><p>It started as an ESP32, a driver and a motorised pot. The ring added three wires, and v1.24 added a coil D knob and a click relay. Each board had to make room for more.</p></div>
+    <div><b>Most faults were joints</b><p>As with the fader, most faults looked like software and turned out to be wiring: pins moving in the breadboard, a pin held at ground, unsoldered and dry joints. The foil board is the first one where a meter is the main tool before power.</p></div>
+  </div>
+</header>
+
+<section>
+  <h2>At a glance</h2>
+  <div class="tw"><table>
+    <tr><th>Board</th><th>When</th><th>Controller</th><th>What it carried</th></tr>
+    <tr><td>1. Breadboard</td><td>26 and 27 Nov</td><td>ESP32-DevKitC-32E</td><td>Pot, DRV8833, motor supply. Nodes 1 (TL) and 2 (TR)</td></tr>
+    <tr><td>2. Perf A, 70 × 90 mm</td><td>27 Nov</td><td>ESP32-DevKitC-32E</td><td>The same, soldered, with the pot on the board. Node 3 (BR)</td></tr>
+    <tr><td>3. The ring</td><td>28 Nov to 1 Dec</td><td>ESP32-DevKitC-32E</td><td>No new board: three wires per node, and four nodes with no laptop</td></tr>
+    <tr><td>4. Perf B, 20 × 80 mm strip</td><td>2 and 3 Dec</td><td>ESP32-S3 SuperMini</td><td>The pot, driver and ring, plus the coil D knob and click relay, all on cables</td></tr>
+    <tr><td>5. Drawn layouts</td><td>3 Dec</td><td>ESP32-S3 SuperMini</td><td>The same circuit, drawn hole for hole and checked by script</td></tr>
+    <tr><td>6. Foil board</td><td>3 and 4 Dec</td><td>ESP32-S3 SuperMini</td><td>The same circuit on a printed plate with copper foil traces</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <p class="stage">Board 1 · 26 and 27 Nov</p>
+  <h2>Breadboard</h2>
+  <div class="photos">
+    <figure><img src="img/node/breadboard.jpg" width="1200" height="1600" loading="lazy" alt="An ESP32-DevKitC on a breadboard with the DRV8833 beside it, jumper wires looping over to the Alps motorised pot, which is taped to the desk with black tape. A USB cable and the motor supply's crocodile clips come in from the left."><figcaption>A node on the breadboard, with the pot taped down to the desk.</figcaption></figure>
+    <div class="stack">
+      <p>Nodes 1 and 2 were an ESP32-DevKitC-32E, an Adafruit DRV8833 and an Alps RK16812MG0AF motorised pot on a breadboard. The motor ran on its own 5 V supply, clipped on.</p>
+      <p>A breadboard is the right place to find out what parts really do. On this one we found the pot's real pinout (the wiper is pin 4, not the pin 3 a generic diagram gave), learned that the motor wants its own supply, and set the calibration marks.</p>
+      <p>Its limits showed up as faults. Something in the breadboard on the RX row stopped uploads until the board was flashed on USB alone, and the pot's pins shifting in their holes gave seconds of 4095 whenever a hand was on the knob. Both are in the <a href="homeostat_pot_node_build.html">build log</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <p class="stage">Board 2 · 27 Nov</p>
+  <h2>Perf A: soldered, on a 70 × 90 mm board</h2>
+  <div class="photos">
+    <figure><img src="img/node/perf_a.jpg" width="1200" height="1600" loading="lazy" alt="A 70 by 90 mm green perf board: the ESP32-DevKitC down the left on USB with its red LED lit, the DRV8833 in the middle with the motor supply in its green terminal, a capacitor and a resistor below it, and the Alps pot standing on the board at top right with the yellow printed needle on its shaft. Dupont headers on the right edge carry the pot and ring cables."><figcaption>Node 3 (BR) running: motor supply in the green terminal, the needle on the shaft.</figcaption></figure>
+    <div class="stack">
+      <p>Node 3 (BR) was the first soldered node. The DevKitC, the driver and the pot all went onto a 70 × 90 mm perf board, with the pot standing on the board and the printed needle on its shaft. Cables leave on headers along the right edge.</p>
+      <p>Soldering fixed the wobbling pins but brought its own faults. The pot side held GPIO34 at ground until it was rewired, and the motor didn't move at full duty because the last joints to it hadn't been soldered. Two dry joints turned up later, side by side with BL's (<a href="https://github.com/sui001/homeostat/blob/main/builds/node/img/br_vs_bl_joints.jpg">photo</a>).</p>
+      <p>The DevKitC takes up most of the board on its own. That is where the next board's smaller controller came from.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <p class="stage">Board 3 · 28 Nov to 1 Dec</p>
+  <h2>The ring: three wires, no new board</h2>
+  <figure><img class="scan" src="../builds/node/img/ring.svg" loading="lazy" alt="Four nodes in a ring: each node's TX through 220 Ω to the next node's RX, and one shared ground."></figure>
+  <p style="margin-top:14px">The four nodes were joined in a wired ring: each node's TX goes through 220 Ω to the next node's RX, and every node shares one ground. That was three more wires per node and no new board. Most of the work was on the wire itself, because the motors were noisy: checksummed lines and two stop bits (v1.16), a <code>~~</code> ahead of every line for the motor's spikes to eat (v1.17), and RX pulled up (v1.18).</p>
+  <p>By v1.20 (1 Dec) the ring started itself 6 s after power-up, and one USB cable into any node showed all four on the sim page. Node 4 is BL. From here on, every board needs a three-pin ring header as well.</p>
+</section>
+
+<section>
+  <p class="stage">Board 4 · 2 and 3 Dec</p>
+  <h2>Perf B: the SuperMini, a knob and a relay</h2>
+  <div class="photos">
+    <figure><img src="img/node/perf_b_close.jpg" width="1200" height="1600" loading="lazy" alt="A narrow strip of green perf board: the ESP32-S3 SuperMini at one end with its USB-C, the DRV8833 at the other with its green terminal, yellow, blue and red insulated wires running between them on top, and a red jumper. Dupont cables plug onto headers along one long edge."><figcaption>Perf B: the SuperMini and the DRV8833 end to end on a 20 × 80 mm strip.</figcaption></figure>
+    <div class="stack">
+      <figure><img src="img/node/perf_b_parts.jpg" width="1200" height="1600" loading="lazy" alt="Perf B on the desk with everything it drives: the motorised pot with the yellow needle, a small 10 kΩ pot (the coil D knob) and a blue relay board, each on its own cable."><figcaption>With what it drives: the motorised pot, the coil D knob and the click relay.</figcaption></figure>
+    </div>
+  </div>
+  <p style="margin-top:14px">v1.22 made the same sketch build for the ESP32-S3 SuperMini, wired almost entirely from the board's power-side header so that a node fits the smallest perf board. Only SLP is on the other side. The SuperMini is a quarter of the DevKitC's size, and it has USB-C.</p>
+  <p>v1.24 added two parts. A plain 10 kΩ knob sets coil D, the unit's self-feedback and the sim page's D slider. A 5 V relay board with its contacts cut off is there only for its click, which it makes on every step of this unit's uniselector. Both live off the board on cables, like the pot.</p>
+  <p>The build is a 20 × 80 mm strip with the driver at one end and the SuperMini at the other, power-side pins facing each other. The SuperMini overhangs the strip by one row, so three of its pins are soldered to wires directly. Insulated wire crosses on top, and every cable plugs onto a header.</p>
+  <figure><img class="scan" src="../builds/node/img/node_supermini_d_relay.svg" loading="lazy" alt="Schematic: the ESP32-S3 SuperMini wired to the DRV8833, the motorised pot, the coil D knob on pin 6 and the relay board on pin 5."><figcaption>The v1.24 schematic, from <a href="https://github.com/sui001/homeostat/tree/main/builds/node#v124-a-coil-d-knob-and-a-click-relay-other-side-next-to-slp">the node README</a>.</figcaption></figure>
+</section>
+
+<section>
+  <p class="stage">Board 5 · 3 Dec</p>
+  <h2>The layouts, drawn</h2>
+  <p>Next, the same circuit was drawn hole for hole, top and bottom, so the next node could be built from a drawing instead of from memory. There are two versions: one on the 20 × 80 strip that matches Perf B, and a compact one on an 18 × 16 grid that fits a 5 × 7 cm board. A script checked every net for shorts and continuity before anything was drawn.</p>
+  <div class="src">
+    <figure><a href="../builds/node/boards/perfboard_strip.html"><img src="img/node/perfboard_strip_top.png" loading="lazy" alt="The 20 × 80 strip layout from the parts side: the DRV8833 at the row 1 end, the SuperMini at the row 28 end, insulated wires curving between them, headers on both long edges."></a><figcaption><a href="../builds/node/boards/perfboard_strip.html">20 × 80 strip (interactive)</a></figcaption></figure>
+    <figure><a href="../builds/node/boards/perfboard_grid.html"><img src="img/node/perfboard_grid_top.png" loading="lazy" alt="The 18 × 16 grid layout from the parts side: the SuperMini top left, the DRV8833 to its right, headers J1 to J6 along the bottom and right."></a><figcaption><a href="../builds/node/boards/perfboard_grid.html">18 × 16 grid (interactive)</a></figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <p class="stage">Board 6 · 3 and 4 Dec</p>
+  <h2>The foil board: no perfboard at all</h2>
+  <div class="photos">
+    <figure><img src="img/node/foil_assembled.jpg" width="1600" height="1200" loading="lazy" alt="A white 3D printed plate held in the fingers: raised ridges covered in crinkled copper foil, with the DRV8833 and the SuperMini pushed in through the foil."><figcaption>v1.1, foiled, with the DRV8833 and the SuperMini pushed in.</figcaption></figure>
+    <div class="stack">
+      <figure><img src="img/node/foil_foiled.jpg" width="1200" height="1600" loading="lazy" alt="The same printed plate before the parts went in: every trace a raised ridge covered in copper foil, with two printed humps where traces cross."><figcaption>Before the parts went in. The humps are near the middle.</figcaption></figure>
+    </div>
+  </div>
+  <p style="margin-top:14px">A printed plate replaces the perfboard. The traces are raised ridges, copper foil tape goes along the ridge tops, and the pins push down through the foil into holes in the plate. The layout is the Perf B arrangement, opened out so the ridges have room.</p>
+  <ul>
+    <li><b>v1.0</b> had 0.8 mm ridges. They printed fine but were too narrow to foil comfortably.</li>
+    <li><b>v1.1</b> (pictured) has 2 mm ridges that neck to 1.2 mm between 2.54 mm pins, a 5 mm solid base, and printed humps with tunnels where traces cross. It worked: foil that looks as if it's touching its neighbour metered open. The humps were the awkward part.</li>
+    <li><b>v1.2</b> replaces the three humps with wire links: the crossing trace stops at a pad on each side, and a short insulated wire jumps the gap.</li>
+  </ul>
+  <p>The <a href="../builds/node/boards/foilboard.html">foil board page</a> has the 3D model with and without parts, the plan, and the build steps. The script that generates and checks it is <a href="https://github.com/sui001/homeostat/tree/main/builds/node/print"><code>builds/node/print/foilboard_v1_2.py</code></a>.</p>
+</section>
+
+<section>
+  <h2>Files</h2>
+  <div class="tw"><table>
+    <tr><th>Path</th><th>What</th></tr>
+    <tr><td><code>builds/node/README.md</code></td><td>Parts, wiring for both boards, the ring protocol, setting up a node</td></tr>
+    <tr><td><code>builds/node/bench/node_v1_24/</code></td><td>The current firmware, for the DevKitC or the SuperMini</td></tr>
+    <tr><td><code>builds/node/boards/</code></td><td>The interactive layouts (strip, grid, foil board) and the scripts that checked them</td></tr>
+    <tr><td><code>builds/node/print/foilboard_v1_*.py</code>, <code>.stl</code></td><td>The foil board, v1.0 to v1.2, each with its checks (<code>.claims.json</code>) and plan</td></tr>
+    <tr><td><code>visualiser/homeostat_pot_node_build_guide.html</code></td><td>How to build one, start to finish</td></tr>
+  </table></div>
+  <p class="ts" style="color:var(--muted);font-size:.85rem;margin-top:18px">Dates are from the git commits and the photos. Board 4 is wired for firmware v1.24 (<code>bca0ce7 · 3 Dec 12:10</code>).</p>
+</section>
+</main>
+<script src="../version.js"></script>
+</body>
+</html>

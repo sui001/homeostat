@@ -1,0 +1,642 @@
+{
+  "subject": "foilboard v1.2 91f5d0c \u00b7 03 Dec 14:07 +5 uncommitted",
+  "passed": true,
+  "claims": [
+    {
+      "claim": "parameters",
+      "kind": "note",
+      "passed": null,
+      "detail": "",
+      "facts": {
+        "base_t": 5.0,
+        "ridge_w": 2.0,
+        "neck_w": 1.2,
+        "ridge_h": 2.5,
+        "pad_d": 1.8,
+        "hole_d": 0.95,
+        "lead_d": 0.8,
+        "clearance": 1.0,
+        "margin": 2.5,
+        "plate": "220x220x250"
+      }
+    },
+    {
+      "claim": "ridges at least 1.0 mm from other nets' copper",
+      "kind": "require",
+      "passed": true,
+      "detail": "closest 1.01 mm, RING_TX / RING_IN",
+      "facts": {
+        "closest_mm": 1.013
+      }
+    },
+    {
+      "claim": "neighbouring pads don't touch",
+      "kind": "require",
+      "passed": true,
+      "detail": "closest 0.74 mm (2.54 pitch, 1.8 pads), 5V / GND",
+      "facts": {
+        "pad_gap_mm": 0.74
+      }
+    },
+    {
+      "claim": "net 3V3 is one connected piece",
+      "kind": "require",
+      "passed": true,
+      "detail": "1 pieces",
+      "facts": {}
+    },
+    {
+      "claim": "net 5V is one connected piece",
+      "kind": "require",
+      "passed": true,
+      "detail": "1 pieces",
+      "facts": {}
+    },
+    {
+      "claim": "net AIN_8 is one connected piece",
+      "kind": "require",
+      "passed": true,
+      "detail": "1 pieces",
+      "facts": {}
+    },
+    {
+      "claim": "net AIN_9 is one connected piece",
+      "kind": "require",
+      "passed": true,
+      "detail": "1 pieces",
+      "facts": {}
+    },
+    {
+      "claim": "net FLT is one connected piece",
+      "kind": "require",
+      "passed": true,
+      "detail": "1 pieces",
+      "facts": {}
+    },
+    {
+      "claim": "net GND is one connected piece",
+      "kind": "require",
+      "passed": true,
+      "detail": "1 pieces",
+      "facts": {}
+    },
+    {
+      "claim": "net KNOB is one connected piece",
+      "kind": "require",
+      "passed": true,
+      "detail": "1 pieces",
+      "facts": {}
+    },
+    {
+      "claim": "net MOT_M is one connected piece",
+      "kind": "require",
+      "passed": true,
+      "detail": "1 pieces",
+      "facts": {}
+    },
+    {
+      "claim": "net MOT_P is one connected piece",
+      "kind": "require",
+      "passed": true,
+      "detail": "1 pieces",
+      "facts": {}
+    },
+    {
+      "claim": "net RELAY is one connected piece",
+      "kind": "require",
+      "passed": true,
+      "detail": "1 pieces",
+      "facts": {}
+    },
+    {
+      "claim": "net RING_IN is one connected piece",
+      "kind": "require",
+      "passed": true,
+      "detail": "1 pieces",
+      "facts": {}
+    },
+    {
+      "claim": "net RING_OUT is one connected piece",
+      "kind": "require",
+      "passed": true,
+      "detail": "1 pieces",
+      "facts": {}
+    },
+    {
+      "claim": "net RING_TX is one connected piece",
+      "kind": "require",
+      "passed": true,
+      "detail": "1 pieces",
+      "facts": {}
+    },
+    {
+      "claim": "net SLP is one connected piece",
+      "kind": "require",
+      "passed": true,
+      "detail": "1 pieces",
+      "facts": {}
+    },
+    {
+      "claim": "net WIPER is one connected piece",
+      "kind": "require",
+      "passed": true,
+      "detail": "1 pieces",
+      "facts": {}
+    },
+    {
+      "claim": "pin U1 5V on 5V",
+      "kind": "require",
+      "passed": true,
+      "detail": "",
+      "facts": {}
+    },
+    {
+      "claim": "pin U1 GND on GND",
+      "kind": "require",
+      "passed": true,
+      "detail": "",
+      "facts": {}
+    },
+    {
+      "claim": "pin U1 3V3 on 3V3",
+      "kind": "require",
+      "passed": true,
+      "detail": "",
+      "facts": {}
+    },
+    {
+      "claim": "pin U1 13 on RING_IN",
+      "kind": "require",
+      "passed": true,
+      "detail": "",
+      "facts": {}
+    },
+    {
+      "claim": "pin U1 12 on RING_TX",
+      "kind": "require",
+      "passed": true,
+      "detail": "",
+      "facts": {}
+    },
+    {
+      "claim": "pin U1 11 on FLT",
+      "kind": "require",
+      "passed": true,
+      "detail": "",
+      "facts": {}
+    },
+    {
+      "claim": "pin U1 10 on WIPER",
+      "kind": "require",
+      "passed": true,
+      "detail": "",
+      "facts": {}
+    },
+    {
+      "claim": "pin U1 9 on AIN_9",
+      "kind": "require",
+      "passed": true,
+      "detail": "",
+      "facts": {}
+    },
+    {
+      "claim": "pin U1 8 on AIN_8",
+      "kind": "require",
+      "passed": true,
+      "detail": "",
+      "facts": {}
+    },
+    {
+      "claim": "pin U1 5 on RELAY",
+      "kind": "require",
+      "passed": true,
+      "detail": "",
+      "facts": {}
+    },
+    {
+      "claim": "pin U1 6 on KNOB",
+      "kind": "require",
+      "passed": true,
+      "detail": "",
+      "facts": {}
+    },
+    {
+      "claim": "pin U1 7 on SLP",
+      "kind": "require",
+      "passed": true,
+      "detail": "",
+      "facts": {}
+    },
+    {
+      "claim": "pin U2 VM on 5V",
+      "kind": "require",
+      "passed": true,
+      "detail": "",
+      "facts": {}
+    },
+    {
+      "claim": "pin U2 GND on GND",
+      "kind": "require",
+      "passed": true,
+      "detail": "",
+      "facts": {}
+    },
+    {
+      "claim": "pin U2 FLT on FLT",
+      "kind": "require",
+      "passed": true,
+      "detail": "",
+      "facts": {}
+    },
+    {
+      "claim": "pin U2 SLP on SLP",
+      "kind": "require",
+      "passed": true,
+      "detail": "",
+      "facts": {}
+    },
+    {
+      "claim": "pin U2 AIN2 on AIN_9",
+      "kind": "require",
+      "passed": true,
+      "detail": "",
+      "facts": {}
+    },
+    {
+      "claim": "pin U2 AIN1 on AIN_8",
+      "kind": "require",
+      "passed": true,
+      "detail": "",
+      "facts": {}
+    },
+    {
+      "claim": "pin U2 AOUT1 on MOT_M",
+      "kind": "require",
+      "passed": true,
+      "detail": "",
+      "facts": {}
+    },
+    {
+      "claim": "pin U2 AOUT2 on MOT_P",
+      "kind": "require",
+      "passed": true,
+      "detail": "",
+      "facts": {}
+    },
+    {
+      "claim": "pin J1 M+ on MOT_P",
+      "kind": "require",
+      "passed": true,
+      "detail": "",
+      "facts": {}
+    },
+    {
+      "claim": "pin J1 M- on MOT_M",
+      "kind": "require",
+      "passed": true,
+      "detail": "",
+      "facts": {}
+    },
+    {
+      "claim": "pin J2 knob wiper on KNOB",
+      "kind": "require",
+      "passed": true,
+      "detail": "",
+      "facts": {}
+    },
+    {
+      "claim": "pin J3 relay IN on RELAY",
+      "kind": "require",
+      "passed": true,
+      "detail": "",
+      "facts": {}
+    },
+    {
+      "claim": "pin J4 pot pin 4 on WIPER",
+      "kind": "require",
+      "passed": true,
+      "detail": "",
+      "facts": {}
+    },
+    {
+      "claim": "pin J4 pot pin 2 on 3V3",
+      "kind": "require",
+      "passed": true,
+      "detail": "",
+      "facts": {}
+    },
+    {
+      "claim": "pin J4 pot pin 3 on GND",
+      "kind": "require",
+      "passed": true,
+      "detail": "",
+      "facts": {}
+    },
+    {
+      "claim": "pin J5 knob 3V3 on 3V3",
+      "kind": "require",
+      "passed": true,
+      "detail": "",
+      "facts": {}
+    },
+    {
+      "claim": "pin J5 knob GND on GND",
+      "kind": "require",
+      "passed": true,
+      "detail": "",
+      "facts": {}
+    },
+    {
+      "claim": "pin J6 ring OUT on RING_OUT",
+      "kind": "require",
+      "passed": true,
+      "detail": "",
+      "facts": {}
+    },
+    {
+      "claim": "pin J6 ring IN on RING_IN",
+      "kind": "require",
+      "passed": true,
+      "detail": "",
+      "facts": {}
+    },
+    {
+      "claim": "pin J6 ring GND on GND",
+      "kind": "require",
+      "passed": true,
+      "detail": "",
+      "facts": {}
+    },
+    {
+      "claim": "pin J7 relay VCC on 5V",
+      "kind": "require",
+      "passed": true,
+      "detail": "",
+      "facts": {}
+    },
+    {
+      "claim": "pin J7 relay GND on GND",
+      "kind": "require",
+      "passed": true,
+      "detail": "",
+      "facts": {}
+    },
+    {
+      "claim": "pin R1  on RING_TX",
+      "kind": "require",
+      "passed": true,
+      "detail": "",
+      "facts": {}
+    },
+    {
+      "claim": "pin R1  on RING_OUT",
+      "kind": "require",
+      "passed": true,
+      "detail": "",
+      "facts": {}
+    },
+    {
+      "claim": "pin C4  on 5V",
+      "kind": "require",
+      "passed": true,
+      "detail": "",
+      "facts": {}
+    },
+    {
+      "claim": "pin C4  on GND",
+      "kind": "require",
+      "passed": true,
+      "detail": "",
+      "facts": {}
+    },
+    {
+      "claim": "pin C3  on 5V",
+      "kind": "require",
+      "passed": true,
+      "detail": "",
+      "facts": {}
+    },
+    {
+      "claim": "pin C3  on GND",
+      "kind": "require",
+      "passed": true,
+      "detail": "",
+      "facts": {}
+    },
+    {
+      "claim": "pin JP link on RING_TX",
+      "kind": "require",
+      "passed": true,
+      "detail": "",
+      "facts": {}
+    },
+    {
+      "claim": "pin JP link on RING_TX",
+      "kind": "require",
+      "passed": true,
+      "detail": "",
+      "facts": {}
+    },
+    {
+      "claim": "pin JP link on RING_IN",
+      "kind": "require",
+      "passed": true,
+      "detail": "",
+      "facts": {}
+    },
+    {
+      "claim": "pin JP link on RING_IN",
+      "kind": "require",
+      "passed": true,
+      "detail": "",
+      "facts": {}
+    },
+    {
+      "claim": "pin JP link on 3V3",
+      "kind": "require",
+      "passed": true,
+      "detail": "",
+      "facts": {}
+    },
+    {
+      "claim": "pin JP link on 3V3",
+      "kind": "require",
+      "passed": true,
+      "detail": "",
+      "facts": {}
+    },
+    {
+      "claim": "link on RING_TX not under the SuperMini",
+      "kind": "require",
+      "passed": true,
+      "detail": "at 32.0, 3.8",
+      "facts": {}
+    },
+    {
+      "claim": "link on RING_TX not under the DRV8833",
+      "kind": "require",
+      "passed": true,
+      "detail": "at 32.0, 3.8",
+      "facts": {}
+    },
+    {
+      "claim": "link on RING_IN not under the SuperMini",
+      "kind": "require",
+      "passed": true,
+      "detail": "at 28.5, 3.8",
+      "facts": {}
+    },
+    {
+      "claim": "link on RING_IN not under the DRV8833",
+      "kind": "require",
+      "passed": true,
+      "detail": "at 28.5, 3.8",
+      "facts": {}
+    },
+    {
+      "claim": "link on 3V3 not under the SuperMini",
+      "kind": "require",
+      "passed": true,
+      "detail": "at 42.5, 7.6",
+      "facts": {}
+    },
+    {
+      "claim": "link on 3V3 not under the DRV8833",
+      "kind": "require",
+      "passed": true,
+      "detail": "at 42.5, 7.6",
+      "facts": {}
+    },
+    {
+      "claim": "crossings",
+      "kind": "note",
+      "passed": null,
+      "detail": "5 crossings on 3 wire links",
+      "facts": {
+        "links": [
+          {
+            "net": "RING_TX",
+            "over": [
+              "3V3",
+              "GND"
+            ]
+          },
+          {
+            "net": "RING_IN",
+            "over": [
+              "3V3",
+              "GND"
+            ]
+          },
+          {
+            "net": "3V3",
+            "over": [
+              "GND"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim": "snip these pins first",
+      "kind": "note",
+      "passed": null,
+      "detail": "",
+      "facts": {
+        "U1": [
+          "TX",
+          "RX",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "U2": [
+          "BIN1",
+          "BIN2",
+          "BOUT1",
+          "BOUT2",
+          "AISEN",
+          "BISEN"
+        ]
+      }
+    },
+    {
+      "claim": "board is a closed volume",
+      "kind": "require",
+      "passed": true,
+      "detail": "watertight=True winding=True vol=+25.4 cm3 open edges=0",
+      "facts": {
+        "watertight": true,
+        "winding_consistent": true,
+        "volume_cm3": 25.351,
+        "open_edges": 0
+      }
+    },
+    {
+      "claim": "board is one connected body",
+      "kind": "require",
+      "passed": true,
+      "detail": "1 bodies over 0.1 cm3, volumes [25.4] cm3",
+      "facts": {
+        "body_count": 1,
+        "body_volumes_cm3": [
+          25.4
+        ]
+      }
+    },
+    {
+      "claim": "board survives being written",
+      "kind": "require",
+      "passed": true,
+      "detail": "written and read back: watertight=True bodies=1 volume moved 0.000 cm3",
+      "facts": {
+        "watertight": true,
+        "body_count": 1,
+        "volume_delta_cm3": 0.0
+      }
+    },
+    {
+      "claim": "board fits the plate",
+      "kind": "require",
+      "passed": true,
+      "detail": "76 x 57 x 8 in 220x220x250, flat",
+      "facts": {
+        "extents": [
+          76.2,
+          57.26,
+          7.5
+        ],
+        "plate": "220x220x250",
+        "orientation": "flat"
+      }
+    },
+    {
+      "claim": "sits flat on the bed",
+      "kind": "require",
+      "passed": true,
+      "detail": "lowest z = 0.0000",
+      "facts": {}
+    },
+    {
+      "claim": "size",
+      "kind": "note",
+      "passed": null,
+      "detail": "76.2 x 57.3 mm, 7.5 mm tall",
+      "facts": {
+        "size_mm": [
+          76.2,
+          57.3,
+          7.5
+        ]
+      }
+    },
+    {
+      "claim": "weight",
+      "kind": "note",
+      "passed": null,
+      "detail": "25.4 cm3, ~32.2 g in PETG",
+      "facts": {}
+    }
+  ]
+}
