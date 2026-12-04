@@ -110,7 +110,7 @@ body { margin: 0 } img { max-width: 100% }.card { background: var(--sheet); bord
 <header>
   <p class="back"><a href="homeostat_pot_node_boards.html">Breadboard to foil: how the boards changed</a> · <a href="homeostat_pot_node_build.html">The pot node build log</a> · <a href="https://github.com/sui001/homeostat/tree/main/builds/node">builds/node/ on GitHub</a></p>
   <h1>Build a pot node</h1>
-  <p class="lede">How to build one unit of the homeostat as it stands at firmware v1.24. An ESP32-S3 SuperMini runs the unit's equation, a motorised Alps pot is its needle and its hand control, a small knob sets coil D, and a relay clicks when its uniselector steps. Four of them on a wired ring make a homeostat with no laptop. There are three ways to put it on a board. The wiring and the setup are the same for all three.</p>
+  <p class="lede">How to build one unit of the homeostat as it stands at firmware v1.26. An ESP32-S3 SuperMini runs the unit's equation, a motorised Alps pot is its needle and its hand control, a small knob sets coil D, and a relay clicks when its uniselector steps. Four of them on a wired ring make a homeostat with no laptop. There are three ways to put it on a board. The wiring and the setup are the same for all three.</p>
   <div class="key">
     <div><b>Pick a board</b><p>A compact 5 × 7 cm grid, a 20 × 80 strip like the one built, or a printed plate with copper foil traces. Each has a drawing to build from.</p></div>
     <div><b>Wire it the same way</b><p>Everything except SLP is on the SuperMini's power-side header. The pot has its own ground wire, and the motor runs on the 5 V supply.</p></div>
@@ -213,7 +213,7 @@ body { margin: 0 } img { max-width: 100% }.card { background: var(--sheet); bord
 <section>
   <h2>5. Flash and set up</h2>
   <ol class="steps">
-    <li><div><b>Flash</b> with the SuperMini on USB and the 5 V supply off: <code>powershell -File builds\node\flash.ps1 -Sketch bench\node_v1_24 -Board supermini</code>. The first serial line is the version it's running. Commit before the final flash so that line means something.</div></li>
+    <li><div><b>Flash</b> with the SuperMini on USB and the 5 V supply off: <code>powershell -File builds\node\flash.ps1 -Sketch bench\node_v1_26 -Board supermini</code>. The first serial line is the version it's running, and the next says <code>cpu 240 MHz, radio off</code>. Commit before the final flash so that line means something.</div></li>
     <li><div><b>Which unit:</b> <code>id N</code>, where 0 is TL, 1 TR, 2 BR and 3 BL.</div></li>
     <li><div><b>The pot's marks:</b> rest the knob on each faceplate mark and send <code>lo</code>, <code>zero</code>, <code>hi</code>. Calibrate every new node: an S3 reads the same volts as about 13% more counts than a DevKitC. If the pot is stiff, <code>min N</code> sets the minimum push (node 2 needs 650).</div></li>
     <li><div><b>The motor's push:</b> <code>u 20</code> to <code>u 50</code> print degrees per second at each duty. <code>ff0</code> is the duty where it starts moving and <code>kv</code> the duty per count/s above that. Run them from about ±25° as well as ±45°, because a stiff end makes one direction read slow.</div></li>
@@ -232,7 +232,7 @@ body { margin: 0 } img { max-width: 100% }.card { background: var(--sheet); bord
     <li>The motor runs on the 5 V supply, never on USB power. On USB alone it crawls, and it can brown out the board mid-move.</li>
     <li>Look for joints that were never soldered. Node 3's motor didn't turn at full duty until its last joints were soldered.</li>
   </ul>
-  <p class="ts" style="color:var(--muted);font-size:.85rem;margin-top:18px">Written for firmware <code>node_v1_24</code> (<code>bca0ce7 · 3 Dec 12:10</code>) and foil board v1.2. The <a href="https://github.com/sui001/homeostat/tree/main/builds/node">node README</a> has the full detail, the DevKitC wiring and the ring protocol.</p>
+  <p class="ts" style="color:var(--muted);font-size:.85rem;margin-top:18px">Written for firmware <code>node_v1_26</code> (<code>1c13857 · 5 Dec 07:57</code>; not yet flashed on a node. v1.24 runs the same hardware and shares a ring with it) and foil board v1.2. The <a href="https://github.com/sui001/homeostat/tree/main/builds/node">node README</a> has the full detail, the DevKitC wiring and the ring protocol.</p>
 </section>
 </main>
 <script src="../version.js"></script>
