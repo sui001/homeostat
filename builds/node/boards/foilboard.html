@@ -91,7 +91,7 @@ li{margin-bottom:6px}
 </div>
 <div>
 <h2>Where it came from</h2>
-<p>The same node as perfboard layouts, before this board existed: the <a href="perfboard_strip.html">20 × 80 strip</a> the first build used, and a compact <a href="perfboard_grid.html">18 × 16 grid</a>.</p>
+<p>The same node as perfboard layouts, before this board existed: first a compact <a href="perfboard_grid.html">18 × 16 grid</a>, then the <a href="perfboard_strip.html">20 × 80 strip</a> the SuperMini build uses.</p>
 <h2>Changing it</h2>
 <p>Everything comes from <a href="https://github.com/sui001/homeostat/tree/main/builds/node/print"><code>builds/node/print/foilboard_v1_2.py</code></a> (build123d, shapely, trimesh, manifold3d). Routes are lists of points near the top of the file; ridge widths are worked out from them. The build refuses to write a board if two nets' copper comes closer than 1 mm, a net breaks into pieces, a link lands under a module, or the mesh isn't one closed body. Every check it ran is in <code>foilboard_v1_2.claims.json</code> next to it. v1.0 (0.8 mm ridges) and v1.1 (printed humps instead of links) are kept alongside.</p>
 <p><code>python builds/node/print/foilboard_v1_2.py --hole-d 1.05</code> rebuilds with looser holes. Other options:</p>

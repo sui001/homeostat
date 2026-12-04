@@ -17,7 +17,7 @@ grab.
 **Build one:** [Build a pot node](https://sui001.github.io/homeostat/visualiser/homeostat_pot_node_build_guide.html)
 (parts, three boards to choose from, wiring, flashing and setup). How the boards got here, breadboard to
 printed foil board: [Breadboard to foil](https://sui001.github.io/homeostat/visualiser/homeostat_pot_node_boards.html).
-Layouts: [20 × 80 strip](boards/perfboard_strip.html), [18 × 16 grid](boards/perfboard_grid.html),
+Layouts: [18 × 16 grid](boards/perfboard_grid.html), [20 × 80 strip](boards/perfboard_strip.html),
 [foil board](boards/foilboard.html) (`print/foilboard_v1_2.py` makes and checks the STL).
 
 Framing, kept from the fader: the hand outranks the model. A machine that proposes, a person who can

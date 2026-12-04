@@ -112,7 +112,7 @@ body { margin: 0 } img { max-width: 100% }.card { background: var(--sheet); bord
   <h1>Build a pot node</h1>
   <p class="lede">How to build one unit of the homeostat as it stands at firmware v1.24. An ESP32-S3 SuperMini runs the unit's equation, a motorised Alps pot is its needle and its hand control, a small knob sets coil D, and a relay clicks when its uniselector steps. Four of them on a wired ring make a homeostat with no laptop. There are three ways to put it on a board. The wiring and the setup are the same for all three.</p>
   <div class="key">
-    <div><b>Pick a board</b><p>A 20 × 80 strip like the one built, a compact 5 × 7 cm grid, or a printed plate with copper foil traces. Each has a drawing to build from.</p></div>
+    <div><b>Pick a board</b><p>A compact 5 × 7 cm grid, a 20 × 80 strip like the one built, or a printed plate with copper foil traces. Each has a drawing to build from.</p></div>
     <div><b>Wire it the same way</b><p>Everything except SLP is on the SuperMini's power-side header. The pot has its own ground wire, and the motor runs on the 5 V supply.</p></div>
     <div><b>Then set it up over serial</b><p>Which unit it is, the pot's three marks, the motor's push, and the knob and relay. Everything is saved in flash.</p></div>
   </div>
@@ -139,14 +139,14 @@ body { margin: 0 } img { max-width: 100% }.card { background: var(--sheet); bord
 <section>
   <h2>2. Pick a board</h2>
   <div class="cards">
-    <div class="card"><a href="../builds/node/boards/perfboard_strip.html"><img src="img/node/perfboard_strip_top.png" loading="lazy" alt="The 20 × 80 strip layout from the parts side."></a><div>
-      <h3>20 × 80 mm strip perfboard</h3>
-      <p>The arrangement the built node uses (Perf B): driver one end, SuperMini the other, power-side pins facing each other. Bare tinned wire underneath, 10 insulated wires on top. Cables leave both long edges.</p>
-      <p><a href="../builds/node/boards/perfboard_strip.html">Layout, top and bottom, wire list</a></p></div></div>
     <div class="card"><a href="../builds/node/boards/perfboard_grid.html"><img src="img/node/perfboard_grid_top.png" loading="lazy" alt="The 18 × 16 grid layout from the parts side."></a><div>
       <h3>5 × 7 cm grid perfboard</h3>
       <p>18 × 16 holes (46 × 41 mm) with rows to spare. More compact, with more wires underneath. Pin 9 goes to AIN2 to save a crossover, so the motor's + tab goes on AOUT2.</p>
       <p><a href="../builds/node/boards/perfboard_grid.html">Layout, top and bottom, wire list</a></p></div></div>
+    <div class="card"><a href="../builds/node/boards/perfboard_strip.html"><img src="img/node/perfboard_strip_top.png" loading="lazy" alt="The 20 × 80 strip layout from the parts side."></a><div>
+      <h3>20 × 80 mm strip perfboard</h3>
+      <p>The arrangement the built node uses (Perf B): driver one end, SuperMini the other, power-side pins facing each other. Bare tinned wire underneath, 10 insulated wires on top. Cables leave both long edges.</p>
+      <p><a href="../builds/node/boards/perfboard_strip.html">Layout, top and bottom, wire list</a></p></div></div>
     <div class="card"><a href="../builds/node/boards/foilboard.html"><img src="img/node/foilboard_render.png" loading="lazy" alt="Render of the printed foil board with the SuperMini, DRV8833, headers, passives and three wire links in place."></a><div>
       <h3>Printed foil board</h3>
       <p>No perfboard: print the plate, lay copper foil along its ridges, push the parts in through the foil. 76 × 57 mm, about 32 g of PETG. Three wire links where traces cross. Steps are in section 4 below.</p>
