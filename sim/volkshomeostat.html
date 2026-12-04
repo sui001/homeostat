@@ -820,9 +820,20 @@ function showRing(list) {
   const usb = Object.fromEntries(list.filter(n => n.connected && n.u != null).map(n => [n.u, n.port]));
   $("ringState").textContent = (src.on ? `running, t ${ringView.t.toFixed(1)} s` : "not running") +
     (src.whole ? "" : "  ·  ring open (a wire?)") + `  ·  watching through ${src.port}`;
+  // v1.16: a unit's coil D from any node that reports it. A v1.23 node leaves every D out of its ring view, so
+  // watching through one (4 Dec: TL on v1.23, TR the only v1.24) the knob never reached the slider.
+  const dOf = (u, d) => {
+    if (d != null) return d;
+    for (const n of list) {
+      if (!n.connected || !n.ring || n.age == null || n.age >= 1.5) continue;
+      const r = n.ring.find(r => r[0] === u);
+      if (r && r[11] != null) return r[11];
+    }
+    return null;
+  };
   for (const [u, heard, , x, q, held, needle, raw, md, out, unitOn, d] of src.ring) {
     const { c, box } = ringView.rows[u];
-    if (ringView.live && heard && unitOn) followD(u, d);   // v1.24 nodes say their coil D (null from older ones)
+    if (ringView.live && heard && unitOn) followD(u, dOf(u, d));   // v1.24 nodes say their coil D (null from older ones)
     c[1].textContent = heard ? fmt(needle) + "°" : "  –";
     c[2].textContent = heard && unitOn ? fmt(x) + "°" : "  –";
     c[3].textContent = heard && unitOn ? q + 1 : "–";
@@ -941,8 +952,9 @@ requestAnimationFrame(tick);
           c8ccc6b  3 Dec   (renamed volkshomeostat.html; no change to the page)
    v1.13  362f35f  3 Dec   the coil D slider follows a v1.24 node's knob
    v1.14  c0d5cbd  3 Dec   this number, in the corner tag
-   v1.15           3 Dec   Web Serial: Chrome or Edge reach the nodes over USB with no server (GitHub Pages too) */
-const SIM_VERSION = "1.15";
+   v1.15  6bf8e4a  3 Dec   Web Serial: Chrome or Edge reach the nodes over USB with no server (GitHub Pages too)
+   v1.16           4 Dec   a unit's coil D from whichever node reports it, not only the one the ring is watched through */
+const SIM_VERSION = "1.16";
 console.log("Der Volkshomöostat v" + SIM_VERSION);
 // which version is running on armster, and a nudge when it changes under an open page
 (() => {
