@@ -7,7 +7,7 @@
  *  Bluetooth is ever started, and no pin is driven that the node doesn't need. The boot line still says
  *  the clock and the radio, so a node shows it. Ring lines unchanged: v1.24 to v1.26 share a ring.
  *
- * v1.25: less power for the same node. The CPU runs at 80 MHz, not 240: the model, the ring and the
+ * v1.25 (never flashed, folder removed; in git at 1c13857): less power for the same node. The CPU runs at 80 MHz, not 240: the model, the ring and the
  *  needle's loop are light work, and it saves roughly 20-35 mA a node (datasheet figures, not yet metered).
  *  80 is the floor: below it the APB clock drops and UART, LEDC and the ADC go wrong. The radio was
  *  already off and stays off: no WiFi or Bluetooth is ever started (the Arduino core frees Bluetooth's
