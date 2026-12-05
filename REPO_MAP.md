@@ -18,7 +18,7 @@ or a separate repo for homeostat work.
 | `sim/node.py`, `sim/fader.py`, `sim/fader.html` | USB serial bridges to the pot nodes and the fader, and the fader's own page | |
 | `sim/model/` | Prof. Thomas Fischer's Python originals (the reference the sim and `unit.h` match) | Nov 2026 |
 | `builds/node/` | Pot nodes and the wired four-node ring; `bench/node_v1_N/` one folder per version (current `node_v1_26`; v1.25 removed, never flashed), `flash.ps1`, `print/` needle and foil board (`foilboard_v1_N.py`), `boards/` interactive layouts (strip, grid, foil board), `img/` | 26 Nov – Dec 2026, current |
-| `builds/display/` | Pi 3B+ plot display: taps the ring receive-only and draws the four needles on a 7" HDMI screen, `homeostat_display_v1_N.py` | 4 Dec 2026 |
+| `builds/display/` | Pi 3B+ plot display: taps the ring receive-only and draws the sim page's 4-D plot on a 7" HDMI screen (v1.1: time traces), `homeostat_display_v1_N.py` | 4 Dec 2026 |
 | `builds/fader/` | TL motorised fader: `homeostat_fader/`, `bench/` bring-up, `flash.ps1` | 22–23 Nov 2026 |
 | `builds/cyd/` | Der Volkshomöostat view on a Cheap Yellow Display, `flash.ps1` | 1 Dec 2026 |
 | `builds/distributed/` | Homeostat ii: four ESP-NOW equation nodes + PIR node, room scale | May – 20 Nov 2026 |
